@@ -4,249 +4,121 @@
 
 # Aniki Pack Creator
 
-**Personalize Aniki ReMake. Create your own packs for personal use or share them with the community.**
-
-Create, preview and customize your packs in a dedicated visual editor. Save your work at any time and export a ZIP ready to import into **Aniki Helper**.
+A Windows editor for creating, previewing and exporting custom packs for **Aniki ReMake**, a fullscreen theme for Playnite.
 
 <p>
   <a href="https://github.com/Mike-Aniki/AnikiPackCreator/releases/latest">
-    <img src="Assets/DownloadButton.svg" alt="Download latest release">
+    <img src="Assets/DownloadButton.svg" alt="Download the latest release">
   </a>
   &nbsp;
   <a href="https://github.com/Mike-Aniki/AnikiPackCreator/releases">
-    <img src="Assets/ReleaseButton.svg" alt="Open releases">
+    <img src="Assets/ReleaseButton.svg" alt="View all releases">
   </a>
 </p>
 
-**Windows · Portable · No installation required · English / French / Spanish**
+**Windows x64 · Installer and portable ZIP**
 
 </div>
 
----
+## Download
 
-## Create your pack
+| Download | How it works |
+| --- | --- |
+| **AnikiPackCreator-Setup.exe** | Choose an installation folder during setup. The installed Creator can download updates and lets you choose when to restart. |
+| **AnikiPackCreator-Portable.zip** | Extract the ZIP and run `AnikiPackCreator.exe`. When an update is available, the Creator links to the download page. |
 
-Choose what you want to personalize. Each pack can be created, exported and installed independently, or combined with other packs into a Complete Pack.
+Change the interface language in **Settings → Creator language**. The Creator is available in English, French, Spanish, German, Brazilian Portuguese and European Portuguese.
 
-| | Pack | Customize |
-|---|---|---|
-| 🖼️ | **Visual Pack** | Backgrounds and interface images |
-| 🔊 | **Sound Pack** | Interface sounds, event sounds and ambient music |
-| 🎨 | **Color Pack** | Theme colors and gradients |
-| 🎬 | **Login Pack** | Animated login background |
-| 📦 | **Complete Pack** | Combine several matching packs into a single ZIP |
+## Create a pack
 
-### How it works
+Choose an editor on Home, customize your content and save your project. When you are ready to export, enter the pack name, author, version and a description of up to 160 characters. Add a JPG or PNG preview of up to 20 MB. The Export screen shows what still needs to be completed.
 
-1. Choose a pack type from the home screen.
-2. Add and customize your content.
-3. Preview the result and check that all required elements are ready.
-4. Save your project to resume your work later.
-5. Enter the pack details and choose a community preview image on the Export screen.
-6. Export a ZIP for personal use or prepare your pack for community sharing.
-7. Import the regular ZIP into **Aniki Helper** and apply your pack in Aniki ReMake.
+| Pack | What you can customize | Project |
+| --- | --- | --- |
+| **Visual Pack** | Backgrounds and interface images across 16 views | `.avpc` |
+| **Sound Pack** | Interface sounds, event sounds and ambient music | `.aspc` |
+| **Color Pack** | Theme palettes, individual colors and gradients | `.acpc` |
+| **Login Pack** | A muted video background for the login screen | `.alpc` |
+| **Complete Pack** | A Visual Pack and a Login Pack, with optional Sound and Color Packs, in one ZIP | `.acmp` |
 
-The home screen provides quick access to every editor and your recent projects. Built-in guides are available in the **Support** tab if you need help getting started.
+### Visual Packs
 
----
+- Add images by dropping files into the editor or copying an image and pasting it with `Ctrl+V`.
+- Reposition, zoom or flip each image. View it on its own or inside a reference scene from Aniki ReMake.
+- Apply the same image to selected views or use it to fill empty slots. The verification gallery shows what is ready across **11 required and 5 optional views**.
+- The editor shows the source and output dimensions and warns when an image will be enlarged.
 
-## Visual Packs
-
-Customize **16 image slots** throughout Aniki ReMake: **11 required and 5 optional**.
-
-- Drag and drop images directly into the editor.
-- Preview images on their own or within simulated Aniki ReMake interface views.
-- Reposition, zoom and flip images horizontally.
-- View source and output resolutions, with warnings when an image needs to be upscaled.
-- Reuse an image to fill empty slots automatically.
-- Track required images and distinguish them from optional ones.
-- Review cropped previews in a visual verification gallery before exporting.
-- Automatically prepare images at the dimensions required by the theme.
-
-### Special image dimensions
-
-| Image | Output resolution |
-|---|---|
-| Login banner | 550 × 200 px |
+| Special image | Export size |
+| --- | --- |
+| Settings background | 1920 × 1080 px |
+| Login profile banner | 550 × 200 px |
 | Home profile card (optional) | 1100 × 300 px |
 
-Older 857 × 238 login banners remain supported by compatible versions of Aniki Helper. Existing packs without a dedicated Home profile card can use the StatView fallback.
+Compatible versions of Aniki Helper still accept older 857 × 238 login banners. The theme can use the StatView fallback for packs without a dedicated Home profile card.
 
-**Project:** `.avpc`
+### Sound Packs
 
----
+Customize any of the **22 audio slots** across interface sounds (11), events (7) and ambient music (4). Search by name, description or filename, listen to the original sounds and compare them with your replacements. Use the waveform to seek through a recording and adjust your listening volume. Sound effects export as WAV, music exports as MP3, and unchanged slots use the theme defaults.
 
-## Sound Packs
+### Color Packs
 
-Create your own sound experience with **22 customizable audio slots**.
+Start with the main colors and see the generated palette in reference scenes for the library, Home, panels, social features and game details. The **Expert Color Workshop** lets you find individual theme elements, edit solid colors or gradients, adjust transparency and compare the result with the original.
 
-| Category | Slots |
-|---|---:|
-| Interface sounds | 11 |
-| Event sounds | 7 |
-| Ambient music | 4 |
+### Login Packs
 
-Every audio slot is optional. Customize just one sound or replace the entire soundscape.
+Preview an MP4 on its own or with the login interface. Use playback and looping controls and check the codec, resolution, duration and size before export.
 
-- Clear descriptions explain when each sound is played in the theme.
-- Listen to the original Aniki audio and compare it with your own files.
-- Drag and drop replacement files directly onto their corresponding slots.
-- Filter by category or search by name, description or filename.
-- Preview audio with play, pause, restart and stop controls.
-- View real audio waveforms, seek through playback and adjust the listening volume.
-- Automatic audio format processing and validation.
-- Sound effects are exported as WAV and ambient music as MP3.
-- Unmodified slots continue to use Aniki's default audio.
+Login Packs accept **MP4 video under 50 MB**, encoded in **H.264 or H.265**. H.264 is recommended for playback compatibility. If a video is too large, the Creator can compress the full clip or a selected excerpt into a silent H.264 copy. It caps resolution at 1080p, preserves lower source resolutions and asks you to shorten the clip or choose another video if it cannot meet the limit within its quality settings.
 
-The sound catalog includes the current panel-opening and secondary-view-closing cues. Legacy sound projects are migrated when opened.
+### Complete Packs
 
-**Project:** `.aspc`
+Combine current projects or existing pack ZIPs. The Creator checks pack types, required content, previews and the total size before export. After installation, each included pack can be managed independently in Aniki Helper.
 
----
+## Install or test a pack in Playnite
 
-## Color Packs
+**Direct import and in-theme testing require Aniki Helper 2.0.7 or later.** The Creator can detect Playnite automatically. You can also select your installation folder under **Settings → Playnite folder**.
 
-Create a complete theme palette in **Simplified mode**, then refine individual colors and gradients in the **Expert Color Workshop**.
+- **Import into Playnite** sends the pack to the matching library in Aniki Helper from the Export screen. You can then select and apply it in Aniki ReMake.
+- **Test in theme** starts Playnite in fullscreen with a temporary preview of your pack. Close Playnite first so the Creator can start the test session. Your usual pack selection is used again when you launch Playnite normally.
 
-The Creator automatically generates the rest of the Aniki ReMake palette and provides preview scenes for:
+You can also export the regular ZIP and import it from the matching pack library in **Aniki Helper settings** while Playnite is in Desktop mode.
 
-**Library · Home · Panels · Shortcuts and social · Game details**
+## Projects and updates
 
-The Expert Workshop combines element navigation, a live theme preview, a visual color picker, draggable gradient stops and before/after comparison. Existing projects remain supported.
+You can save a project before it is ready to export, reopen it from Home or restore a supported exported ZIP from the **Project** menu. Recovery drafts can help you resume work after an unexpected shutdown.
 
-**Project:** `.acpc`
-
----
-
-## Login Packs
-
-Create your own animated background for the Aniki ReMake login screen.
-
-- Drag and drop an MP4 video into the editor.
-- Preview the video on its own or with a simulated Aniki ReMake login screen.
-- Play, pause, restart, seek and toggle looping.
-- Preview your creation in fullscreen.
-- View resolution, duration, codec, file size and audio track information.
-- Check video compatibility before exporting.
-
-**Requirements:** MP4 · H.264 / H.265 · Maximum 50 MB
-
-H.264 is recommended for the best playback compatibility. H.265 preview playback depends on the video decoders installed on Windows. The login video is played without sound in Aniki ReMake.
-
-**Project:** `.alpc`
-
----
-
-## Complete Packs
-
-Combine previously exported packs into a single ZIP for easy installation.
-
-| Pack | Requirement |
-|---|---|
-| Visual Pack | Required |
-| Login Pack | Required |
-| Sound Pack | Optional |
-| Color Pack | Optional |
-
-- Drag and drop existing pack ZIPs into their corresponding slots.
-- Choose from recently exported packs or browse for a ZIP.
-- View the community preview, pack name, author, version and file size.
-- Automatically validate imported pack types and contents.
-- Track required packs and the combined size of the selected files.
-
-After installation, each included pack remains independent. Users can replace one part of a Complete Pack without replacing the others.
-
-**Project:** `.acmp`
-
----
-
-## Save your projects
-
-Project files let you resume editing without having to recreate your pack. You can save an unfinished project before all required content or export details are ready.
+**Keep the original project to update an existing pack.** Reopen it, make your changes and increase its version. The project keeps the same Pack ID so Aniki Helper can identify the update. A new project gets its own Pack ID.
 
 | Shortcut | Action |
-|---|---|
-| `Ctrl + N` | New project |
-| `Ctrl + O` | Open project |
-| `Ctrl + S` | Save project |
-| `Ctrl + Shift + S` | Save project as |
-
-The redesigned editors provide a dedicated **Project** menu and access to ZIP restoration. Recent projects can also be reopened directly from the home screen.
-
-## Install a pack
-
-1. Export a regular ZIP from Aniki Pack Creator.
-2. Open Playnite in Desktop mode and go to the Aniki Helper settings.
-3. Open the **Packs** section and import the ZIP.
-4. Select and apply your pack in the Aniki ReMake settings.
-
-Use a compatible version of Aniki Helper and Aniki ReMake for the type of pack you are importing.
-
-## Export requirements
-
-Before exporting, complete the required pack content and provide:
-
-- Pack name
-- Author name
-- Version number
-- Description (maximum 160 characters)
-- Community preview image (JPG or PNG, maximum 20 MB)
-
-The Export screen shows which requirements are still missing. The preview image is included in the exported pack.
+| --- | --- |
+| `Ctrl+N` | New project |
+| `Ctrl+O` | Open project |
+| `Ctrl+S` | Save project |
+| `Ctrl+Shift+S` | Save project as |
+| `F11` | Toggle fullscreen |
 
 ## Share with the community
 
-Sharing is optional. You can create and install packs exclusively for personal use.
+Choose **Share Community Pack** on the Export screen to prepare a submission. The Creator splits large uploads when needed. A GitHub account is required, and submissions are reviewed before appearing in the community catalog.
 
-If you want to publish your creation, use **Share Community Pack** on the Export screen. The Creator prepares the files required for submission to the community repository, including split archives when necessary.
-
-A GitHub account is required to submit a pack. Community submissions are subject to validation and approval. Follow the contribution guide for the current submission procedure.
-
-- **[Browse Aniki Community Packs](https://github.com/Mike-Aniki/AnikiCommunityPacks)**
-- [Community contribution guide](https://github.com/Mike-Aniki/AnikiCommunityPacks/blob/main/CONTRIBUTING.md)
-
-## Updating a pack
-
-**Keep your original project file.**
-
-Each project contains a persistent Pack ID used by Aniki Helper to recognize future updates.
-
-To release an update, reopen the **same project**, make your changes and increase its version:
-
-```text
-1.0.0 → 1.1.0
-```
-
-Export the updated pack and, if it is published, submit the new version to the community catalog. A brand-new project receives a different Pack ID and is treated as a separate pack.
-
----
+- [Browse Aniki Community Packs](https://github.com/Mike-Aniki/AnikiCommunityPacks)
+- [Read the submission guide](https://github.com/Mike-Aniki/AnikiCommunityPacks/blob/main/CONTRIBUTING.md)
 
 ## Support
 
-The built-in **Support** tab includes offline guides covering:
+The **Support** tab includes guides for creating, installing, sharing and updating packs, plus troubleshooting and community links. To check for Creator updates, use **Settings → Application**.
 
-- Creating your first pack
-- Installing a pack with Aniki Helper
-- Sharing a pack with the community
-- Updating a published pack
-- Requesting the removal of a published pack
-- Frequently asked questions and troubleshooting
+- [Aniki ReMake](https://github.com/Mike-Aniki/Aniki-ReMake) — Fullscreen Playnite theme
+- [Aniki Helper](https://github.com/Mike-Aniki/AnikiHelper) — Companion extension for installing and managing packs
 
-You can also find community links, application information and the option to check for Creator updates in the same tab.
+Developed by Mike Aniki. Thanks to Ammz for the preview UI assets. Aniki Pack Creator is an independent application for Aniki ReMake.
 
-## Aniki ecosystem
+## Build a Windows release
 
-- **[Aniki ReMake](https://github.com/Mike-Aniki/Aniki-ReMake)** — Fullscreen Playnite theme
-- **[Aniki Helper](https://github.com/Mike-Aniki/AnikiHelper)** — Companion plugin used to install and manage packs
-- **[Aniki Community Packs](https://github.com/Mike-Aniki/AnikiCommunityPacks)** — Browse and share community creations
-- **[Aniki Pack Creator](https://github.com/Mike-Aniki/AnikiPackCreator)** — This project
+Build on Windows with the .NET 8 SDK and the [FFmpeg build inputs](Tools/README.txt). From the repository root, run:
 
-Aniki Pack Creator is an independent application designed for Aniki ReMake and is not affiliated with Playnite.
+```powershell
+.\Build-WindowsRelease.ps1 -Version 3.0.2
+```
 
----
-
-<div align="center">
-
-**Create it. Export it. Share it. Make Aniki yours.**
-
-</div>
+The installer, portable ZIP and Velopack update files are generated in `publish/releases/3.0.2`. For GitHub releases with automatic updates, include the full `.nupkg` package and its matching `releases.win.json` alongside the installer and portable ZIP. The Windows build workflow also produces a release artifact.
