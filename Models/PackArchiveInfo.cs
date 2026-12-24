@@ -5,7 +5,8 @@ public enum PackArchiveKind
     Visual,
     Login,
     Sound,
-    Color
+    Color,
+    Complete
 }
 
 public sealed class PackArchiveInfo

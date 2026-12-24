@@ -1,370 +1,1029 @@
-<UserControl x:Class="AnikiVisualPackCreator.CompletePackWindow"
-             x:Name="Root"
+<UserControl RenderOptions.BitmapScalingMode="Fant" x:Class="AnikiVisualPackCreator.CompletePackWindow" x:Name="Root"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Background="{StaticResource WindowBrush}">
-
+             Background="{DynamicResource HomeSurfaceBrush}" PreviewKeyDown="ProjectKeyDown" SizeChanged="WorkspaceSizeChanged" FontFamily="{DynamicResource UiFont}">
     <UserControl.Resources>
+        <Style x:Key="VisualAction" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource ActionSurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Padding" Value="13,7"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Frame" CornerRadius="8" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}"
+                                Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock x:Name="BackArrow" Text="&#x2190;" Visibility="Collapsed" Foreground="{TemplateBinding Foreground}"
+                                           FontSize="15" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                <TextBlock x:Name="ActionIcon" Visibility="Collapsed" FontFamily="Segoe MDL2 Assets"
+                                           FontSize="13" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                           FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"
+                                           FontFamily="{TemplateBinding FontFamily}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="ActionArrow" Text="&#x2192;" Visibility="Collapsed" Foreground="{TemplateBinding Foreground}"
+                                           FontSize="15" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Tag" Value="ReplaceImage">
+                                <Setter TargetName="ActionIcon" Property="Text" Value="&#xE8B9;"/>
+                                <Setter TargetName="ActionIcon" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="RemoveImage">
+                                <Setter TargetName="ActionIcon" Property="Text" Value="&#xE74D;"/>
+                                <Setter TargetName="ActionIcon" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Review">
+                                <Setter TargetName="ActionArrow" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Content">
+                                <Setter TargetName="BackArrow" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="BackReview">
+                                <Setter TargetName="BackArrow" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="Export">
+                                <Setter TargetName="ActionArrow" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentHoverBrush}"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="VisualProjectButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Frame"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                                <Path x:Name="Chevron"
+                                      Data="M 0,0 L 4,4 L 8,0"
+                                      Stroke="#FFA2A2A2"
+                                      StrokeThickness="1.5"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      Margin="9,2,0,0"
+                                      VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/>
+                                <Setter TargetName="Chevron" Property="Stroke" Value="{DynamicResource AccentFillBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentFillBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding ContextMenu.IsOpen, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/>
+                                <Setter TargetName="Chevron" Property="Stroke" Value="{DynamicResource AccentFillBrush}"/>
+                                <Setter TargetName="Chevron" Property="Data" Value="M 0,4 L 4,0 L 8,4"/>
+                            </DataTrigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Frame" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="VisualPrimary" TargetType="Button" BasedOn="{StaticResource VisualAction}">
+            <Setter Property="Background" Value="{DynamicResource AccentFillBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentContentBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="VisualStep" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="StepHit" Background="Transparent" CornerRadius="5" Padding="4,5">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border x:Name="StepCircle" Width="24" Height="24" CornerRadius="12"
+                                        Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+                                    <TextBlock x:Name="StepNumber" Text="1" Foreground="{TemplateBinding Foreground}"
+                                               FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                           FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"
+                                           VerticalAlignment="Center" Margin="7,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="Tag" Value="Export"><Setter TargetName="StepNumber" Property="Text" Value="2"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="StepHit" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="StepHit" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="StepHit" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="VisualStepActive" TargetType="Button" BasedOn="{StaticResource VisualStep}">
+            <Setter Property="Background" Value="{DynamicResource AccentFillBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="StepHit" Background="Transparent" CornerRadius="5" Padding="4,5">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="24" Height="24" CornerRadius="12" Background="{TemplateBinding Background}">
+                                    <TextBlock x:Name="StepNumber" Text="1" Foreground="{DynamicResource AccentContentBrush}" FontSize="12" FontWeight="Bold"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                           FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"
+                                           VerticalAlignment="Center" Margin="7,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="Tag" Value="Export"><Setter TargetName="StepNumber" Property="Text" Value="2"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="StepHit" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="StepHit" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="StepHit" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="VisualStepComplete" TargetType="Button" BasedOn="{StaticResource VisualStep}">
+            <Setter Property="Background" Value="#FF8DD6AA"/>
+            <Setter Property="BorderBrush" Value="#FF8DD6AA"/>
+            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="StepHit" Background="Transparent" CornerRadius="5" Padding="4,5">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="24" Height="24" CornerRadius="12" Background="{TemplateBinding Background}">
+                                    <TextBlock x:Name="StepNumber" Text="&#x2713;" Foreground="#FF141414" FontSize="12" FontWeight="Bold"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                           FontSize="{TemplateBinding FontSize}" FontWeight="{TemplateBinding FontWeight}"
+                                           VerticalAlignment="Center" Margin="7,0,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="StepHit" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="StepHit" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="StepHit" Property="Opacity" Value="0.45"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="VisualTextInput" TargetType="TextBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource FieldBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="11,9"/>
+            <Setter Property="MinHeight" Value="38"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="InputFrame" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="InputFrame" Property="BorderBrush" Value="#FF737373"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="InputFrame" Property="BorderBrush" Value="{DynamicResource AccentFillBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="InputFrame" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="VisualQuietAction" TargetType="Button" BasedOn="{StaticResource VisualAction}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="MinHeight" Value="28"/>
+            <Setter Property="Padding" Value="7,4"/>
+        </Style>
+        <Style x:Key="PackRemoveButton" TargetType="Button">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="RemoveFrame"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1" CornerRadius="6">
+                            <Path Data="M3,5 H15 M7,5 V2 H11 V5 M5,5 L6,16 H12 L13,5 M8,8 V13 M10,8 V13"
+                                  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.2"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  Width="15" Height="15" Stretch="Uniform"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RemoveFrame" Property="Background" Value="{DynamicResource DangerHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="RemoveFrame" Property="BorderBrush" Value="{DynamicResource DangerBorderBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="RemoveFrame" Property="Background" Value="{DynamicResource DangerPressedBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="RemoveFrame" Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="CardStyle" TargetType="Border">
-            <Setter Property="Background" Value="{StaticResource PanelBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource PanelBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="14"/>
         </Style>
-
         <Style x:Key="SectionTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="FontSize" Value="19"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
         </Style>
+        <Style x:Key="PackListScrollBar" TargetType="{x:Type ScrollBar}">
+            <Setter Property="Width" Value="7"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollBar}">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="Transparent"
+                                BorderThickness="0"
+                                CornerRadius="5"
+                                SnapsToDevicePixels="True">
+                            <Track x:Name="PART_Track"
+                                   Margin="1"
+                                   IsDirectionReversed="True"
+                                   ViewportSize="{TemplateBinding ViewportSize}"
+                                   Focusable="False">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static ScrollBar.PageUpCommand}"
+                                                  CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                  Focusable="False"
+                                                  IsTabStop="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="{x:Type RepeatButton}">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
 
-        <Style x:Key="SlotTitle" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-        </Style>
+                                <Track.Thumb>
+                                    <Thumb MinHeight="44"
+                                           Background="#FF606060">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="{x:Type Thumb}">
+                                                <Border x:Name="ThumbBorder"
+                                                        Width="5" HorizontalAlignment="Center"
+                                                        Background="{TemplateBinding Background}"
+                                                        CornerRadius="2.5"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbBorder"
+                                                                Property="Background"
+                                                                Value="#FF8A8A8A"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsDragging" Value="True">
+                                                        <Setter TargetName="ThumbBorder"
+                                                                Property="Background"
+                                                                Value="{DynamicResource AccentFillBrush}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
 
-        <Style x:Key="SlotMeta" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static ScrollBar.PageDownCommand}"
+                                                  CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                  Focusable="False"
+                                                  IsTabStop="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="{x:Type RepeatButton}">
+                                                <Border Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
     </UserControl.Resources>
-
     <Grid Margin="18">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="12"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <Border Grid.Row="0"
                 Style="{StaticResource CardStyle}"
-                Padding="18,14">
+                Padding="12,4"
+                Margin="0,0,0,10">
             <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="20"/>
-                    <ColumnDefinition Width="230"/>
-                    <ColumnDefinition Width="14"/>
-                    <ColumnDefinition Width="170"/>
-                    <ColumnDefinition Width="14"/>
-                    <ColumnDefinition Width="105"/>
-                </Grid.ColumnDefinitions>
-
-                <Grid Grid.RowSpan="2">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Image Width="58"
-                               Height="58"
-                               Margin="0,0,14,0"
-                               Source="/AnikiPackCreator;component/Assets/AppIcon.png"
-                               Stretch="Uniform"
-                               RenderOptions.BitmapScalingMode="HighQuality"/>
-
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{DynamicResource CompleteHeaderTitle}"
-                                       Foreground="{StaticResource AccentBrush}"
-                                       FontWeight="Bold"
-                                       FontSize="21"/>
-                            <TextBlock Text="{DynamicResource CompleteHeaderSubtitle}"
-                                       Foreground="{StaticResource MutedTextBrush}"
-                                       Margin="0,4,0,0"
-                                       TextWrapping="Wrap"/>
-                        </StackPanel>
-                    </Grid>
-
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,0">
-                        <Button Content="{DynamicResource NewProject}"
-                                Click="NewProjectClick"
-                                Style="{StaticResource SecondaryButton}"
-                                MinWidth="104"/>
-                        <Button Content="{DynamicResource OpenProject}"
-                                Click="OpenProjectClick"
-                                Style="{StaticResource SecondaryButton}"
-                                MinWidth="104"
-                                Margin="8,0,0,0"/>
-                        <Button Content="{DynamicResource SaveProject}"
-                                Click="SaveProjectClick"
-                                Style="{StaticResource SecondaryButton}"
-                                MinWidth="104"
-                                Margin="8,0,0,0"/>
+                <Grid MinHeight="36">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource BrandBackdropBrush}" CornerRadius="6" Padding="2" Margin="0,0,9,0">
+                            <Image RenderOptions.BitmapScalingMode="Fant" Width="28" Height="28" Source="/AnikiPackCreator;component/Assets/AppIcon.png"/>
+                        </Border>
+                        <TextBlock Text="{DynamicResource TabCompletePack}" Foreground="{DynamicResource TextBrush}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ProjectNameLabel" Text="{Binding ProjectDisplayName}"
+                                   
+                                   Foreground="{DynamicResource MutedTextBrush}" FontSize="11"
+                                   MaxWidth="145" TextTrimming="CharacterEllipsis"
+                                   Margin="12,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
+                    <StackPanel x:Name="ProjectSteps" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="ContentStep" Content="{DynamicResource VisualContentLabel}" Tag="Content"
+                                Click="ChangeStep" Style="{StaticResource VisualStep}"/>
+                        <Border Width="24" Height="1" Background="#FF525252" Margin="5,0" VerticalAlignment="Center"/>
+                        <Button x:Name="ExportStep" Content="{DynamicResource VisualExportLabel}" Tag="Export"
+                                Click="ChangeStep" Style="{StaticResource VisualStep}" IsEnabled="{Binding ContentReady}"/>
+                    </StackPanel>
+                    <Button Grid.Column="2" Content="{DynamicResource VisualProjectMenu}"
+                            Click="ToggleProjectMenu" Style="{StaticResource VisualProjectButton}"
+                            HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button.ContextMenu>
+                            <ContextMenu Placement="Custom" Background="{DynamicResource ActionSurfaceBrush}" Foreground="{DynamicResource TextBrush}"
+                                         BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="5"
+                                         MinWidth="280" HasDropShadow="False">
+                                <ContextMenu.Template>
+                                    <ControlTemplate TargetType="ContextMenu">
+                                        <Border Background="{TemplateBinding Background}"
+                                                BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="{TemplateBinding BorderThickness}"
+                                                Padding="{TemplateBinding Padding}" CornerRadius="8"
+                                                SnapsToDevicePixels="True">
+                                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                            KeyboardNavigation.TabNavigation="Cycle"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ContextMenu.Template>
+                                <ContextMenu.Resources>
+                                    <Style TargetType="MenuItem">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Padding" Value="10,9"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="MenuItem">
+                                                    <Border x:Name="MenuFrame" Background="{TemplateBinding Background}"
+                                                            CornerRadius="5" Padding="{TemplateBinding Padding}">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="26"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <ContentPresenter ContentSource="Icon" VerticalAlignment="Center"
+                                                                              HorizontalAlignment="Left"/>
+                                                            <ContentPresenter Grid.Column="1" ContentSource="Header"
+                                                                              RecognizesAccessKey="True" VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="2" Text="{TemplateBinding InputGestureText}"
+                                                                       Foreground="{DynamicResource MutedTextBrush}" FontSize="11"
+                                                                       Margin="14,0,0,0" VerticalAlignment="Center"/>
+                                                        </Grid>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsHighlighted" Value="True">
+                                                            <Setter TargetName="MenuFrame" Property="Background" Value="{DynamicResource SelectedSurfaceBrush}"/>
+                                                            <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsEnabled" Value="False">
+                                                            <Setter TargetName="MenuFrame" Property="Opacity" Value="0.45"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ContextMenu.Resources>
+                                <MenuItem Header="{DynamicResource NewProject}" Click="NewProjectClick" InputGestureText="Ctrl+N">
+                                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE7C3;"/></MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem Header="{DynamicResource OpenProject}" Click="OpenProjectClick" InputGestureText="Ctrl+O">
+                                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE838;"/></MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem Header="{DynamicResource RestoreFromZip}" Click="RestoreFromZipClick"
+                                          ToolTipService.InitialShowDelay="650">
+                                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE777;"/></MenuItem.Icon>
+                                    
+                                </MenuItem>
+                                <Separator OverridesDefaultStyle="True" Margin="0" Padding="0">
+                                    <Separator.Template>
+                                        <ControlTemplate TargetType="Separator">
+                                            <Border Background="{DynamicResource TrackBrush}" Height="1" Margin="8,5"/>
+                                        </ControlTemplate>
+                                    </Separator.Template>
+                                </Separator>
+                                <MenuItem Header="{DynamicResource SaveProject}" Click="SaveProjectClick" InputGestureText="Ctrl+S">
+                                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;"/></MenuItem.Icon>
+                                </MenuItem>
+                                <MenuItem Header="{DynamicResource VisualSaveProjectAs}" Click="SaveProjectAsClick" InputGestureText="Ctrl+Shift+S">
+                                    <MenuItem.Icon><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE792;"/></MenuItem.Icon>
+                                </MenuItem>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
                 </Grid>
-
-                <StackPanel Grid.Row="0" Grid.Column="2">
-                    <Label Content="{DynamicResource PackName}"/>
-                    <TextBox x:Name="PackNameTextBox"
-                             Text="{DynamicResource DefaultCompletePackName}"
-                             TextChanged="MetadataTextChanged"/>
-                </StackPanel>
-
-                <StackPanel Grid.Row="0" Grid.Column="4">
-                    <Label Content="{DynamicResource Author}"/>
-                    <TextBox x:Name="AuthorTextBox"
-                             TextChanged="MetadataTextChanged"/>
-                </StackPanel>
-
-                <StackPanel Grid.Row="0" Grid.Column="6">
-                    <Label Content="{DynamicResource Version}"/>
-                    <TextBox x:Name="VersionTextBox"
-                             Text="{DynamicResource DefaultVersion}"
-                             TextChanged="MetadataTextChanged"/>
-                </StackPanel>
-
-                <StackPanel Grid.Row="1"
-                            Grid.Column="2"
-                            Grid.ColumnSpan="5"
-                            Margin="0,10,0,0">
-                    <Label Content="{DynamicResource Description}"/>
-                    <TextBox x:Name="DescriptionTextBox"
-                             TextChanged="MetadataTextChanged"
-                             AcceptsReturn="True"
-                             MinHeight="54"
-                             MaxHeight="68"
-                             VerticalScrollBarVisibility="Auto"
-                             TextWrapping="Wrap"/>
-                </StackPanel>
             </Grid>
         </Border>
 
-        <Grid Grid.Row="2">
+        <ScrollViewer Grid.Row="1" x:Name="WorkspaceScroll" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled"
+                      PreviewMouseWheel="WorkspacePreviewMouseWheel">
+            <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PackListScrollBar}"/></ScrollViewer.Resources>
+            <Grid>
+        <Grid x:Name="ContentWorkspace">
+            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="12"/>
-                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="300"/>
             </Grid.ColumnDefinitions>
-
-            <Grid Grid.Column="0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="10"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="10"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <Border Grid.Row="0" Grid.ColumnSpan="3"
-                        Style="{StaticResource CardStyle}"
-                        Padding="14,11">
-                    <TextBlock Text="{DynamicResource CompleteSeparateBehaviorHint}"
-                               Foreground="{StaticResource MutedTextBrush}"
-                               TextWrapping="Wrap"/>
-                </Border>
-
-                <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource CardStyle}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{DynamicResource CompleteVisualPack}" Style="{StaticResource SlotTitle}"/>
-                            <TextBlock Grid.Column="1"
-                                       Text="{DynamicResource Required}"
-                                       Foreground="{StaticResource AccentBrush}"
-                                       FontSize="11"
-                                       FontWeight="SemiBold"
-                                       VerticalAlignment="Center"/>
+            <Border Style="{StaticResource CardStyle}" Padding="16">
+                <ScrollViewer x:Name="PackCardsScroll" SizeChanged="PackCardsSizeChanged"
+                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer.Resources>
+                        <Style TargetType="ScrollBar" BasedOn="{StaticResource PackListScrollBar}"/>
+                    </ScrollViewer.Resources>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource CompleteAssembleHeading}" FontSize="23" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource CompleteAssembleHint}" Foreground="{DynamicResource MutedTextBrush}"
+                                   FontSize="13" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                        <TextBlock Text="{DynamicResource CompleteRequiredHeading}" Foreground="{DynamicResource AccentBrush}"
+                                   FontSize="13" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Border x:Name="VisualPackCard" Grid.Column="0" Background="{DynamicResource ActionSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1" CornerRadius="9" Padding="8" Tag="Visual"
+                                        AllowDrop="True" DragOver="PackDragOver" Drop="PackDrop">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{DynamicResource CompleteVisualPack}"
+                                                       FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Column="1" x:Name="VisualStateText"
+                                                       FontSize="12" FontWeight="SemiBold" Margin="8,0,0,0"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Border x:Name="VisualPreviewFrame" Background="{DynamicResource FieldBrush}"
+                                                CornerRadius="6" Height="90" ClipToBounds="True">
+                                            <Grid ClipToBounds="True">
+                                                <Rectangle IsHitTestVisible="False" Opacity="0.45">
+                                                    <Rectangle.Fill>
+                                                        <ImageBrush RenderOptions.BitmapScalingMode="Fant" ImageSource="{Binding Source, ElementName=VisualPreview}"
+                                                                    Stretch="UniformToFill"/>
+                                                    </Rectangle.Fill>
+                                                    <Rectangle.Effect>
+                                                        <BlurEffect Radius="18"/>
+                                                    </Rectangle.Effect>
+                                                </Rectangle>
+                                                <StackPanel x:Name="VisualEmpty" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Path Data="M2,3 H22 V21 H2 Z M3,17 L9,10 14,15 17,12 21,17 M16,7 A1.5,1.5 0 1 0 19,7 A1.5,1.5 0 1 0 16,7" Stroke="#FF939393" StrokeThickness="1.3" Stretch="Uniform"
+                                                          Width="27" Height="27" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="VisualDropText" Text="{DynamicResource CompleteDropZip}" Foreground="{DynamicResource MutedTextBrush}"
+                                                               FontSize="12" TextWrapping="Wrap" TextAlignment="Center" Margin="8,5,8,0"/>
+                                                </StackPanel>
+                                                <Image RenderOptions.BitmapScalingMode="Fant" x:Name="VisualPreview" Stretch="Uniform"/>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="VisualIssuesPanel" Visibility="Collapsed"
+                                                Background="{DynamicResource WarningSurfaceBrush}" BorderBrush="{DynamicResource WarningBorderBrush}"
+                                                BorderThickness="1" CornerRadius="6" Padding="12"
+                                                Margin="0,4,0,4">
+                                            <StackPanel>
+                                                <TextBlock x:Name="VisualIssuesStatus" FontSize="13"
+                                                           FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                                <TextBlock x:Name="VisualIssuesTitle" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                                                <TextBlock x:Name="VisualIssuesText" FontSize="13" TextWrapping="Wrap"
+                                                           LineHeight="20" Foreground="{DynamicResource TextBrush}"/>
+                                                <TextBlock x:Name="VisualIssuesHint" FontSize="12" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource MutedTextBrush}" Margin="0,8,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock x:Name="VisualNameText" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,5,0,2"/>
+                                        <TextBlock x:Name="VisualMetaText" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
+                                                   TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                        <Grid x:Name="VisualActions">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="VisualChooseButton" Click="ChooseVisualPackClick"
+                                                    Style="{StaticResource VisualAction}" MinHeight="30" Padding="10,5"/>
+                                            <Button Grid.Column="1" x:Name="VisualDraftEditButton" Tag="Visual" Click="EditDraftClick"
+                                                    Style="{StaticResource VisualAction}" Visibility="Collapsed" MinHeight="30" Padding="10,5" Margin="6,0,0,0"/>
+                                            <Button Grid.Column="2" x:Name="VisualClearButton" Click="ClearVisualPackClick"
+                                                    Style="{StaticResource PackRemoveButton}"
+                                                    AutomationProperties.Name="{DynamicResource CompleteRemovePack}" Margin="6,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="LoginPackCard" Grid.Column="2" Background="{DynamicResource ActionSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1" CornerRadius="9" Padding="8" Tag="Login"
+                                        AllowDrop="True" DragOver="PackDragOver" Drop="PackDrop">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{DynamicResource CompleteLoginPack}"
+                                                       FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Column="1" x:Name="LoginStateText"
+                                                       FontSize="12" FontWeight="SemiBold" Margin="8,0,0,0"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Border x:Name="LoginPreviewFrame" Background="{DynamicResource FieldBrush}"
+                                                CornerRadius="6" Height="90" ClipToBounds="True">
+                                            <Grid ClipToBounds="True">
+                                                <Rectangle IsHitTestVisible="False" Opacity="0.45">
+                                                    <Rectangle.Fill>
+                                                        <ImageBrush RenderOptions.BitmapScalingMode="Fant" ImageSource="{Binding Source, ElementName=LoginPreview}"
+                                                                    Stretch="UniformToFill"/>
+                                                    </Rectangle.Fill>
+                                                    <Rectangle.Effect>
+                                                        <BlurEffect Radius="18"/>
+                                                    </Rectangle.Effect>
+                                                </Rectangle>
+                                                <StackPanel x:Name="LoginEmpty" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Path Data="M2,4 H22 V20 H2 Z M10,8 L16,12 10,16 Z" Stroke="#FF939393" StrokeThickness="1.3" Stretch="Uniform"
+                                                          Width="27" Height="27" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="LoginDropText" Text="{DynamicResource CompleteDropZip}" Foreground="{DynamicResource MutedTextBrush}"
+                                                               FontSize="12" TextWrapping="Wrap" TextAlignment="Center" Margin="8,5,8,0"/>
+                                                </StackPanel>
+                                                <Image RenderOptions.BitmapScalingMode="Fant" x:Name="LoginPreview" Stretch="Uniform"/>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="LoginIssuesPanel" Visibility="Collapsed"
+                                                Background="{DynamicResource WarningSurfaceBrush}" BorderBrush="{DynamicResource WarningBorderBrush}"
+                                                BorderThickness="1" CornerRadius="6" Padding="12"
+                                                Margin="0,4,0,4">
+                                            <StackPanel>
+                                                <TextBlock x:Name="LoginIssuesStatus" FontSize="13"
+                                                           FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                                <TextBlock x:Name="LoginIssuesTitle" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                                                <TextBlock x:Name="LoginIssuesText" FontSize="13" TextWrapping="Wrap"
+                                                           LineHeight="20" Foreground="{DynamicResource TextBrush}"/>
+                                                <TextBlock x:Name="LoginIssuesHint" FontSize="12" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource MutedTextBrush}" Margin="0,8,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock x:Name="LoginNameText" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,5,0,2"/>
+                                        <TextBlock x:Name="LoginMetaText" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
+                                                   TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                        <Grid x:Name="LoginActions">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="LoginChooseButton" Click="ChooseLoginPackClick"
+                                                    Style="{StaticResource VisualAction}" MinHeight="30" Padding="10,5"/>
+                                            <Button Grid.Column="1" x:Name="LoginDraftEditButton" Tag="Login" Click="EditDraftClick"
+                                                    Style="{StaticResource VisualAction}" Visibility="Collapsed" MinHeight="30" Padding="10,5" Margin="6,0,0,0"/>
+                                            <Button Grid.Column="2" x:Name="LoginClearButton" Click="ClearLoginPackClick"
+                                                    Style="{StaticResource PackRemoveButton}"
+                                                    AutomationProperties.Name="{DynamicResource CompleteRemovePack}" Margin="6,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
                         </Grid>
-
-                        <TextBlock Grid.Row="1" Text="{DynamicResource CompleteVisualHint}" Style="{StaticResource SlotMeta}" Margin="0,8,0,10"/>
-
-                        <StackPanel Grid.Row="2" VerticalAlignment="Center">
-                            <TextBlock x:Name="VisualNameText" Text="{DynamicResource CompleteNoPackSelected}" FontWeight="SemiBold" FontSize="14"/>
-                            <TextBlock x:Name="VisualMetaText" Text="{DynamicResource CompleteChooseZipHint}" Style="{StaticResource SlotMeta}" Margin="0,4,0,0"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="{DynamicResource CompleteChooseZip}" Click="ChooseVisualPackClick" MinWidth="116"/>
-                            <Button Content="{DynamicResource Clear}" Click="ClearVisualPackClick" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"/>
-                        </StackPanel>
-                    </Grid>
-                </Border>
-
-                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource CardStyle}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
+                        <TextBlock Text="{DynamicResource CompleteOptionalHeading}" Foreground="{DynamicResource MutedTextBrush}"
+                                   FontSize="13" FontWeight="SemiBold" Margin="0,0,0,5"/>
                         <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{DynamicResource CompleteLoginPack}" Style="{StaticResource SlotTitle}"/>
-                            <TextBlock Grid.Column="1"
-                                       Text="{DynamicResource Required}"
-                                       Foreground="{StaticResource AccentBrush}"
-                                       FontSize="11"
-                                       FontWeight="SemiBold"
-                                       VerticalAlignment="Center"/>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Border x:Name="SoundPackCard" Grid.Column="0" Background="{DynamicResource ActionSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1" CornerRadius="9" Padding="8" Tag="Sound"
+                                        AllowDrop="True" DragOver="PackDragOver" Drop="PackDrop">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{DynamicResource CompleteSoundPack}"
+                                                       FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Column="1" x:Name="SoundStateText"
+                                                       FontSize="12" FontWeight="SemiBold" Margin="8,0,0,0"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Border x:Name="SoundPreviewFrame" Background="{DynamicResource FieldBrush}"
+                                                CornerRadius="6" Height="90" ClipToBounds="True">
+                                            <Grid ClipToBounds="True">
+                                                <Rectangle IsHitTestVisible="False" Opacity="0.45">
+                                                    <Rectangle.Fill>
+                                                        <ImageBrush RenderOptions.BitmapScalingMode="Fant" ImageSource="{Binding Source, ElementName=SoundPreview}"
+                                                                    Stretch="UniformToFill"/>
+                                                    </Rectangle.Fill>
+                                                    <Rectangle.Effect>
+                                                        <BlurEffect Radius="18"/>
+                                                    </Rectangle.Effect>
+                                                </Rectangle>
+                                                <StackPanel x:Name="SoundEmpty" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Path Data="M3,13 V11 A9,9 0 0 1 21,11 V13 M3,13 H7 V21 H4 A1,1 0 0 1 3,20 Z M21,13 H17 V21 H20 A1,1 0 0 0 21,20 Z" Stroke="#FF939393" StrokeThickness="1.3" Stretch="Uniform"
+                                                          Width="27" Height="27" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="SoundDropText" Text="{DynamicResource CompleteDropZip}" Foreground="{DynamicResource MutedTextBrush}"
+                                                               FontSize="12" TextWrapping="Wrap" TextAlignment="Center" Margin="8,5,8,0"/>
+                                                </StackPanel>
+                                                <Image RenderOptions.BitmapScalingMode="Fant" x:Name="SoundPreview" Stretch="Uniform"/>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="SoundIssuesPanel" Visibility="Collapsed"
+                                                Background="{DynamicResource WarningSurfaceBrush}" BorderBrush="{DynamicResource WarningBorderBrush}"
+                                                BorderThickness="1" CornerRadius="6" Padding="12"
+                                                Margin="0,4,0,4">
+                                            <StackPanel>
+                                                <TextBlock x:Name="SoundIssuesStatus" FontSize="13"
+                                                           FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                                <TextBlock x:Name="SoundIssuesTitle" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                                                <TextBlock x:Name="SoundIssuesText" FontSize="13" TextWrapping="Wrap"
+                                                           LineHeight="20" Foreground="{DynamicResource TextBrush}"/>
+                                                <TextBlock x:Name="SoundIssuesHint" FontSize="12" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource MutedTextBrush}" Margin="0,8,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock x:Name="SoundNameText" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,5,0,2"/>
+                                        <TextBlock x:Name="SoundMetaText" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
+                                                   TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                        <Grid x:Name="SoundActions">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="SoundChooseButton" Click="ChooseSoundPackClick"
+                                                    Style="{StaticResource VisualAction}" MinHeight="30" Padding="10,5"/>
+                                            <Button Grid.Column="1" x:Name="SoundDraftEditButton" Tag="Sound" Click="EditDraftClick"
+                                                    Style="{StaticResource VisualAction}" Visibility="Collapsed" MinHeight="30" Padding="10,5" Margin="6,0,0,0"/>
+                                            <Button Grid.Column="2" x:Name="SoundClearButton" Click="ClearSoundPackClick"
+                                                    Style="{StaticResource PackRemoveButton}"
+                                                    AutomationProperties.Name="{DynamicResource CompleteRemovePack}" Margin="6,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                                <Border x:Name="ColorPackCard" Grid.Column="2" Background="{DynamicResource ActionSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1" CornerRadius="9" Padding="8" Tag="Color"
+                                        AllowDrop="True" DragOver="PackDragOver" Drop="PackDrop">
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{DynamicResource CompleteColorPack}"
+                                                       FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Column="1" x:Name="ColorStateText"
+                                                       FontSize="12" FontWeight="SemiBold" Margin="8,0,0,0"
+                                                       VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Border x:Name="ColorPreviewFrame" Background="{DynamicResource FieldBrush}"
+                                                CornerRadius="6" Height="90" ClipToBounds="True">
+                                            <Grid ClipToBounds="True">
+                                                <Rectangle IsHitTestVisible="False" Opacity="0.45">
+                                                    <Rectangle.Fill>
+                                                        <ImageBrush RenderOptions.BitmapScalingMode="Fant" ImageSource="{Binding Source, ElementName=ColorPreview}"
+                                                                    Stretch="UniformToFill"/>
+                                                    </Rectangle.Fill>
+                                                    <Rectangle.Effect>
+                                                        <BlurEffect Radius="18"/>
+                                                    </Rectangle.Effect>
+                                                </Rectangle>
+                                                <StackPanel x:Name="ColorEmpty" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Path Data="M12,2 A10,10 0 1 0 12,22 H14 A2,2 0 0 0 14,18 A2,2 0 0 1 14,14 H17 A5,5 0 0 0 22,9 A10,10 0 0 0 12,2 M6,10 H7 M9,6 H10 M14,6 H15 M18,9 H19" Stroke="#FF939393" StrokeThickness="1.3" Stretch="Uniform"
+                                                          Width="27" Height="27" HorizontalAlignment="Center"/>
+                                                    <TextBlock x:Name="ColorDropText" Text="{DynamicResource CompleteDropZip}" Foreground="{DynamicResource MutedTextBrush}"
+                                                               FontSize="12" TextWrapping="Wrap" TextAlignment="Center" Margin="8,5,8,0"/>
+                                                </StackPanel>
+                                                <Image RenderOptions.BitmapScalingMode="Fant" x:Name="ColorPreview" Stretch="Uniform"/>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="ColorIssuesPanel" Visibility="Collapsed"
+                                                Background="{DynamicResource WarningSurfaceBrush}" BorderBrush="{DynamicResource WarningBorderBrush}"
+                                                BorderThickness="1" CornerRadius="6" Padding="12"
+                                                Margin="0,4,0,4">
+                                            <StackPanel>
+                                                <TextBlock x:Name="ColorIssuesStatus" FontSize="13"
+                                                           FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                                <TextBlock x:Name="ColorIssuesTitle" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource AccentBrush}" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                                                <TextBlock x:Name="ColorIssuesText" FontSize="13" TextWrapping="Wrap"
+                                                           LineHeight="20" Foreground="{DynamicResource TextBrush}"/>
+                                                <TextBlock x:Name="ColorIssuesHint" FontSize="12" TextWrapping="Wrap"
+                                                           Foreground="{DynamicResource MutedTextBrush}" Margin="0,8,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock x:Name="ColorNameText" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,5,0,2"/>
+                                        <TextBlock x:Name="ColorMetaText" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
+                                                   TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                        <Grid x:Name="ColorActions">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="ColorChooseButton" Click="ChooseColorPackClick"
+                                                    Style="{StaticResource VisualAction}" MinHeight="30" Padding="10,5"/>
+                                            <Button Grid.Column="1" x:Name="ColorDraftEditButton" Tag="Color" Click="EditDraftClick"
+                                                    Style="{StaticResource VisualAction}" Visibility="Collapsed" MinHeight="30" Padding="10,5" Margin="6,0,0,0"/>
+                                            <Button Grid.Column="2" x:Name="ColorClearButton" Click="ClearColorPackClick"
+                                                    Style="{StaticResource PackRemoveButton}"
+                                                    AutomationProperties.Name="{DynamicResource CompleteRemovePack}" Margin="6,0,0,0"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
                         </Grid>
-
-                        <TextBlock Grid.Row="1" Text="{DynamicResource CompleteLoginHint}" Style="{StaticResource SlotMeta}" Margin="0,8,0,10"/>
-
-                        <StackPanel Grid.Row="2" VerticalAlignment="Center">
-                            <TextBlock x:Name="LoginNameText" Text="{DynamicResource CompleteNoPackSelected}" FontWeight="SemiBold" FontSize="14"/>
-                            <TextBlock x:Name="LoginMetaText" Text="{DynamicResource CompleteChooseZipHint}" Style="{StaticResource SlotMeta}" Margin="0,4,0,0"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="{DynamicResource CompleteChooseZip}" Click="ChooseLoginPackClick" MinWidth="116"/>
-                            <Button Content="{DynamicResource Clear}" Click="ClearLoginPackClick" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"/>
-                        </StackPanel>
-                    </Grid>
-                </Border>
-
-                <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource CardStyle}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{DynamicResource CompleteSoundPack}" Style="{StaticResource SlotTitle}"/>
-                            <TextBlock Grid.Column="1" Text="{DynamicResource Optional}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" FontWeight="SemiBold"/>
-                        </Grid>
-
-                        <TextBlock Grid.Row="1" Text="{DynamicResource CompleteSoundHint}" Style="{StaticResource SlotMeta}" Margin="0,8,0,10"/>
-
-                        <StackPanel Grid.Row="2" VerticalAlignment="Center">
-                            <TextBlock x:Name="SoundNameText" Text="{DynamicResource CompleteNoPackSelected}" FontWeight="SemiBold" FontSize="14"/>
-                            <TextBlock x:Name="SoundMetaText" Text="{DynamicResource CompleteOptionalZipHint}" Style="{StaticResource SlotMeta}" Margin="0,4,0,0"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="{DynamicResource CompleteChooseZip}" Click="ChooseSoundPackClick" MinWidth="116"/>
-                            <Button Content="{DynamicResource Clear}" Click="ClearSoundPackClick" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"/>
-                        </StackPanel>
-                    </Grid>
-                </Border>
-
-                <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource CardStyle}">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{DynamicResource CompleteColorPack}" Style="{StaticResource SlotTitle}"/>
-                            <TextBlock Grid.Column="1" Text="{DynamicResource Optional}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" FontWeight="SemiBold"/>
-                        </Grid>
-
-                        <TextBlock Grid.Row="1" Text="{DynamicResource CompleteColorHint}" Style="{StaticResource SlotMeta}" Margin="0,8,0,10"/>
-
-                        <StackPanel Grid.Row="2" VerticalAlignment="Center">
-                            <TextBlock x:Name="ColorNameText" Text="{DynamicResource CompleteNoPackSelected}" FontWeight="SemiBold" FontSize="14"/>
-                            <TextBlock x:Name="ColorMetaText" Text="{DynamicResource CompleteOptionalZipHint}" Style="{StaticResource SlotMeta}" Margin="0,4,0,0"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
-                            <Button Content="{DynamicResource CompleteChooseZip}" Click="ChooseColorPackClick" MinWidth="116"/>
-                            <Button Content="{DynamicResource Clear}" Click="ClearColorPackClick" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"/>
-                        </StackPanel>
-                    </Grid>
-                </Border>
-            </Grid>
-
-            <Border Grid.Column="2" Style="{StaticResource CardStyle}" Padding="16">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-
-                    <TextBlock Text="{DynamicResource CompleteSummaryTitle}" Style="{StaticResource SectionTitle}"/>
-
-                    <StackPanel Grid.Row="1" Margin="0,2,0,12">
-                        <TextBlock x:Name="VisualSummaryText" Margin="0,0,0,8"/>
-                        <TextBlock x:Name="LoginSummaryText" Margin="0,0,0,8"/>
-                        <TextBlock x:Name="SoundSummaryText" Margin="0,0,0,8"/>
-                        <TextBlock x:Name="ColorSummaryText"/>
                     </StackPanel>
-
-                    <Border Grid.Row="2"
-                            Background="#FF10171D"
-                            BorderBrush="{StaticResource BorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="8"
-                            Padding="12"
-                            VerticalAlignment="Top">
+                </ScrollViewer>
+            </Border>
+            <Border x:Name="ContentSidebar" Grid.Column="2" Style="{StaticResource CardStyle}" Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PackListScrollBar}"/></ScrollViewer.Resources>
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource CompleteInstallBehaviorTitle}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
-                            <TextBlock Text="{DynamicResource CompleteInstallBehaviorText}"
-                                       Foreground="{StaticResource MutedTextBrush}"
-                                       TextWrapping="Wrap"
-                                       Margin="0,7,0,0"/>
+                            <TextBlock Text="{DynamicResource CompleteStateHeading}" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock x:Name="RequiredProgressText" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <Grid Height="5" Background="{DynamicResource TrackBrush}" Margin="0,10,0,8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Border x:Name="RequiredProgressFirst" Background="{DynamicResource AccentFillBrush}" Visibility="Collapsed"/>
+                                <Border x:Name="RequiredProgressSecond" Grid.Column="1" Background="{DynamicResource AccentFillBrush}" Visibility="Collapsed"/>
+                            </Grid>
+                            <TextBlock x:Name="OptionalProgressText" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" Margin="0,0,0,12"/>
+                            <Border Height="1" Background="{DynamicResource TrackBrush}" Margin="0,0,0,12"/>
+                            <TextBlock x:Name="VisualSummaryText" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="LoginSummaryText" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="SoundSummaryText" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="ColorSummaryText" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,10"/>
+                            <Border Height="1" Background="{DynamicResource TrackBrush}" Margin="0,4,0,12"/>
+                            <TextBlock Text="{Binding TotalSizeText}" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,16"/>
+                            <TextBlock Text="{DynamicResource CompleteInstallBehaviorTitle}" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource CompleteIndependentHint}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" TextWrapping="Wrap"/>
                         </StackPanel>
-                    </Border>
-
-                    <TextBlock Grid.Row="3"
-                               x:Name="StatusTextBlock"
-                               Text="{DynamicResource CompleteStatusSelect}"
-                               Foreground="{StaticResource MutedTextBrush}"
-                               TextWrapping="Wrap"
-                               Margin="0,12,0,12"/>
-
-                    <StackPanel Grid.Row="4">
-                        <Button Content="{DynamicResource ExportCompletePackZip}"
-                                Click="ExportZipClick"
-                                MinHeight="40"/>
-                        <Button Content="{DynamicResource ShareCommunityPack}"
-                                Click="ShareCommunityPackClick"
-                                Style="{StaticResource SecondaryButton}"
-                                MinHeight="40"
-                                Margin="0,8,0,0"/>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="1">
+                        <Border x:Name="ExportBlockedPanel" Visibility="Collapsed"
+                                Background="{DynamicResource WarningSurfaceBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1"
+                                CornerRadius="8" Padding="12" Margin="0,8,0,10">
+                            <StackPanel>
+                                <DockPanel LastChildFill="True" Margin="0,0,0,7">
+                                    <TextBlock DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets"
+                                               Text="&#xE72E;" Foreground="{DynamicResource WarningTextBrush}" FontSize="16" Margin="0,0,8,0"/>
+                                    <TextBlock Text="{DynamicResource CompleteExportBlocked}" Foreground="{DynamicResource WarningTextBrush}"
+                                               FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap"/>
+                                </DockPanel>
+                                <TextBlock x:Name="ExportBlockedReason" TextWrapping="Wrap" FontSize="13"/>
+                                <TextBlock x:Name="ExportBlockedHint" TextWrapping="Wrap" FontSize="12"
+                                           Foreground="{DynamicResource MutedTextBrush}" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Button x:Name="ResolveBlockButton" Visibility="Collapsed" Click="ResolveBlockClick"
+                                Style="{StaticResource VisualPrimary}" MinHeight="42" Margin="0,0,0,8"/>
+                        <Button x:Name="ContinueExportButton" Content="{DynamicResource AudioContinueExport}"
+                                Tag="Export" Click="ChangeStep" IsEnabled="{Binding ContentReady}"
+                                Style="{StaticResource VisualPrimary}" MinHeight="42"/>
+                        <Button Content="{DynamicResource LoginThemeTestAction}" Click="TestInThemeClick"
+                                IsEnabled="{Binding ThemeTestReady}" Style="{StaticResource VisualAction}" MinHeight="36" Margin="0,8,0,0"/>
                     </StackPanel>
                 </Grid>
             </Border>
         </Grid>
+        <Grid x:Name="ExportWorkspace" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="340"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource CardStyle}" Padding="18">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ScrollViewer.Resources>
+                        <Style TargetType="ScrollBar" BasedOn="{StaticResource PackListScrollBar}"/>
+                    </ScrollViewer.Resources>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource VisualExportHeading}" FontSize="23" FontWeight="SemiBold"/>
+                        <TextBlock Text="{DynamicResource VisualExportHint}" Foreground="{DynamicResource MutedTextBrush}"
+                                   FontSize="13" TextWrapping="Wrap" Margin="0,5,0,18"/>
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <StackPanel.Resources>
+                                    <Style TargetType="TextBox" BasedOn="{StaticResource VisualTextInput}"/>
+                                </StackPanel.Resources>
+                                <TextBlock Text="{DynamicResource VisualMetadataHeading}" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                                <Label Content="{DynamicResource VisualRequiredName}"/>
+                                <TextBox x:Name="PackNameTextBox" TextChanged="MetadataTextChanged"/>
+                                <Label Content="{DynamicResource VisualRequiredAuthor}" Margin="0,12,0,0"/>
+                                <TextBox x:Name="AuthorTextBox" TextChanged="MetadataTextChanged"/>
+                                <Label Content="{DynamicResource VisualRequiredVersion}" Margin="0,12,0,0"/>
+                                <TextBox x:Name="VersionTextBox" MaxLength="32"
+                                         Text="{DynamicResource DefaultVersion}" TextChanged="MetadataTextChanged"/>
+                                <Grid Margin="0,12,0,0">
+                                    <Label Content="{DynamicResource AudioDescriptionRequired}"/>
+                                    <TextBlock HorizontalAlignment="Right" Foreground="{DynamicResource MutedTextBrush}"
+                                               FontSize="11" Text="{Binding Text.Length, ElementName=DescriptionTextBox, StringFormat={}{0}/160}"/>
+                                </Grid>
+                                <TextBox x:Name="DescriptionTextBox" Height="112" MaxLength="160" AcceptsReturn="True"
+                                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" TextChanged="MetadataTextChanged"/>
+                            </StackPanel>
+                            <StackPanel x:Name="ExportPreviewPanel" Grid.Column="2">
+                                <TextBlock Text="{DynamicResource CommunityPreviewTitle}" FontSize="14" FontWeight="SemiBold"
+                                           TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                <Border x:Name="CommunityDropZone" Background="{DynamicResource FieldBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                        BorderThickness="1" CornerRadius="9" ClipToBounds="True" Padding="10" Height="235"
+                                        AllowDrop="True" DragOver="CommunityPreviewDragOver" DragLeave="CommunityPreviewDragLeave" Drop="CommunityPreviewDrop">
+                                    <Grid>
+                                        <Image RenderOptions.BitmapScalingMode="Fant" x:Name="CommunityPreviewImage" Stretch="Uniform"/>
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <StackPanel.Style>
+                                                <Style TargetType="StackPanel">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Source, ElementName=CommunityPreviewImage}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBlock Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="32"
+                                                       Foreground="{DynamicResource MutedTextBrush}" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{DynamicResource VisualDropPreview}" FontSize="15" FontWeight="SemiBold"
+                                                       TextWrapping="Wrap" TextAlignment="Center" Margin="0,12,0,6"/>
+                                            <TextBlock Text="JPG / PNG" Foreground="{DynamicResource MutedTextBrush}"
+                                                       HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                                            <Button Content="{DynamicResource ChooseCommunityPreview}" Click="ChooseCommunityPreviewClick"
+                                                    Style="{StaticResource VisualAction}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                                <TextBlock x:Name="CommunityPreviewFileText" Text="{DynamicResource CommunityPreviewNone}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Foreground="{DynamicResource MutedTextBrush}" FontSize="12" Margin="0,8,0,8"/>
+                                <Button Content="{DynamicResource VisualReplacePreview}" Click="ChooseCommunityPreviewClick"
+                                        IsEnabled="{Binding IsEnabled, ElementName=ClearCommunityPreviewButton}"
+                                        >
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource VisualAction}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsEnabled, ElementName=ClearCommunityPreviewButton}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button x:Name="ClearCommunityPreviewButton" Content="{DynamicResource RemoveCommunityPreview}"
+                                        Click="ClearCommunityPreviewClick" IsEnabled="False"
+                                        Style="{StaticResource VisualQuietAction}" Foreground="{DynamicResource DangerTextBrush}" Margin="0,4,0,4"/>
+                                <TextBlock Text="{DynamicResource VisualExportPreviewHint}" FontSize="12" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource MutedTextBrush}"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Height="1" Background="{DynamicResource TrackBrush}" Margin="0,18,0,12"/>
+                        <TextBlock Text="{DynamicResource RedesignInstall}" Foreground="{DynamicResource MutedTextBrush}"
+                                   FontSize="13" TextWrapping="Wrap"/>
+                        <TextBlock Text="{DynamicResource PackIdLabel}" FontSize="12" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                        <TextBlock x:Name="PackIdValueTextBlock" Text="{DynamicResource PackIdPending}"
+                                   TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <Border x:Name="ExportSidebar" Grid.Column="2" Style="{StaticResource CardStyle}" Padding="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ScrollViewer.Resources><Style TargetType="ScrollBar" BasedOn="{StaticResource PackListScrollBar}"/></ScrollViewer.Resources>
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource VisualExportSummary}" Style="{StaticResource SectionTitle}"/>
+
+                            <ItemsControl ItemsSource="{Binding ExportChecklist}" ItemTemplate="{StaticResource PackChecklistItemTemplate}"/>
+                            <Border Height="1" Background="{DynamicResource TrackBrush}" Margin="0,4,0,12"/>
+                            <ItemsControl ItemsSource="{Binding ExportMissingDetails}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" Foreground="{DynamicResource WarningTextBrush}" TextWrapping="Wrap"
+                                                   FontSize="12" Margin="0,0,0,8"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{DynamicResource VisualExportDetailsReady}" Foreground="{DynamicResource SuccessTextBrush}" TextWrapping="Wrap" FontSize="13">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ExportDetailsReady}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="1">
+                        <CheckBox x:Name="ExportIndividualPacks" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,8">
+                            <TextBlock Text="{DynamicResource CompleteExportSeparate}" TextWrapping="Wrap"/>
+                        </CheckBox>
+                        <TextBlock Text="{DynamicResource CompleteExportSeparateHint}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,10"/>
+                        <Button Content="{DynamicResource ExportCompletePackZip}" Click="ExportZipClick"
+                                IsEnabled="{Binding ExportDetailsReady}" Style="{StaticResource VisualPrimary}" MinHeight="42"/>
+                        <Button Content="{DynamicResource PlayniteImportAction}" Click="ImportIntoPlayniteClick"
+                                IsEnabled="{Binding ExportDetailsReady}" Style="{StaticResource VisualAction}" MinHeight="36" Margin="0,8,0,0"/>
+                        <Button Content="{DynamicResource LoginThemeTestAction}" Click="TestInThemeClick"
+                                IsEnabled="{Binding ThemeTestReady}" Style="{StaticResource VisualAction}" MinHeight="36" Margin="0,8,0,0"/>
+                        <Button Content="{DynamicResource ShareCommunityPack}" Click="ShareCommunityPackClick"
+                                IsEnabled="{Binding ExportDetailsReady}" Style="{StaticResource VisualAction}" MinHeight="36" Margin="0,8,0,0"/>
+                        <TextBlock Text="{DynamicResource VisualShareHint}" Foreground="{DynamicResource MutedTextBrush}"
+                                   TextWrapping="Wrap" FontSize="11" Margin="0,6,0,10"/>
+                        <Button Content="{DynamicResource VisualBackToContent}" Tag="Content" Click="ChangeStep"
+                                Style="{StaticResource VisualAction}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+            </Grid>
+        </ScrollViewer>
+        <TextBlock Grid.Row="2" x:Name="StatusTextBlock" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" Margin="0,8,0,0" TextTrimming="CharacterEllipsis"/>
     </Grid>
 </UserControl>

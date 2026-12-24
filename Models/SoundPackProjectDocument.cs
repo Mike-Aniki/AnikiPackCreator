@@ -8,6 +8,7 @@ public sealed class SoundPackProjectDocument
     public string Author { get; set; } = string.Empty;
     public string Version { get; set; } = "1.0.0";
     public string Description { get; set; } = string.Empty;
+    public string? CommunityPreviewPath { get; set; }
     public List<SoundPackSoundProjectState> Sounds { get; set; } = [];
 }
 

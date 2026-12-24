@@ -14,12 +14,15 @@ public static class CompletePackExportService
         string author,
         string version,
         string description,
+        string? communityPreviewPath,
         PackArchiveInfo visualPack,
         PackArchiveInfo loginPack,
         PackArchiveInfo? soundPack,
         PackArchiveInfo? colorPack,
         Action<int, string>? progress = null)
     {
+        PackValidationService.EnsureExportCommon(
+            PackArchiveKind.Complete, packId, packName, author, version, description, communityPreviewPath);
         if (string.IsNullOrWhiteSpace(packName))
         {
             throw new InvalidOperationException(Loc.Get("ServiceCompletePackNameRequired"));
@@ -81,6 +84,8 @@ public static class CompletePackExportService
                 }
 
                 var creatorVersion = typeof(CompletePackExportService).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+                CommunityPreviewService.AddPreviewToArchive(archive, communityPreviewPath);
+
                 var manifestEntry = archive.CreateEntry("completepack.json", CompressionLevel.Optimal);
                 using var manifestStream = manifestEntry.Open();
                 JsonSerializer.Serialize(manifestStream, new
@@ -105,7 +110,9 @@ public static class CompletePackExportService
                 }, new JsonSerializerOptions { WriteIndented = true });
             }
 
+            ProcessingWindow.ReportFinalizing();
             ValidateGeneratedZip(temporaryZipPath, soundPack is not null, colorPack is not null);
+            ProcessingWindow.CheckCancellation();
             File.Move(temporaryZipPath, destinationZipPath, true);
         }
         finally

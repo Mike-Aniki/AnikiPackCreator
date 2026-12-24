@@ -19,6 +19,7 @@ public static class SoundPackProjectService
         string author,
         string version,
         string description,
+        string? communityPreviewPath,
         IEnumerable<SoundPackSoundState> sounds)
     {
         var projectDirectory = Path.GetDirectoryName(projectPath) ?? Environment.CurrentDirectory;
@@ -31,6 +32,7 @@ public static class SoundPackProjectService
             Author = author?.Trim() ?? string.Empty,
             Version = string.IsNullOrWhiteSpace(version) ? "1.0.0" : version.Trim(),
             Description = description?.Trim() ?? string.Empty,
+            CommunityPreviewPath = MakePortablePath(projectDirectory, communityPreviewPath),
             Sounds = sounds.Select(sound => new SoundPackSoundProjectState
             {
                 Key = sound.Key,
@@ -60,6 +62,8 @@ public static class SoundPackProjectService
         document.Sounds ??= [];
 
         var projectDirectory = Path.GetDirectoryName(projectPath) ?? Environment.CurrentDirectory;
+        if (!string.IsNullOrWhiteSpace(document.CommunityPreviewPath) && !Path.IsPathRooted(document.CommunityPreviewPath))
+            document.CommunityPreviewPath = Path.GetFullPath(Path.Combine(projectDirectory, document.CommunityPreviewPath));
         foreach (var sound in document.Sounds)
         {
             if (!string.IsNullOrWhiteSpace(sound.SourcePath) && !Path.IsPathRooted(sound.SourcePath))
@@ -79,6 +83,13 @@ public static class SoundPackProjectService
                 document.Sounds.RemoveAll(item => item.Key == "change-page");
                 document.Sounds.Add(new SoundPackSoundProjectState { Key="change-page", SourcePath=legacy.SourcePath });
             }
+        }
+        var current = document.Sounds.FirstOrDefault(item => string.Equals(item.Key, "open-panel", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(item.SourcePath));
+        var legacyPanel = document.Sounds.FirstOrDefault(item => string.Equals(item.Key, "change-display", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(item.SourcePath));
+        if (current is null && legacyPanel is not null)
+        {
+            document.Sounds.RemoveAll(item => string.Equals(item.Key, "open-panel", StringComparison.OrdinalIgnoreCase));
+            document.Sounds.Add(new SoundPackSoundProjectState { Key = "open-panel", SourcePath = legacyPanel.SourcePath });
         }
         return document;
     }

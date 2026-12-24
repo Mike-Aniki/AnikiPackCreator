@@ -1,0 +1,62 @@
+<Window x:Class="AnikiVisualPackCreator.ProcessingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="540" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Title="{DynamicResource ProcessingTitle}" FontFamily="{DynamicResource UiFont}">
+    <Border Padding="22" CornerRadius="12" Background="{DynamicResource PanelBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+        <StackPanel>
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="IconBadge" Width="42" Height="42" CornerRadius="21" Background="{DynamicResource SelectedSurfaceBrush}">
+                    <Path x:Name="HeaderIcon" Data="M2,7 L12,2 L22,7 L12,12 Z M2,12 L12,17 L22,12 M2,17 L12,22 L22,17"
+                          Stroke="{DynamicResource AccentFillBrush}" StrokeThickness="1.7" StrokeLineJoin="Round"
+                          Width="23" Height="23" Stretch="Uniform"/>
+                </Border>
+                <TextBlock x:Name="HeadingText" Grid.Column="1" FontSize="21" FontWeight="SemiBold"
+                           TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0,8,0"/>
+                <Button x:Name="CloseButton" Grid.Column="2" Style="{StaticResource DialogClose}"
+                        Click="ActionClick" AutomationProperties.Name="{DynamicResource ProcessingClose}">
+                    <Path Data="M2,2 L14,14 M14,2 L2,14" Stroke="{DynamicResource MutedTextBrush}" StrokeThickness="1.7"
+                          Width="13" Height="13" Stretch="Uniform"/>
+                </Button>
+            </Grid>
+            <TextBlock x:Name="DetailText" TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" FontSize="14"/>
+            <Border x:Name="OutputCard" Visibility="Collapsed" Background="{DynamicResource FieldBrush}" CornerRadius="7"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="12" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Path Data="M4,2 H15 L20,7 V22 H4 Z M15,2 V7 H20 M10,4 V7 M12,7 V10 M10,10 V13 M12,13 V16 M10,16 V19"
+                          Stroke="{DynamicResource AccentFillBrush}" StrokeThickness="1.5" Stretch="Uniform" Width="23" Height="27"
+                          VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock x:Name="OutputName" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap"/>
+                        <TextBox x:Name="OutputDirectory" IsReadOnly="True" TextWrapping="Wrap" FontSize="12"
+                                 Foreground="{DynamicResource MutedTextBrush}" Background="Transparent" BorderThickness="0"
+                                 Padding="0,3,0,0" MaxHeight="110" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <ProgressBar x:Name="WorkProgress" Height="8" Margin="0,18,0,0" IsIndeterminate="True"
+                         Foreground="{DynamicResource AccentFillBrush}" Background="{DynamicResource TrackBrush}" BorderThickness="0"/>
+            <TextBlock x:Name="ProgressText" Visibility="Collapsed" Margin="0,7,0,0"
+                       Foreground="{DynamicResource MutedTextBrush}" HorizontalAlignment="Right" TextWrapping="Wrap"/>
+            <WrapPanel HorizontalAlignment="Right" Margin="0,18,0,0">
+                <Button x:Name="ActionButton" Content="{DynamicResource ProcessingCancel}"
+                        Click="ActionClick" MinWidth="92" Style="{StaticResource DialogSecondary}"/>
+                <Button x:Name="FolderButton" Content="{DynamicResource DialogOpenFolder}"
+                        Visibility="Collapsed" Click="OpenFolderClick" Margin="8,0,0,0"
+                        Style="{StaticResource DialogPrimary}"/>
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+</Window>

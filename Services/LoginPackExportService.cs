@@ -1,4 +1,4 @@
-﻿using AnikiVisualPackCreator.Models;
+using AnikiVisualPackCreator.Models;
 using Loc = AnikiVisualPackCreator.Localization.LocalizationService;
 using System.IO.Compression;
 using System.Text.Json;
@@ -16,9 +16,12 @@ public static class LoginPackExportService
         string author,
         string version,
         string description,
+        string? communityPreviewPath,
         string videoSourcePath,
         Action<int, string>? progress = null)
     {
+        PackValidationService.EnsureExportCommon(
+            PackArchiveKind.Login, packId, packName, author, version, description, communityPreviewPath);
         if (string.IsNullOrWhiteSpace(packName))
         {
             throw new InvalidOperationException(Loc.Get("ServiceLoginPackNameRequired"));
@@ -67,6 +70,8 @@ public static class LoginPackExportService
                 }
 
                 var creatorVersion = typeof(LoginPackExportService).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+                CommunityPreviewService.AddPreviewToArchive(archive, communityPreviewPath);
+
                 var manifestEntry = archive.CreateEntry("loginpack.json", CompressionLevel.Optimal);
                 using var manifestStream = manifestEntry.Open();
                 JsonSerializer.Serialize(manifestStream, new
@@ -96,7 +101,9 @@ public static class LoginPackExportService
                 }, new JsonSerializerOptions { WriteIndented = true });
             }
 
+            ProcessingWindow.ReportFinalizing();
             ValidateGeneratedZip(temporaryZipPath);
+            ProcessingWindow.CheckCancellation();
             File.Move(temporaryZipPath, destinationZipPath, true);
         }
         finally

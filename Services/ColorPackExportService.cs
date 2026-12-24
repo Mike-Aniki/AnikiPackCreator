@@ -16,8 +16,11 @@ public static class ColorPackExportService
         string author,
         string version,
         string description,
+        string? communityPreviewPath,
         ColorPackPalette palette)
     {
+        PackValidationService.EnsureExportCommon(
+            PackArchiveKind.Color, packId, packName, author, version, description, communityPreviewPath);
         if (string.IsNullOrWhiteSpace(packName))
         {
             throw new InvalidOperationException(Loc.Get("ServiceColorPackNameRequired"));
@@ -56,6 +59,8 @@ public static class ColorPackExportService
                     writer.Write(xaml);
                 }
 
+                CommunityPreviewService.AddPreviewToArchive(archive, communityPreviewPath);
+
                 var manifestEntry = archive.CreateEntry("colorpack.json", CompressionLevel.Optimal);
                 using var manifestStream = manifestEntry.Open();
                 var creatorVersion = typeof(ColorPackExportService).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
@@ -70,12 +75,16 @@ public static class ColorPackExportService
                     description = description?.Trim() ?? string.Empty,
                     template = ColorPackPalette.ReferenceTemplateId,
                     resource = "colors.xaml",
+                    expertOverrides = palette.ExpertOverrides,
+                    extraColors = palette.ExtraColors,
+                    automaticColors = palette.AutomaticColors,
                     createdWith = "Aniki Pack Creator",
                     creatorVersion,
                     masterColors = new
                     {
                         badges = palette.Badges,
                         activeButtons = palette.ActiveButtons,
+                        activeButtonText = palette.ActiveButtonText,
                         outgoingMessages = palette.OutgoingMessages,
                         cinematicOverlay = palette.CinematicOverlay,
                         primaryAccent = palette.PrimaryAccent,
@@ -97,7 +106,9 @@ public static class ColorPackExportService
                 }, new JsonSerializerOptions { WriteIndented = true });
             }
 
+            ProcessingWindow.ReportFinalizing();
             ValidateGeneratedZip(temporaryPath);
+            ProcessingWindow.CheckCancellation();
             File.Move(temporaryPath, destinationZipPath, true);
         }
         finally
@@ -126,8 +137,11 @@ public static class ColorPackExportService
             .Select(element => (string?)element.Attribute(x + "Key"))
             .Where(key => !string.IsNullOrWhiteSpace(key))
             .ToHashSet(StringComparer.Ordinal);
-        if (actualKeys.Count != actualKeys.Distinct(StringComparer.Ordinal).Count() ||
-            !expectedKeys.Concat(new[] { "BadgeBackgroundBrush", "ActiveButtonBackgroundBrush", "OutgoingMessageBackgroundBrush", "SocialVoiceVolumeBrush", "SocialVoiceBorderBrush" }).ToHashSet(StringComparer.Ordinal).SetEquals(actualKeys))
+        if (actualKeys.Any(key => RetiredColorResources.Contains(key!)) ||
+            actualKeys.Count != actualKeys.Distinct(StringComparer.Ordinal).Count() ||
+            !expectedKeys.Concat(new[] { "BadgeBackgroundBrush", "ActiveButtonBackgroundBrush",
+                "ActiveButtonForegroundBrush", "GameImageSourceTabActiveForeground",
+                "OutgoingMessageBackgroundBrush", "SocialVoiceVolumeBrush", "SocialVoiceBorderBrush" }).ToHashSet(StringComparer.Ordinal).SetEquals(actualKeys))
         {
             throw new InvalidDataException(Loc.Get("ServiceColorResourceKeysInvalid"));
         }

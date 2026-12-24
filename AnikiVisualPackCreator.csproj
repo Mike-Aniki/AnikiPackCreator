@@ -1,9 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>2.0.0</Version>
-    <AssemblyVersion>2.0.0.0</AssemblyVersion>
-    <FileVersion>2.0.0.0</FileVersion>
+    <StartupObject>AnikiVisualPackCreator.Program</StartupObject>
+    <Version>3.0.6</Version>
+    <AssemblyVersion>3.0.6.0</AssemblyVersion>
+    <FileVersion>3.0.6.0</FileVersion>
+    <InformationalVersion>3.0.6</InformationalVersion>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
@@ -18,13 +20,30 @@
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Installer/**</DefaultItemExcludes>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Tools\ffmpeg.exe.gz" LogicalName="AnikiPackCreator.FFmpeg.exe.gz" />
+    <EmbeddedResource Include="Tools\FFmpeg-LICENSE.txt" LogicalName="AnikiPackCreator.FFmpeg.License.txt" />
+  </ItemGroup>
+  <Target Name="RequireEmbeddedFFmpeg" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('Tools\ffmpeg.exe.gz') Or !Exists('Tools\FFmpeg-LICENSE.txt')" Text="Run Prepare-FFmpeg.ps1 before building to prepare the compressed FFmpeg resource and license. See Tools/README.txt." />
+  </Target>
 
   <ItemGroup>
     <Resource Include="Assets\AnikiPackCreator.ico" />
     <Resource Include="Assets\AppIcon.png" />
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Home\*.png" />
+    <EmbeddedResource Include="Assets\OriginalAudio\*.*" LogicalName="AnikiPackCreator.OriginalAudio.%(Filename)%(Extension)" />
     <Resource Include="Assets\ColorPackPreviewBackground.jpeg" />
     <Resource Include="Assets\PreviewOverlays\*.png" />
+    <Resource Include="Assets\Covers\*.jpg" />
     <Page Remove="Templates\3.GoldenGraphite.xaml" />
     <EmbeddedResource Include="Templates\3.GoldenGraphite.xaml" LogicalName="AnikiPackCreator.GoldenGraphiteTemplate.xaml" />
   </ItemGroup>

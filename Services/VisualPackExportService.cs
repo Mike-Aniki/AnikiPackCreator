@@ -9,6 +9,21 @@ namespace AnikiVisualPackCreator.Services;
 
 public static class VisualPackExportService
 {
+    internal static void WriteImage(VisualPackAssetState asset, Stream destination)
+    {
+        if (asset.IsFinalAsset && Math.Abs(asset.Zoom - 1.0) < 0.0001 &&
+            Math.Abs(asset.PanX) < 0.0001 && Math.Abs(asset.PanY) < 0.0001 && !asset.FlipHorizontal)
+        {
+            using var original = new FileStream(asset.SourcePath!, FileMode.Open, FileAccess.Read, FileShare.Read);
+            original.CopyTo(destination);
+            return;
+        }
+
+        var source = ImageRenderService.LoadBitmap(asset.SourcePath!);
+        var output = ImageRenderService.Render(source, asset.Definition.Width, asset.Definition.Height, asset);
+        ImageRenderService.EncodeJpeg(output, destination);
+    }
+
     public static void Export(
         string destinationZipPath,
         string packId,
@@ -16,9 +31,12 @@ public static class VisualPackExportService
         string author,
         string version,
         string description,
+        string? communityPreviewPath,
         IReadOnlyCollection<VisualPackAssetState> assets,
         Action<int, string>? progress = null)
     {
+        PackValidationService.EnsureExportCommon(
+            PackArchiveKind.Visual, packId, packName, author, version, description, communityPreviewPath);
         var missing = assets.Where(asset => !asset.IsReady && !asset.Definition.Optional).Select(asset => asset.FileName).ToList();
         if (missing.Count > 0)
         {
@@ -59,17 +77,12 @@ public static class VisualPackExportService
                     index++;
                     progress?.Invoke(index, asset.DisplayName);
 
-                    var source = ImageRenderService.LoadBitmap(asset.SourcePath!);
-                    var output = ImageRenderService.Render(
-                        source,
-                        asset.Definition.Width,
-                        asset.Definition.Height,
-                        asset);
-
                     var entry = archive.CreateEntry(asset.FileName, CompressionLevel.Optimal);
                     using var entryStream = entry.Open();
-                    ImageRenderService.EncodeJpeg(output, entryStream);
+                    WriteImage(asset, entryStream);
                 }
+
+                CommunityPreviewService.AddPreviewToArchive(archive, communityPreviewPath);
 
                 var creatorVersion = typeof(VisualPackExportService).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
                 var manifestEntry = archive.CreateEntry("visualpack.json", CompressionLevel.Optimal);
@@ -88,7 +101,9 @@ public static class VisualPackExportService
                 }, new JsonSerializerOptions { WriteIndented = true });
             }
 
+            ProcessingWindow.ReportFinalizing();
             ValidateGeneratedZip(temporaryZipPath);
+            ProcessingWindow.CheckCancellation();
             File.Move(temporaryZipPath, destinationZipPath, true);
         }
         finally
@@ -131,7 +146,7 @@ public static class VisualPackExportService
                 BitmapCacheOption.OnLoad);
             var frame = decoder.Frames[0];
 
-            if (frame.PixelWidth != definition.Width || frame.PixelHeight != definition.Height)
+            if (!definition.AcceptsSize(frame.PixelWidth, frame.PixelHeight))
             {
                 throw new InvalidDataException(Loc.Format(
                     "ServiceGeneratedInvalidDimensions",

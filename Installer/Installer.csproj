@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>AnikiPackCreator-Setup</AssemblyName>
+    <Product>Aniki Pack Creator</Product>
+    <Company>Mike Aniki</Company>
+    <ApplicationIcon>../Assets/AnikiPackCreator.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="../Assets/AppIcon.png" Link="CreatorIcon.png" />
+    <Resource Include="../Assets/Fonts/*.ttf" Link="Assets/Fonts/%(Filename)%(Extension)" />
+    <Page Include="../Themes/AnikiAppearance.xaml" Link="Themes/AnikiAppearance.xaml" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(VelopackSetupPath)' != ''">
+    <EmbeddedResource Include="$(VelopackSetupPath)" LogicalName="CreatorSetup.exe" />
+  </ItemGroup>
+  <Target Name="RequireVelopackSetup" BeforeTargets="PrepareForPublish">
+    <Error Condition="!Exists('$(VelopackSetupPath)')" Text="Build the embedded installer with Build-WindowsRelease.ps1." />
+  </Target>
+</Project>

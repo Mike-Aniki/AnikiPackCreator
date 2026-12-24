@@ -8,7 +8,11 @@ public static class Mp4InspectorService
 {
     public const long MaxFileSizeBytes = 50L * 1024L * 1024L;
 
-    public static LoginPackMediaInfo Inspect(string path)
+    public static LoginPackMediaInfo Inspect(string path) => Inspect(path, enforceSizeLimit: true);
+
+    internal static LoginPackMediaInfo InspectForAdaptation(string path) => Inspect(path, enforceSizeLimit: false);
+
+    private static LoginPackMediaInfo Inspect(string path, bool enforceSizeLimit)
     {
         ValidateExistingFile(path);
 
@@ -18,7 +22,7 @@ public static class Mp4InspectorService
         }
 
         var fileInfo = new FileInfo(path);
-        if (fileInfo.Length >= MaxFileSizeBytes)
+        if (enforceSizeLimit && fileInfo.Length >= MaxFileSizeBytes)
         {
             throw new InvalidDataException(Loc.Format("ServiceLoginFileTooLarge", FormatBytes(MaxFileSizeBytes)));
         }
@@ -51,6 +55,7 @@ public static class Mp4InspectorService
 
         var audioTrack = context.Tracks.FirstOrDefault(track =>
             string.Equals(track.HandlerType, "soun", StringComparison.OrdinalIgnoreCase));
+        var duration = GetDuration(videoTrack);
 
         return new LoginPackMediaInfo
         {
@@ -58,7 +63,10 @@ public static class Mp4InspectorService
             FileSizeBytes = fileInfo.Length,
             Width = videoTrack.Width,
             Height = videoTrack.Height,
-            Duration = GetDuration(videoTrack),
+            Duration = duration,
+            FramesPerSecond = videoTrack.SampleCount > 0 && duration is { TotalSeconds: > 0 } videoDuration
+                ? videoTrack.SampleCount / videoDuration.TotalSeconds
+                : null,
             VideoCodecId = videoTrack.Codec ?? string.Empty,
             VideoCodecDisplay = videoCodecDisplay,
             HasAudioTrack = audioTrack is not null,
@@ -94,15 +102,15 @@ public static class Mp4InspectorService
     {
         if (bytes < 1024)
         {
-            return $"{bytes} B";
+            return $"{bytes} {(AnikiVisualPackCreator.Localization.LocalizationService.ActiveLanguage == "fr" ? "o" : "B")}";
         }
 
         if (bytes < 1024L * 1024L)
         {
-            return $"{bytes / 1024d:0.0} KB";
+            return $"{bytes / 1024d:0.0} {(AnikiVisualPackCreator.Localization.LocalizationService.ActiveLanguage == "fr" ? "Ko" : "KB")}";
         }
 
-        return $"{bytes / (1024d * 1024d):0.0} MB";
+        return $"{bytes / (1024d * 1024d):0.0} {(AnikiVisualPackCreator.Localization.LocalizationService.ActiveLanguage == "fr" ? "Mo" : "MB")}";
     }
 
     public static string FormatDuration(TimeSpan? duration)
@@ -209,6 +217,14 @@ public static class Mp4InspectorService
 
                 case "stsd" when currentTrack is not null:
                     ParseSampleDescription(reader, boxEnd, currentTrack);
+                    break;
+
+                case "stsz" or "stz2" when currentTrack is not null:
+                    if (boxEnd - stream.Position >= 12)
+                    {
+                        stream.Position += 8;
+                        currentTrack.SampleCount = ReadUInt32BigEndian(reader);
+                    }
                     break;
 
                 case "tkhd" when currentTrack is not null:
@@ -383,6 +399,7 @@ public static class Mp4InspectorService
         public string? Codec { get; set; }
         public uint TimeScale { get; set; }
         public ulong DurationUnits { get; set; }
+        public uint SampleCount { get; set; }
         public int Width { get; set; }
         public int Height { get; set; }
     }

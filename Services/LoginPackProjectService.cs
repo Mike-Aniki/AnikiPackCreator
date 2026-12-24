@@ -18,6 +18,7 @@ public static class LoginPackProjectService
         string author,
         string version,
         string description,
+        string? communityPreviewPath,
         string? videoSourcePath)
     {
         var projectDirectory = Path.GetDirectoryName(projectPath) ?? Environment.CurrentDirectory;
@@ -30,6 +31,8 @@ public static class LoginPackProjectService
             Author = author?.Trim() ?? string.Empty,
             Version = string.IsNullOrWhiteSpace(version) ? "1.0.0" : version.Trim(),
             Description = description?.Trim() ?? string.Empty,
+            CommunityPreviewPath = MakePortablePath(projectDirectory,
+                VisualPackClipboardImages.CopyToProject(projectPath, communityPreviewPath)),
             VideoSourcePath = MakePortablePath(projectDirectory, videoSourcePath)
         };
 
@@ -54,6 +57,8 @@ public static class LoginPackProjectService
         document.Description ??= string.Empty;
 
         var projectDirectory = Path.GetDirectoryName(projectPath) ?? Environment.CurrentDirectory;
+        if (!string.IsNullOrWhiteSpace(document.CommunityPreviewPath) && !Path.IsPathRooted(document.CommunityPreviewPath))
+            document.CommunityPreviewPath = Path.GetFullPath(Path.Combine(projectDirectory, document.CommunityPreviewPath));
         if (!string.IsNullOrWhiteSpace(document.VideoSourcePath) && !Path.IsPathRooted(document.VideoSourcePath))
         {
             document.VideoSourcePath = Path.GetFullPath(Path.Combine(projectDirectory, document.VideoSourcePath));

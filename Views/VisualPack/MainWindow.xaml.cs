@@ -1,3 +1,4 @@
+using System.Windows.Data;
 using AnikiVisualPackCreator.Models;
 using AnikiVisualPackCreator.Services;
 using Loc = AnikiVisualPackCreator.Localization.LocalizationService;
@@ -18,16 +19,36 @@ namespace AnikiVisualPackCreator;
 public partial class MainWindow : UserControl, INotifyPropertyChanged
 {
 
+    private const double MaxViewsColumnWidth = 560;
+    private static readonly string ViewsColumnWidthFile = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "AnikiPackCreator", "RefonteTest", "visual-column-width.txt");
+    private double preferredViewsColumnWidth = LoadViewsColumnWidth();
+
     private readonly DispatcherTimer previewTimer;
+    private readonly VisualPackClipboardImages clipboardImages = new();
+    private readonly DispatcherTimer statusTimer = new() { Interval = TimeSpan.FromSeconds(7) };
+    private string currentVisualStep = "Content";
     private string? cachedSourcePath;
     private BitmapSource? cachedSourceBitmap;
+    private string? cachedHomeProfileCardKey;
+    private BitmapSource? cachedHomeProfileCard;
     private VisualPackAssetState? selectedAsset;
     private BitmapSource? previewBitmap;
     private BitmapSource? previewOverlayBitmap;
     private bool showUiPreview = true;
     private string statusText = Loc.Get("StatusSelectOrDrop");
-    private double exportProgress;
     private string? currentProjectPath;
+    private string? CurrentProjectPath
+    {
+        get => currentProjectPath;
+        set
+        {
+            currentProjectPath = value;
+            OnPropertyChanged(nameof(ProjectDisplayName));
+        }
+    }
+    private string? communityPreviewPath;
     private string currentPackId = string.Empty;
     private bool isDraggingPreview;
     private Point dragStartPoint;
@@ -35,10 +56,44 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
     private double dragStartPanY;
     private bool suppressDirtyState = true;
     private bool isDirty;
+    private bool IsDirty
+    {
+        get => isDirty;
+        set
+        {
+            if (isDirty == value) return;
+            isDirty = value;
+            OnPropertyChanged(nameof(ProjectDisplayName));
+        }
+    }
+
+    public string ProjectDisplayName => (string.IsNullOrWhiteSpace(CurrentProjectPath)
+        ? Loc.Get("VisualUntitledProject") : Path.GetFileNameWithoutExtension(CurrentProjectPath))
+        + (IsDirty ? " *" : string.Empty);
 
     public MainWindow()
     {
+        statusTimer.Tick += (_, _) =>
+        {
+            statusTimer.Stop();
+            statusText = string.Empty;
+            OnPropertyChanged(nameof(StatusText));
+        };
         InitializeComponent();
+        AdaptivePackLayout.Attach(this, WorkspaceScroll, ProjectSteps, ProjectNameLabel, ExportPreviewPanel, compact =>
+        {
+            ViewsPanel.Height = compact ? 310 : double.NaN;
+            PreviewHost.Height = compact ? 310 : double.NaN;
+            AdaptivePackLayout.PlaceBelow(PreviewActions, compact, 1, 2);
+        },
+        (ContentWorkspace, [ViewsPanel, ImageEditorPanel, ImageSettingsPanel]),
+        (ReviewWorkspace, [ReviewMainPanel, ReviewSidebar]),
+        (ExportWorkspace, [ExportMainPanel, ExportSidebar]));
+        Loaded += (_, _) => { if (!string.IsNullOrEmpty(statusText)) statusTimer.Start(); };
+        Unloaded += (_, _) => statusTimer.Stop();
+        ShowVisualStep("Content");
+        UpdatePreviewModeButtons();
+        Loaded += (_, _) => { RefreshCommunityPreviewUi(); RefreshPackIdUi(); };
         Assets = new ObservableCollection<VisualPackAssetState>(
             VisualPackAssetDefinition.All.Select(definition => new VisualPackAssetState(definition)));
 
@@ -60,15 +115,176 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
         DataContext = this;
         SelectedAsset = Assets.FirstOrDefault();
         suppressDirtyState = false;
-        isDirty = false;
+        IsDirty = false;
         Loaded += (_, _) =>
         {
+            UpdateViewsColumnWidth(ContentWorkspace.ActualWidth);
             UpdatePreviewViewportSize();
             UpdatePreview();
         };
     }
 
     public ObservableCollection<VisualPackAssetState> Assets { get; }
+
+    public IEnumerable<VisualPackAssetState> MissingRequiredAssets =>
+        Assets.Where(asset => !asset.Definition.Optional && !asset.IsReady);
+
+    public bool RequiredViewsReady => !MissingRequiredAssets.Any();
+    public bool HasTestImages => Assets.Any(asset => asset.IsReady);
+
+    public bool AllViewsReady => Assets.All(asset => asset.IsReady);
+
+    public double ViewsProgressFraction => Assets.Count == 0 ? 1 : Assets.Count(asset => asset.IsReady) / (double)Assets.Count;
+
+    public string ViewsProgress => Loc.Format("RedesignProgress", Assets.Count(asset => asset.IsReady), Assets.Count);
+
+    public BitmapSource? SourceThumbnail => SelectedAsset?.IsReady == true
+        && string.Equals(SelectedAsset.SourcePath, cachedSourcePath, StringComparison.OrdinalIgnoreCase)
+        ? cachedSourceBitmap : null;
+
+    public string SourceDimensionsText => SourceThumbnail is BitmapSource source
+        ? $"{source.PixelWidth} × {source.PixelHeight} px"
+        : string.Empty;
+
+    public bool SourceWillUpscale => SourceThumbnail is BitmapSource source && SelectedAsset is { } asset
+        && Math.Max(asset.Definition.Width / (double)source.PixelWidth,
+                    asset.Definition.Height / (double)source.PixelHeight) * asset.Zoom > 1.0001
+        && !(asset.IsFinalAsset && Math.Abs(asset.Zoom - 1.0) < 0.0001
+             && Math.Abs(asset.PanX) < 0.0001 && Math.Abs(asset.PanY) < 0.0001 && !asset.FlipHorizontal);
+
+    public IEnumerable<string> ExportMissingDetails
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(PackNameTextBox?.Text))
+                yield return Loc.Get("ValidationPackNameRequired");
+            if (string.IsNullOrWhiteSpace(AuthorTextBox?.Text))
+                yield return Loc.Get("ValidationAuthorRequired");
+            if (string.IsNullOrWhiteSpace(VersionTextBox?.Text))
+                yield return Loc.Get("ValidationVersionRequired");
+            else if (!PackValidationService.IsValidVersion(VersionTextBox.Text))
+                yield return Loc.Get("ValidationInvalidVersion");
+            if (string.IsNullOrWhiteSpace(DescriptionTextBox?.Text))
+                yield return Loc.Get("ValidationDescriptionRequired");
+            else if (DescriptionTextBox.Text.Length > 160)
+                yield return Loc.Get("ValidationDescriptionTooLong");
+            if (string.IsNullOrWhiteSpace(communityPreviewPath) || !File.Exists(communityPreviewPath))
+                yield return Loc.Get("ValidationPreviewRequired");
+        }
+    }
+
+    public bool ExportDetailsReady => RequiredViewsReady && !ExportMissingDetails.Any();
+
+    public IEnumerable<PackChecklistEntry> MissingAssetChecklist => Assets.Where(asset => !asset.IsReady).Select(asset =>
+        new PackChecklistEntry(asset.DisplayName, false, string.Empty, () => GoToAsset(asset)));
+
+    public IEnumerable<PackChecklistEntry> ExportChecklist
+    {
+        get
+        {
+            yield return new(Loc.Get("VisualRequiredName"), !string.IsNullOrWhiteSpace(PackNameTextBox?.Text),
+                string.Empty, () => PackChecklistEntry.FocusField(PackNameTextBox));
+            yield return new(Loc.Get("VisualRequiredAuthor"), !string.IsNullOrWhiteSpace(AuthorTextBox?.Text),
+                string.Empty, () => PackChecklistEntry.FocusField(AuthorTextBox));
+            yield return new(Loc.Get("VisualRequiredVersion"), !string.IsNullOrWhiteSpace(VersionTextBox?.Text)
+                && PackValidationService.IsValidVersion(VersionTextBox.Text),
+                string.Empty, () => PackChecklistEntry.FocusField(VersionTextBox));
+            yield return new(Loc.Get("Description"), !string.IsNullOrWhiteSpace(DescriptionTextBox?.Text)
+                && DescriptionTextBox.Text.Length <= 160,
+                string.Empty, () => PackChecklistEntry.FocusField(DescriptionTextBox));
+            yield return new(Loc.Get("CommunityPreviewTitle"), !string.IsNullOrWhiteSpace(communityPreviewPath)
+                && File.Exists(communityPreviewPath),
+                string.Empty, () => ChooseCommunityPreviewClick(this, new RoutedEventArgs()));
+        }
+    }
+
+    private void ToggleVisualProjectMenu(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { ContextMenu: { } menu } button)
+        {
+            menu.PlacementTarget = button;
+            menu.CustomPopupPlacementCallback = (popupSize, targetSize, offset) =>
+            {
+                var x = targetSize.Width - popupSize.Width;
+                return new[]
+                {
+                    new System.Windows.Controls.Primitives.CustomPopupPlacement(
+                        new System.Windows.Point(x, targetSize.Height + 5),
+                        System.Windows.Controls.Primitives.PopupPrimaryAxis.Horizontal),
+                    new System.Windows.Controls.Primitives.CustomPopupPlacement(
+                        new System.Windows.Point(x, -popupSize.Height - 5),
+                        System.Windows.Controls.Primitives.PopupPrimaryAxis.Horizontal)
+                };
+            };
+            menu.IsOpen = !menu.IsOpen;
+        }
+    }
+
+    private void UpdatePreviewModeButtons()
+    {
+        ThemePreviewButton.SetResourceReference(StyleProperty, ShowUiPreview ? "VisualPrimary" : "VisualAction");
+        ImagePreviewButton.SetResourceReference(StyleProperty, ShowUiPreview ? "VisualAction" : "VisualPrimary");
+    }
+
+    private void ChangePreviewMode(object sender, RoutedEventArgs e)
+    {
+        ShowUiPreview = sender is FrameworkElement { Tag: "Theme" };
+        UpdatePreviewModeButtons();
+    }
+
+    private void ChangeVisualStep(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: string step })
+        {
+            if (step == "BackReview") step = "Review";
+            ShowVisualStep(step == "Export" && !RequiredViewsReady ? "Review" : step);
+        }
+    }
+
+    private void ShowVisualStep(string step)
+    {
+        if (currentVisualStep != step) WorkspaceScroll.ScrollToTop();
+        currentVisualStep = step;
+        if (step == "Review")
+        {
+            foreach (var asset in Assets) asset.RefreshReviewThumbnail();
+        }
+        if (step == "Export")
+        {
+            RefreshPackIdUi();
+        }
+        ContentWorkspace.Visibility = step == "Content" ? Visibility.Visible : Visibility.Collapsed;
+        ReviewWorkspace.Visibility = step == "Review" ? Visibility.Visible : Visibility.Collapsed;
+        ExportWorkspace.Visibility = step == "Export" ? Visibility.Visible : Visibility.Collapsed;
+        UpdateStepStyles();
+    }
+
+    private void UpdateStepStyles()
+    {
+        var step = currentVisualStep;
+        var ready = Assets is not null && RequiredViewsReady;
+        ContentStep.SetResourceReference(StyleProperty, step == "Content" ? "VisualStepActive" : ready ? "VisualStepComplete" : "VisualStep");
+        ReviewStep.SetResourceReference(StyleProperty, step == "Review" ? "VisualStepActive" : step == "Export" && ready ? "VisualStepComplete" : "VisualStep");
+        ExportStep.SetResourceReference(StyleProperty, step == "Export" ? "VisualStepActive" : "VisualStep");
+    }
+
+    private void GoToMissingAssetClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: VisualPackAssetState asset })
+            GoToAsset(asset);
+    }
+
+    private void GoToAsset(VisualPackAssetState asset)
+    {
+        ShowVisualStep("Content");
+        SelectedAsset = asset;
+        AssetList.ScrollIntoView(asset);
+        AssetList.UpdateLayout();
+        if (AssetList.ItemContainerGenerator.ContainerFromItem(asset) is FrameworkElement row)
+            row.Focus();
+        else
+            AssetList.Focus();
+    }
 
     public VisualPackAssetState? SelectedAsset
     {
@@ -82,9 +298,10 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
 
             selectedAsset = value;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(CanUsePreviewAsCover));
             UpdatePreviewOverlay();
             UpdatePreviewViewportSize();
-            QueuePreviewUpdate();
+            UpdatePreview();
         }
     }
 
@@ -111,6 +328,9 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
 
     public bool HasPreviewOverlay => PreviewOverlayBitmap is not null;
 
+    public bool CanUsePreviewAsCover => ShowUiPreview &&
+        SelectedAsset is { IsReady: true, FileName: "MainBackground.jpg" or "Welcome.jpg" };
+
     public bool ShowUiPreview
     {
         get => showUiPreview;
@@ -123,7 +343,8 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
 
             showUiPreview = value;
             OnPropertyChanged();
-            QueuePreviewUpdate();
+            OnPropertyChanged(nameof(CanUsePreviewAsCover));
+            UpdatePreview();
         }
     }
 
@@ -134,16 +355,8 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
         {
             statusText = value;
             OnPropertyChanged();
-        }
-    }
-
-    public double ExportProgress
-    {
-        get => exportProgress;
-        private set
-        {
-            exportProgress = value;
-            OnPropertyChanged();
+            statusTimer.Stop();
+            if (IsLoaded && !string.IsNullOrEmpty(value)) statusTimer.Start();
         }
     }
 
@@ -187,7 +400,7 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
     {
         if (SelectedAsset is null || !SelectedAsset.IsReady)
         {
-            MessageBox.Show(
+            CreatorDialog.Show(
                 OwnerWindow,
                 Loc.Get("FillMissingSelectSource"),
                 "Aniki Pack Creator",
@@ -209,14 +422,111 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
             : Loc.Format("StatusFilledMissingSlots", filledCount, SelectedAsset.SourceFileName);
     }
 
+    private void ApplyImageToViewsClick(object sender, RoutedEventArgs e)
+    {
+        if (SelectedAsset is not { IsReady: true } source)
+            return;
+
+        var selection = VisualPackImageTargetsDialog.Choose(OwnerWindow, source,
+            Assets.Where(asset => !ReferenceEquals(asset, source)));
+        if (selection is not { } choice || !source.IsReady)
+            return;
+
+        foreach (var target in choice.Targets)
+            target.ApplyImageFrom(source, choice.CopyCrop);
+
+        StatusText = Loc.Get("VisualApplyImageDone");
+    }
+
     private void ResetCropClick(object sender, RoutedEventArgs e)
     {
         SelectedAsset?.ResetCrop();
     }
 
+    private static double LoadViewsColumnWidth()
+    {
+        try
+        {
+            if (File.Exists(ViewsColumnWidthFile)
+                && double.TryParse(File.ReadAllText(ViewsColumnWidthFile),
+                    System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out var width)
+                && double.IsFinite(width))
+            {
+                return Math.Clamp(width, 200, MaxViewsColumnWidth);
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            Debug.WriteLine(exception.Message);
+        }
+
+        return 250;
+    }
+
+    private void ContentWorkspaceSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged)
+        {
+            UpdateViewsColumnWidth(e.NewSize.Width);
+        }
+    }
+
+    private void UpdateViewsColumnWidth(double workspaceWidth)
+    {
+        if (workspaceWidth <= 0 || ViewsColumn is null || ContentWorkspace.ColumnDefinitions.Count < 5)
+        {
+            return;
+        }
+
+        // Réserve la largeur minimale de l’aperçu et du panneau droit.
+        var columns = ContentWorkspace.ColumnDefinitions;
+        var reservedWidth = columns[1].Width.Value + columns[2].MinWidth
+            + columns[3].Width.Value + columns[4].Width.Value;
+        var maxWidth = Math.Clamp(workspaceWidth - reservedWidth,
+            ViewsColumn.MinWidth, MaxViewsColumnWidth);
+        ViewsColumn.MaxWidth = maxWidth;
+        ViewsColumn.Width = new GridLength(Math.Clamp(preferredViewsColumnWidth,
+            ViewsColumn.MinWidth, maxWidth));
+    }
+
+    private void ViewsSplitterDragCompleted(object sender, System.Windows.Controls.Primitives.DragCompletedEventArgs e)
+    {
+        if (!e.Canceled)
+        {
+            SaveViewsColumnWidth();
+        }
+    }
+
+    private void ViewsSplitterKeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key is Key.Left or Key.Right)
+        {
+            SaveViewsColumnWidth();
+        }
+    }
+
+    private void SaveViewsColumnWidth()
+    {
+        preferredViewsColumnWidth = ViewsColumn.Width.Value;
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(ViewsColumnWidthFile)!);
+            File.WriteAllText(ViewsColumnWidthFile,
+                preferredViewsColumnWidth.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            Debug.WriteLine(exception.Message);
+        }
+    }
+
     private void PreviewHostSizeChanged(object sender, SizeChangedEventArgs e)
     {
         UpdatePreviewViewportSize();
+        // Drawn again at the new size once the resize settles
+        if (GetPreviewPixelWidth() != PreviewBitmap?.PixelWidth)
+            QueuePreviewUpdate();
     }
 
     private void PreviewImageMouseDown(object sender, MouseButtonEventArgs e)
@@ -304,21 +614,28 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
         try
         {
             currentPackId = string.Empty;
-            PackNameTextBox.Text = Loc.Get("DefaultPackName");
+            PackNameTextBox.Text = string.Empty;
             AuthorTextBox.Text = string.Empty;
             VersionTextBox.Text = Loc.Get("DefaultVersion");
             DescriptionTextBox.Text = string.Empty;
+            communityPreviewPath = null;
+            RefreshCommunityPreviewUi();
+            RefreshPackIdUi();
             foreach (var asset in Assets)
             {
                 asset.SourcePath = null;
+                asset.IsFinalAsset = false;
+                asset.FlipHorizontal = false;
                 asset.ResetCrop();
             }
 
-            currentProjectPath = null;
+            CurrentProjectPath = null;
+            ShowVisualStep("Content");
             ClearPreviewSourceCache();
             PreviewBitmap = null;
             SelectedAsset = Assets.FirstOrDefault();
-            isDirty = false;
+            IsDirty = false;
+            (OwnerWindow as PackCreatorWindow)?.ClearRecoveryDraft(".avpc");
             StatusText = Loc.Get("StatusNewProject");
         }
         finally
@@ -329,26 +646,30 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
 
     private void OpenProjectClick(object sender, RoutedEventArgs e)
     {
-        if (!ConfirmDiscardChanges())
-        {
-            return;
-        }
-
         var dialog = new OpenFileDialog
         {
             Title = Loc.Get("DialogOpenProject"),
-            Filter = Loc.Get("FilterOpenProject"),
+            Filter = PackCreatorWindow.ProjectFilter("FilterOpenProject"),
             CheckFileExists = true
         };
 
-        if (dialog.ShowDialog(OwnerWindow) != true)
+        if (dialog.ShowDialog(OwnerWindow) == true
+            && !PackCreatorWindow.OpenInMatchingSection(OwnerWindow, dialog.FileName))
+        {
+            OpenProjectFile(dialog.FileName);
+        }
+    }
+
+    internal void OpenProjectFile(string projectPath, bool recovery = false)
+    {
+        if (!ConfirmDiscardChanges())
         {
             return;
         }
 
         try
         {
-            var document = VisualPackProjectService.Load(dialog.FileName);
+            var document = VisualPackProjectService.Load(projectPath);
             suppressDirtyState = true;
             var upgradedLegacyProject = string.IsNullOrWhiteSpace(document.PackId);
             currentPackId = upgradedLegacyProject
@@ -358,6 +679,9 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
             AuthorTextBox.Text = document.Author;
             VersionTextBox.Text = string.IsNullOrWhiteSpace(document.Version) ? Loc.Get("DefaultVersion") : document.Version;
             DescriptionTextBox.Text = document.Description ?? string.Empty;
+            communityPreviewPath = document.CommunityPreviewPath;
+            RefreshCommunityPreviewUi();
+            RefreshPackIdUi();
 
             foreach (var asset in Assets)
             {
@@ -365,17 +689,25 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
                     string.Equals(item.FileName, asset.FileName, StringComparison.OrdinalIgnoreCase));
 
                 asset.SourcePath = saved?.SourcePath;
+                asset.IsFinalAsset = saved?.IsFinalAsset ?? false;
+                asset.FlipHorizontal = saved?.FlipHorizontal ?? false;
                 asset.Zoom = saved?.Zoom ?? 1.0;
                 asset.PanX = saved?.PanX ?? 0.0;
                 asset.PanY = saved?.PanY ?? 0.0;
             }
 
-            currentProjectPath = dialog.FileName;
+            CurrentProjectPath = recovery ? null : projectPath;
+            ShowVisualStep("Content");
+            if (!recovery)
+            {
+                (OwnerWindow as PackCreatorWindow)?.RememberProject(projectPath);
+                (OwnerWindow as PackCreatorWindow)?.ClearRecoveryDraft(Path.GetExtension(projectPath));
+            }
             ClearPreviewSourceCache();
-            isDirty = upgradedLegacyProject;
-            StatusText = upgradedLegacyProject
-                ? Loc.Format("StatusLegacyProjectUpgraded", Path.GetFileName(dialog.FileName))
-                : Loc.Format("StatusProjectOpened", Path.GetFileName(dialog.FileName));
+            IsDirty = recovery || upgradedLegacyProject;
+            StatusText = recovery ? Loc.Get("RecoveryStatus") : upgradedLegacyProject
+                ? Loc.Format("StatusLegacyProjectUpgraded", Path.GetFileName(projectPath))
+                : Loc.Format("StatusProjectOpened", Path.GetFileName(projectPath));
             QueuePreviewUpdate();
         }
         catch (Exception exception)
@@ -388,14 +720,90 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
         }
     }
 
+    internal void WriteProject(string path)
+    {
+        VisualPackProjectService.Save(
+            path,
+            currentPackId,
+            PackNameTextBox.Text,
+            AuthorTextBox.Text,
+            VersionTextBox.Text,
+            DescriptionTextBox.Text,
+            communityPreviewPath,
+            Assets);
+    }
+
     private void SaveProjectClick(object sender, RoutedEventArgs e)
     {
         SaveProject(false);
     }
 
-    private bool SaveProject(bool forceChoosePath)
+    private void SaveProjectAsClick(object sender, RoutedEventArgs e)
     {
-        var path = forceChoosePath ? null : currentProjectPath;
+        SaveProject(true);
+    }
+
+    internal bool HandleProjectShortcut(System.Windows.Input.KeyEventArgs e)
+    {
+        if (Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            switch (e.Key)
+            {
+                case Key.N: NewProjectClick(this, new RoutedEventArgs()); return true;
+                case Key.O: OpenProjectClick(this, new RoutedEventArgs()); return true;
+                case Key.S: SaveProject(false); return true;
+                case Key.V when currentVisualStep == "Content" && SelectedAsset is not null &&
+                                Keyboard.FocusedElement is not System.Windows.Controls.Primitives.TextBoxBase:
+                    if (!e.IsRepeat) PasteImage();
+                    return true;
+            }
+        }
+        else if (Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift) && e.Key == Key.S)
+        {
+            SaveProject(true);
+            return true;
+        }
+        return false;
+    }
+
+    private void PasteImage()
+    {
+        if (SelectedAsset is null)
+            return;
+
+        try
+        {
+            var path = clipboardImages.Paste();
+            if (path is null)
+            {
+                StatusText = Loc.Get("VisualClipboardEmpty");
+                return;
+            }
+
+            if (!string.Equals(SelectedAsset.SourcePath, path, StringComparison.OrdinalIgnoreCase))
+                SetSelectedSource(path, Loc.Get("VisualClipboardImage"));
+        }
+        catch (Exception exception)
+        {
+            ShowError(Loc.Get("VisualClipboardError"), exception);
+        }
+    }
+
+    internal void OnHostClosed() => clipboardImages.CleanUp();
+
+    internal IEnumerable<string?> ClipboardSourcePaths => Assets.Select(asset => asset.SourcePath).Append(communityPreviewPath);
+
+    internal void PruneClipboardImages(IEnumerable<string?> sourcePaths) => clipboardImages.Prune(sourcePaths);
+
+    internal string StoreCommunityCover(BitmapSource cover) => clipboardImages.Store(cover);
+
+    private void OfferProjectSave(string exportFolder) =>
+        ProjectSaveOffer.AfterExport(OwnerWindow, CurrentProjectPath, isDirty, exportFolder, PackNameTextBox.Text, ".avpc",
+            target => SaveProject(forceChoosePath: false, targetPath: target));
+
+    private bool SaveProject(bool forceChoosePath, string? targetPath = null)
+    {
+        var path = targetPath ?? (forceChoosePath ? null : CurrentProjectPath);
         if (string.IsNullOrWhiteSpace(path))
         {
             var dialog = new SaveFileDialog
@@ -404,7 +812,9 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
                 Filter = Loc.Get("FilterSaveProject"),
                 DefaultExt = ".avpc",
                 AddExtension = true,
-                FileName = MakeSafeFileName(PackNameTextBox.Text) + ".avpc"
+                FileName = string.IsNullOrWhiteSpace(CurrentProjectPath)
+                    ? MakeSafeFileName(PackNameTextBox.Text) + ".avpc"
+                    : Path.GetFileName(CurrentProjectPath)
             };
 
             if (dialog.ShowDialog(OwnerWindow) != true)
@@ -418,16 +828,11 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
         try
         {
             EnsurePackId();
-            VisualPackProjectService.Save(
-                path,
-                currentPackId,
-                PackNameTextBox.Text,
-                AuthorTextBox.Text,
-                VersionTextBox.Text,
-                DescriptionTextBox.Text,
-                Assets);
-            currentProjectPath = path;
-            isDirty = false;
+            WriteProject(path);
+            CurrentProjectPath = path;
+            (OwnerWindow as PackCreatorWindow)?.RememberProject(path);
+            IsDirty = false;
+            (OwnerWindow as PackCreatorWindow)?.ClearRecoveryDraft(".avpc");
             StatusText = Loc.Format("StatusProjectSaved", Path.GetFileName(path));
             return true;
         }
@@ -438,17 +843,63 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
         }
     }
 
+    private bool ValidateExport()
+    {
+        NormalizeMetadataFields();
+        EnsurePackId();
+        return ValidateCommunity(PackValidationOperation.Export) && ValidateProject(false);
+    }
+
+    private async void ImportIntoPlayniteClick(object sender, RoutedEventArgs e)
+    {
+        if (!ValidateExport()) return;
+        await PlaynitePackImport.ImportAsync(OwnerWindow, PackArchiveKind.Visual, GenerateZip, status => StatusText = status);
+    }
+
+    private void GenerateZip(string destinationPath)
+    {
+        var packId = currentPackId!;
+        var name = PackNameTextBox.Text;
+        var author = AuthorTextBox.Text;
+        var version = VersionTextBox.Text;
+        var description = DescriptionTextBox.Text;
+        var preview = communityPreviewPath;
+        var payload = Assets.ToArray();
+        var total = Assets.Count(asset => asset.IsReady);
+        ProcessingWindow.Run(OwnerWindow, Loc.Get("StatusGeneratingPack"), report =>
+            VisualPackExportService.Export(
+                destinationPath, packId, name, author, version, description, preview,
+                payload,
+                (step, assetName) => ProcessingWindow.ReportItem(report, assetName, step, total)), allowCancel: true);
+    }
+
+    private async void TestInThemeClick(object sender, RoutedEventArgs e)
+    {
+        var images = Assets.Where(asset => asset.IsReady).ToArray();
+        if (images.Length == 0) return;
+        await PlayniteLoginPreview.TestPackAsync(OwnerWindow, PackArchiveKind.Visual,
+            directory => ProcessingWindow.Run(OwnerWindow, Loc.Get("PackThemeTestStarting"), report =>
+            {
+                for (var index = 0; index < images.Length; index++)
+                {
+                    var asset = images[index];
+                    ProcessingWindow.ReportItem(report, asset.DisplayName, index + 1, images.Length);
+                    using var output = File.Create(Path.Combine(directory, asset.FileName));
+                    VisualPackExportService.WriteImage(asset, output);
+                }
+            }, allowCancel: true),
+            status => StatusText = status);
+    }
+
     private void ExportZipClick(object sender, RoutedEventArgs e)
     {
-        if (!ValidateProject(false))
-        {
-            return;
-        }
+        if (!ValidateExport()) return;
 
         var dialog = new SaveFileDialog
         {
             Title = Loc.Get("DialogExportPack"),
             Filter = Loc.Get("FilterVisualPackZip"),
+            InitialDirectory = CreatorPreferences.Current.ExportInitialDirectory,
             DefaultExt = ".zip",
             AddExtension = true,
             FileName = MakeSafeFileName(PackNameTextBox.Text) + ".zip"
@@ -461,47 +912,33 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
 
         try
         {
-            Mouse.OverrideCursor = Cursors.Wait;
-            ExportProgress = 0;
-            StatusText = Loc.Get("StatusGeneratingPack");
+            GenerateZip(dialog.FileName);
 
-            EnsurePackId();
-            VisualPackExportService.Export(
-                dialog.FileName,
-                currentPackId,
-                PackNameTextBox.Text,
-                AuthorTextBox.Text,
-                VersionTextBox.Text,
-                DescriptionTextBox.Text,
-                Assets,
-                (step, name) =>
-                {
-                    ExportProgress = step;
-                    StatusText = Loc.Format("StatusGeneratingItem", name);
-                    Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
-                });
-
-            ExportProgress = Assets.Count;
             StatusText = Loc.Format("StatusPackExported", Path.GetFileName(dialog.FileName));
-            MessageBox.Show(
-                OwnerWindow,
-                Loc.Format("ExportSuccessMessage", dialog.FileName),
-                Loc.Get("ExportCompleteTitle"),
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            OfferProjectSave(Path.GetDirectoryName(dialog.FileName)!);
+            ProcessingWindow.ShowExportCompleted(OwnerWindow, dialog.FileName);
+        }
+        catch (OperationCanceledException)
+        {
+            StatusText = Loc.Get("ProcessingCancelled");
         }
         catch (Exception exception)
         {
             ShowError(Loc.Get("ErrorPackExport"), exception);
         }
-        finally
-        {
-            Mouse.OverrideCursor = null;
-        }
     }
+
 
     private void MetadataTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
     {
+        if (ReferenceEquals(sender, DescriptionTextBox) && DescriptionTextBox.Text.Length > 160)
+        {
+            var caretIndex = DescriptionTextBox.CaretIndex;
+            DescriptionTextBox.Text = DescriptionTextBox.Text[..160];
+            DescriptionTextBox.CaretIndex = Math.Min(caretIndex, 160);
+        }
+
+        RefreshPackIdUi();
         MarkDirty();
     }
 
@@ -509,23 +946,72 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
     {
         const string submissionUrl = "https://github.com/Mike-Aniki/AnikiCommunityPacks/issues/new?template=visual-pack-submission.yml";
 
+        NormalizeMetadataFields();
+        EnsurePackId();
+        if (!ValidateProject(false) || !ValidateCommunity(PackValidationOperation.Publish))
+        {
+            return;
+        }
+
         try
         {
-            Process.Start(new ProcessStartInfo(submissionUrl)
-            {
-                UseShellExecute = true
-            });
-            StatusText = Loc.Get("StatusCommunitySubmissionOpened");
+            var packId = currentPackId!;
+            var name = PackNameTextBox.Text;
+            var author = AuthorTextBox.Text;
+            var version = VersionTextBox.Text;
+            var description = DescriptionTextBox.Text;
+            var preview = communityPreviewPath;
+            var payload = Assets.ToArray();
+            var total = Assets.Count(asset => asset.IsReady);
+            CommunitySubmissionService.PrepareAndOpen(
+                OwnerWindow,
+                new CommunitySubmissionContext
+                {
+                    PackId = currentPackId,
+                    Kind = PackArchiveKind.Visual,
+                    PackName = PackNameTextBox.Text,
+                    Author = AuthorTextBox.Text,
+                    Version = VersionTextBox.Text
+                },
+                submissionUrl,
+                destination => ProcessingWindow.Run(OwnerWindow, Loc.Get("StatusGeneratingPack"), report =>
+                    VisualPackExportService.Export(
+                        destination, packId, name, author, version, description, preview,
+                        payload,
+                        (step, assetName) => ProcessingWindow.ReportItem(report, assetName, step, total)), allowCancel: true),
+                text => StatusText = text,
+                OfferProjectSave);
+        }
+        catch (OperationCanceledException)
+        {
+            StatusText = Loc.Get("ProcessingCancelled");
         }
         catch (Exception exception)
         {
-            ShowError(Loc.Get("ErrorCommunitySubmissionOpen"), exception);
+            ShowError(Loc.Get("ErrorCommunitySharePrepare"), exception);
         }
     }
 
     private void AssetPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName is nameof(VisualPackAssetState.ReviewThumbnail) or nameof(VisualPackAssetState.ReviewWillUpscale)) return;
+        if (e.PropertyName == nameof(VisualPackAssetState.SourcePath))
+            (OwnerWindow as PackCreatorWindow)?.QueueClipboardCleanup();
         MarkDirty();
+
+        if (e.PropertyName == nameof(VisualPackAssetState.IsReady))
+        {
+            if (ReferenceEquals(sender, SelectedAsset)) OnPropertyChanged(nameof(CanUsePreviewAsCover));
+            OnPropertyChanged(nameof(MissingRequiredAssets));
+            OnPropertyChanged(nameof(MissingAssetChecklist));
+            OnPropertyChanged(nameof(ViewsProgress));
+            OnPropertyChanged(nameof(HasTestImages));
+            OnPropertyChanged(nameof(ViewsProgressFraction));
+            OnPropertyChanged(nameof(RequiredViewsReady));
+            UpdateStepStyles();
+            OnPropertyChanged(nameof(AllViewsReady));
+            OnPropertyChanged(nameof(ExportDetailsReady));
+        }
 
         if (ReferenceEquals(sender, SelectedAsset))
         {
@@ -533,7 +1019,7 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
         }
     }
 
-    private void SetSelectedSource(string path)
+    private void SetSelectedSource(string path, string? sourceName = null)
     {
         if (SelectedAsset is null)
         {
@@ -545,9 +1031,17 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
             var bitmap = ImageRenderService.LoadBitmap(path);
             cachedSourcePath = path;
             cachedSourceBitmap = bitmap;
-            SelectedAsset.SourcePath = path;
+            if (string.Equals(SelectedAsset.SourcePath, path, StringComparison.Ordinal))
+            {
+                SelectedAsset.RefreshListThumbnail();
+            }
+            else
+            {
+                SelectedAsset.SourcePath = path;
+            }
+            SelectedAsset.IsFinalAsset = false;
             SelectedAsset.ResetCrop();
-            StatusText = Loc.Format("StatusLoadedForAsset", Path.GetFileName(path), SelectedAsset.DisplayName);
+            StatusText = Loc.Format("StatusLoadedForAsset", sourceName ?? Path.GetFileName(path), SelectedAsset.DisplayName);
             UpdatePreview();
         }
         catch (Exception exception)
@@ -571,9 +1065,32 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
     {
         previewTimer.Stop();
 
-        if (SelectedAsset is null || !SelectedAsset.IsReady)
+        if (SelectedAsset is null)
         {
             PreviewBitmap = null;
+            OnPropertyChanged(nameof(SourceThumbnail));
+            OnPropertyChanged(nameof(SourceDimensionsText));
+            OnPropertyChanged(nameof(SourceWillUpscale));
+            return;
+        }
+        if (!SelectedAsset.IsReady)
+        {
+            try
+            {
+                var emptyWidth = GetPreviewPixelWidth();
+                var emptyHeight = Math.Max(1, (int)Math.Round(emptyWidth * SelectedAsset.Definition.Height / (double)SelectedAsset.Definition.Width));
+                PreviewBitmap = ShowUiPreview
+                    ? ImageRenderService.RenderInterfacePreview(SelectedAsset.FileName, emptyWidth, emptyHeight, GetHomeProfileCard(SelectedAsset))
+                    : null;
+            }
+            catch (Exception exception)
+            {
+                PreviewBitmap = null;
+                StatusText = Loc.Format("StatusPreviewError", exception.Message);
+            }
+            OnPropertyChanged(nameof(SourceThumbnail));
+            OnPropertyChanged(nameof(SourceDimensionsText));
+            OnPropertyChanged(nameof(SourceWillUpscale));
             return;
         }
 
@@ -588,7 +1105,7 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
                 cachedSourceBitmap = source;
             }
 
-            const int previewWidth = 720;
+            var previewWidth = GetPreviewPixelWidth();
             var previewHeight = Math.Max(
                 1,
                 (int)Math.Round(previewWidth * SelectedAsset.Definition.Height / (double)SelectedAsset.Definition.Width));
@@ -597,13 +1114,54 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
                 previewWidth,
                 previewHeight,
                 SelectedAsset,
-                ShowUiPreview);
+                ShowUiPreview,
+                GetHomeProfileCard(SelectedAsset));
         }
         catch (Exception exception)
         {
             PreviewBitmap = null;
             StatusText = Loc.Format("StatusPreviewError", exception.Message);
         }
+        OnPropertyChanged(nameof(SourceThumbnail));
+        OnPropertyChanged(nameof(SourceDimensionsText));
+        OnPropertyChanged(nameof(SourceWillUpscale));
+    }
+
+    // Home preview: the pack's profile card image, else its Profile image like the theme does
+    private BitmapSource? GetHomeProfileCard(VisualPackAssetState preview)
+    {
+        if (!string.Equals(preview.FileName, "Welcome.jpg", StringComparison.OrdinalIgnoreCase))
+            return null;
+        var asset = Assets.FirstOrDefault(item => item.IsReady && item.FileName == "HomeProfileCard.jpg")
+            ?? Assets.FirstOrDefault(item => item.IsReady && item.FileName == "StatView.jpg");
+        if (asset is null)
+            return null;
+        try
+        {
+            // Kept while Home is adjusted: the card image does not change meanwhile
+            var key = FormattableString.Invariant(
+                $"{asset.FileName}|{asset.SourcePath}|{File.GetLastWriteTimeUtc(asset.SourcePath!).Ticks}|{asset.Zoom}|{asset.PanX}|{asset.PanY}|{asset.FlipHorizontal}|{asset.IsFinalAsset}");
+            if (cachedHomeProfileCardKey != key)
+            {
+                cachedHomeProfileCard = ImageRenderService.Render(ImageRenderService.LoadBitmap(asset.SourcePath!), 1136, 308, asset);
+                cachedHomeProfileCardKey = key;
+            }
+            return cachedHomeProfileCard;
+        }
+        catch (Exception)
+        {
+            // An unreadable card image must not hide the Home preview
+            return null;
+        }
+    }
+
+    // The preview is drawn at the pixels it covers on screen: enlarging a smaller picture blurs its text
+    private int GetPreviewPixelWidth()
+    {
+        var width = PreviewViewport.Width;
+        if (double.IsNaN(width) || width <= 0)
+            return 720;
+        return (int)Math.Clamp(Math.Round(width * System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleX), 320, 1920);
     }
 
     private void UpdatePreviewViewportSize()
@@ -686,7 +1244,7 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
             StatusText = Loc.Format("StatusProjectValid", Assets.Count);
             if (showSuccessMessage)
             {
-                MessageBox.Show(
+                CreatorDialog.Show(
                     OwnerWindow,
                     Loc.Get("ValidationReadyMessage"),
                     Loc.Get("ValidationCompleteTitle"),
@@ -698,7 +1256,7 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
         }
 
         StatusText = Loc.Get("StatusValidationFailed");
-        MessageBox.Show(
+        CreatorDialog.Show(
             OwnerWindow,
             string.Join("\n\n", errors),
             Loc.Get("ValidationIncompleteTitle"),
@@ -766,12 +1324,12 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
 
     private bool ConfirmDiscardChanges()
     {
-        if (!isDirty)
+        if (!IsDirty)
         {
             return true;
         }
 
-        var result = MessageBox.Show(
+        var result = CreatorDialog.Show(
             OwnerWindow,
             Loc.Get("UnsavedChangesMessage"),
             Loc.Get("UnsavedChangesTitle"),
@@ -784,7 +1342,8 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
     {
         if (!suppressDirtyState)
         {
-            isDirty = true;
+            IsDirty = true;
+            (OwnerWindow as PackCreatorWindow)?.ScheduleRecoveryDraft(".avpc", WriteProject);
         }
     }
 
@@ -792,6 +1351,9 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
     {
         cachedSourcePath = null;
         cachedSourceBitmap = null;
+        OnPropertyChanged(nameof(SourceThumbnail));
+        OnPropertyChanged(nameof(SourceDimensionsText));
+        OnPropertyChanged(nameof(SourceWillUpscale));
     }
 
     private static bool HasSupportedDroppedImage(IDataObject data)
@@ -826,7 +1388,7 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
     private void ShowError(string message, Exception exception)
     {
         StatusText = message + " " + exception.Message;
-        MessageBox.Show(
+        CreatorDialog.Show(
             OwnerWindow,
             message + "\n\n" + exception.Message,
             "Aniki Pack Creator",
@@ -834,7 +1396,7 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
             MessageBoxImage.Error);
     }
 
-    public bool HasUnsavedChanges => isDirty;
+    public bool HasUnsavedChanges => IsDirty;
 
     public bool ConfirmClose()
     {
@@ -843,10 +1405,317 @@ public partial class MainWindow : UserControl, INotifyPropertyChanged
 
     private Window OwnerWindow => Window.GetWindow(this)
         ?? Application.Current.MainWindow
-        ?? throw new InvalidOperationException("Aniki Pack Creator host window is not available.");
+        ?? throw new InvalidOperationException(Loc.Get("CreatorHostMissing"));
 
     private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    private void UsePreviewAsCoverClick(object sender, RoutedEventArgs e)
+    {
+        if (!CanUsePreviewAsCover || SelectedAsset is not { SourcePath: string sourcePath } asset)
+            return;
+
+        try
+        {
+            var source = ImageRenderService.LoadBitmap(sourcePath);
+            var cover = ImageRenderService.RenderThemePreview(
+                source, asset.Definition.Width, asset.Definition.Height, asset, applyThemeEffect: true, GetHomeProfileCard(asset));
+            if (SetCommunityPreview(StoreCommunityCover(cover)))
+                CreatorDialog.ShowCommunityPreviewCreated(OwnerWindow);
+        }
+        catch (Exception exception)
+        {
+            ShowError(Loc.Get("ErrorCommunityPreview"), exception);
+        }
+        finally
+        {
+            (OwnerWindow as PackCreatorWindow)?.QueueClipboardCleanup();
+        }
+    }
+
+    private void ChooseCommunityPreviewClick(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = Loc.Get("DialogSelectCommunityPreview"),
+            Filter = Loc.Get("FilterCommunityPreview")
+        };
+
+        if (dialog.ShowDialog(OwnerWindow) != true)
+        {
+            return;
+        }
+
+        SetCommunityPreview(dialog.FileName);
+    }
+
+    private static string? DroppedCommunityPreview(IDataObject data)
+    {
+        if (!data.GetDataPresent(DataFormats.FileDrop) || data.GetData(DataFormats.FileDrop) is not string[] files || files.Length != 1)
+            return null;
+        return File.Exists(files[0]) && new[] { ".jpg", ".jpeg", ".png" }.Contains(Path.GetExtension(files[0]), StringComparer.OrdinalIgnoreCase)
+            ? files[0] : null;
+    }
+
+    private void CommunityPreviewDragOver(object sender, DragEventArgs e)
+    {
+        var valid = DroppedCommunityPreview(e.Data) is not null;
+        e.Effects = valid ? DragDropEffects.Copy : DragDropEffects.None;
+        if (sender is Border border)
+            border.BorderBrush = valid ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(212, 182, 124))
+                : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(74, 74, 74));
+        e.Handled = true;
+    }
+
+    private void CommunityPreviewDragLeave(object sender, DragEventArgs e)
+    {
+        if (sender is Border border)
+            border.BorderBrush = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(74, 74, 74));
+    }
+
+    private void CommunityPreviewDrop(object sender, DragEventArgs e)
+    {
+        CommunityPreviewDragLeave(sender, e);
+        if (DroppedCommunityPreview(e.Data) is string path) SetCommunityPreview(path);
+        e.Handled = true;
+    }
+
+    private bool SetCommunityPreview(string path)
+    {
+        try
+        {
+            CommunityPreviewService.ValidatePreviewFile(path);
+            var previewWarnings = MediaQualityService.GetImageWarnings(path);
+            if (previewWarnings.Count > 0)
+            {
+                CreatorDialog.Show(
+                    OwnerWindow,
+                    string.Join(Environment.NewLine, previewWarnings.Select(warning => $"• {warning}")),
+                    Loc.Get("ValidationWarningsTitle"),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
+
+            communityPreviewPath = path;
+            RefreshCommunityPreviewUi();
+            MarkDirty();
+            (OwnerWindow as PackCreatorWindow)?.QueueClipboardCleanup();
+            return true;
+        }
+        catch (Exception exception)
+        {
+            ShowError(Loc.Get("ErrorCommunityPreview"), exception);
+            return false;
+        }
+    }
+
+    private void ClearCommunityPreviewClick(object sender, RoutedEventArgs e)
+    {
+        communityPreviewPath = null;
+        RefreshCommunityPreviewUi();
+        MarkDirty();
+        (OwnerWindow as PackCreatorWindow)?.QueueClipboardCleanup();
+    }
+
+    private void RefreshCommunityPreviewUi()
+    {
+        // Resolve the newly-added preview controls through the XAML namescope instead of
+        // relying on fields generated by the WPF markup compiler. This keeps the code
+        // stable during the temporary _wpftmp compilation pass used by MSBuild.
+        var previewImage = FindName("CommunityPreviewImage") as System.Windows.Controls.Image;
+        var previewFileText = FindName("CommunityPreviewFileText") as TextBlock;
+        var clearPreviewButton = FindName("ClearCommunityPreviewButton") as Button;
+
+        if (previewImage is null || previewFileText is null || clearPreviewButton is null)
+        {
+            return;
+        }
+
+        previewImage.Source = CommunityPreviewService.LoadPreviewBitmap(communityPreviewPath, 420);
+        previewFileText.Text = string.IsNullOrWhiteSpace(communityPreviewPath)
+            ? Loc.Get("CommunityPreviewNone")
+            : VisualPackClipboardImages.IsClipboardImage(communityPreviewPath)
+                ? Loc.Get("CommunityPreviewFromScene")
+                : Path.GetFileName(communityPreviewPath);
+        previewFileText.ToolTip = communityPreviewPath ?? string.Empty;
+        clearPreviewButton.IsEnabled = !string.IsNullOrWhiteSpace(communityPreviewPath);
+        RefreshPackIdUi();
+    }
+
+    private void RefreshPackIdUi()
+    {
+        OnPropertyChanged(nameof(ExportMissingDetails));
+        OnPropertyChanged(nameof(ExportChecklist));
+        OnPropertyChanged(nameof(ExportDetailsReady));
+        var value = FindName("PackIdValueTextBlock") as TextBlock;
+        if (value is not null)
+        {
+            value.Text = string.IsNullOrWhiteSpace(currentPackId) ? Loc.Get("PackIdPending") : currentPackId;
+        }
+    }
+
+    private void NormalizeMetadataFields()
+    {
+        PackNameTextBox.Text = PackValidationService.NormalizeText(PackNameTextBox.Text);
+        AuthorTextBox.Text = PackValidationService.NormalizeText(AuthorTextBox.Text);
+        VersionTextBox.Text = PackValidationService.NormalizeText(VersionTextBox.Text);
+        DescriptionTextBox.Text = PackValidationService.NormalizeText(DescriptionTextBox.Text);
+    }
+
+    private void RestoreFromZipClick(object sender, RoutedEventArgs e)
+    {
+        if (!ConfirmDiscardChanges())
+        {
+            return;
+        }
+
+        var dialog = new OpenFileDialog
+        {
+            Title = Loc.Get("DialogRestoreVisualZip"),
+            Filter = Loc.Get("FilterVisualPackZip"),
+            CheckFileExists = true
+        };
+
+        if (dialog.ShowDialog(OwnerWindow) != true)
+        {
+            return;
+        }
+
+        try
+        {
+            var restorePath = dialog.FileName;
+            var restored = PackRestorePrompt.Run(OwnerWindow, restorePath, PackArchiveKind.Visual);
+            if (restored is null) return;
+            var document = VisualPackProjectService.Load(restored.ProjectPath);
+
+            suppressDirtyState = true;
+            currentPackId = document.PackId.Trim();
+            PackNameTextBox.Text = document.PackName;
+            AuthorTextBox.Text = document.Author;
+            VersionTextBox.Text = string.IsNullOrWhiteSpace(document.Version) ? Loc.Get("DefaultVersion") : document.Version;
+            DescriptionTextBox.Text = document.Description ?? string.Empty;
+            communityPreviewPath = document.CommunityPreviewPath;
+            RefreshCommunityPreviewUi();
+
+            foreach (var asset in Assets)
+            {
+                var saved = document.Assets.FirstOrDefault(item =>
+                    string.Equals(item.FileName, asset.FileName, StringComparison.OrdinalIgnoreCase));
+                asset.SourcePath = saved?.SourcePath;
+                asset.IsFinalAsset = saved?.IsFinalAsset ?? false;
+                asset.Zoom = saved?.Zoom ?? 1.0;
+                asset.PanX = saved?.PanX ?? 0.0;
+                asset.PanY = saved?.PanY ?? 0.0;
+                asset.FlipHorizontal = saved?.FlipHorizontal ?? false;
+            }
+
+            CurrentProjectPath = restored.ProjectPath;
+            ShowVisualStep("Content");
+            ClearPreviewSourceCache();
+            IsDirty = false;
+            (OwnerWindow as PackCreatorWindow)?.ClearRecoveryDraft(".avpc");
+            SelectedAsset = Assets.FirstOrDefault();
+            StatusText = Loc.Format(restored.Reused ? "StatusProjectOpened" : "StatusProjectRestored", Path.GetFileName(restored.ProjectPath));
+            QueuePreviewUpdate();
+
+            if (!restored.Reused) CreatorDialog.Show(
+                OwnerWindow,
+                Loc.Format("RestoreVisualSuccessMessage", restored.RestoreDirectory),
+                Loc.Get("RestoreSuccessTitle"),
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
+        catch (Exception exception)
+        {
+            ShowError(Loc.Get("ErrorProjectRestore"), exception);
+        }
+        finally
+        {
+            suppressDirtyState = false;
+        }
+    }
+
+    internal void LoadRestoredProjectFromComplete(string projectPath)
+    {
+        var document = VisualPackProjectService.Load(projectPath);
+
+        suppressDirtyState = true;
+        try
+        {
+            currentPackId = document.PackId.Trim();
+            PackNameTextBox.Text = document.PackName;
+            AuthorTextBox.Text = document.Author;
+            VersionTextBox.Text = string.IsNullOrWhiteSpace(document.Version) ? Loc.Get("DefaultVersion") : document.Version;
+            DescriptionTextBox.Text = document.Description ?? string.Empty;
+            communityPreviewPath = document.CommunityPreviewPath;
+            RefreshCommunityPreviewUi();
+
+            foreach (var asset in Assets)
+            {
+                var saved = document.Assets.FirstOrDefault(item =>
+                    string.Equals(item.FileName, asset.FileName, StringComparison.OrdinalIgnoreCase));
+
+                asset.SourcePath = saved?.SourcePath;
+                asset.IsFinalAsset = saved?.IsFinalAsset ?? false;
+                asset.Zoom = saved?.Zoom ?? 1.0;
+                asset.PanX = saved?.PanX ?? 0.0;
+                asset.PanY = saved?.PanY ?? 0.0;
+                asset.FlipHorizontal = saved?.FlipHorizontal ?? false;
+            }
+
+            CurrentProjectPath = projectPath;
+            ShowVisualStep("Content");
+            ClearPreviewSourceCache();
+            IsDirty = false;
+            (OwnerWindow as PackCreatorWindow)?.ClearRecoveryDraft(".avpc");
+            SelectedAsset = Assets.FirstOrDefault();
+            StatusText = Loc.Format("StatusProjectRestored", Path.GetFileName(projectPath));
+            QueuePreviewUpdate();
+        }
+        finally
+        {
+            suppressDirtyState = false;
+        }
+    }
+
+    private bool ValidateCommunity(PackValidationOperation operation)
+    {
+        var result = PackValidationService.ValidateCommon(PackArchiveKind.Visual,
+            currentPackId, PackNameTextBox.Text, AuthorTextBox.Text,
+            VersionTextBox.Text, DescriptionTextBox.Text, communityPreviewPath, operation);
+        if (result.IsValid) return true;
+        CreatorDialog.Show(OwnerWindow, PackValidationService.FormatErrors(result),
+            Loc.Get(operation == PackValidationOperation.Publish
+                ? "ValidationPublishBlockedTitle" : "ValidationExportBlockedTitle"),
+            MessageBoxButton.OK, MessageBoxImage.Warning);
+        return false;
+    }
+
+    internal bool HasCompleteDraft => Assets.Any(a => !string.IsNullOrWhiteSpace(a.SourcePath));
+    internal string? CompleteDraftId => currentPackId;
+
+    internal CompletePackDraft? CaptureCompleteDraft(bool allowEmpty = false)
+    {
+        if (!allowEmpty && !HasCompleteDraft) return null;
+        EnsurePackId();
+        RefreshPackIdUi();
+        return new CompletePackDraft
+        {
+            Kind = PackArchiveKind.Visual, Id = currentPackId!, Name = PackNameTextBox.Text.Trim(),
+            Author = AuthorTextBox.Text.Trim(), Version = VersionTextBox.Text.Trim(),
+            Description = DescriptionTextBox.Text.Trim(), PreviewPath = communityPreviewPath,
+            Assets = Assets.Select(a => new VisualPackAssetProjectState { FileName = a.FileName, SourcePath = a.SourcePath, IsFinalAsset = a.IsFinalAsset, FlipHorizontal = a.FlipHorizontal, Zoom = a.Zoom, PanX = a.PanX, PanY = a.PanY }).ToList()
+        };
+    }
+
+    internal void ShowCompleteDraftStep(bool metadata) => ShowVisualStep(metadata ? "Export" : "Content");
+
+    internal void LoadCompleteDraft(string path)
+    {
+        LoadRestoredProjectFromComplete(path);
+        CurrentProjectPath = null;
+        MarkDirty();
     }
 }

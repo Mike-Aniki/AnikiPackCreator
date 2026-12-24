@@ -1,0 +1,1617 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="HeaderTitle">VISUELLES PAKET ERSTELLEN</sys:String>
+    <sys:String x:Key="HeaderSubtitle">Erstellen Sie ein visuelles Paket für Aniki ReMake und teilen Sie es mit der Community.</sys:String>
+    <sys:String x:Key="NewProject">Neues Projekt</sys:String>
+    <sys:String x:Key="OpenProject">Projekt öffnen</sys:String>
+    <sys:String x:Key="SaveProject">Projekt speichern</sys:String>
+    <sys:String x:Key="PackName">BEZEICHNUNG DER PAKET</sys:String>
+    <sys:String x:Key="Author">BEHÖRDE</sys:String>
+    <sys:String x:Key="Version">VERSAND</sys:String>
+    <sys:String x:Key="Description">Beschreibung *</sys:String>
+    <sys:String x:Key="DefaultVersion">1.0.0</sys:String>
+    <sys:String x:Key="DefaultPackName">Mein Visuelles Paket</sys:String>
+    <sys:String x:Key="PackImages">Packungsbilder</sys:String>
+    <sys:String x:Key="FillEmptyViews">Füllen Sie leere Ansichten</sys:String>
+    <sys:String x:Key="FillEmptyViewsToolTip">Verwenden Sie das aktuell ausgewählte Bild für jede leere Ansicht.</sys:String>
+    <sys:String x:Key="PreviewDragHint">Drag to Reposition • Mausrad zum Zoomen</sys:String>
+    <sys:String x:Key="ImageSection">Bild</sys:String>
+    <sys:String x:Key="SelectImage">Auswählbild</sys:String>
+    <sys:String x:Key="Clear">klar</sys:String>
+    <sys:String x:Key="Zoom">ZOOM</sys:String>
+    <sys:String x:Key="ResetPositionZoom">Zurückgesetzte Position und Zoom</sys:String>
+    <sys:String x:Key="ShowUiPreview">UI Preview anzeigen</sys:String>
+    <sys:String x:Key="PreviewOnlyNote">Enabled: simuliert das Theme-Rendering und zeigt die Benutzeroberfläche an, wenn sie verfügbar ist. Disabled: zeigt das desaturierte Bild ohne den Thema-Farbeffekt. Der Export ist nicht betroffen.</sys:String>
+    <sys:String x:Key="ExportVisualPackZip">Visuelles Paket als ZIP exportieren</sys:String>
+    <sys:String x:Key="ShareCommunityPack">Paket mit der Community teilen</sys:String>
+
+    <sys:String x:Key="AssetMainName">Hauptansicht (Meine Spiele)</sys:String>
+    <sys:String x:Key="AssetMainDescription">Haupt-Vollbild-Hintergrund und Pack-Vorschau. Originalfarben bleiben erhalten.</sys:String>
+    <sys:String x:Key="AssetHubName">Home View</sys:String>
+    <sys:String x:Key="AssetHubDescription">Home Page Hintergrund.</sys:String>
+    <sys:String x:Key="AssetProfileName">Profilansicht</sys:String>
+    <sys:String x:Key="AssetProfileDescription">Profil und Statistikhintergrund.</sys:String>
+    <sys:String x:Key="AssetFriendsName">Soziale Sicht</sys:String>
+    <sys:String x:Key="AssetFriendsDescription">Hintergrund der sozialen Seite (Freundesliste und Nachrichten).</sys:String>
+    <sys:String x:Key="AssetAchievementsName">Darstellung der Errungenschaften</sys:String>
+    <sys:String x:Key="AssetAchievementsDescription">Achievements Page Hintergrund.</sys:String>
+    <sys:String x:Key="AssetCapturesName">Ansicht der Aufnahmen</sys:String>
+    <sys:String x:Key="AssetCapturesDescription">Screenshots, Videos und Mediengalerie Hintergrund.</sys:String>
+    <sys:String x:Key="AssetStoreName">Speicheransicht</sys:String>
+    <sys:String x:Key="AssetStoreDescription">Speichern Sie Seitenhintergrund.</sys:String>
+    <sys:String x:Key="AssetNotificationsName">Meldestelle</sys:String>
+    <sys:String x:Key="AssetNotificationsDescription">Hintergrund der Benachrichtigungsstelle. Ohne sie wird das soziale Bild verwendet.</sys:String>
+    <sys:String x:Key="AssetDownloadName">Downloadansicht</sys:String>
+    <sys:String x:Key="AssetDownloadDescription">Hintergrund des Download- und Update-Bildschirms. Ohne sie wird das Einstellungsbild verwendet.</sys:String>
+    <sys:String x:Key="AssetWebBrowserName">Webbrowseransicht</sys:String>
+    <sys:String x:Key="AssetWebBrowserDescription">Hintergrund der Webbrowser-Homepage. Ohne es wird das Hauptbild verwendet.</sys:String>
+    <sys:String x:Key="AssetGameOptionsName">Ansicht der Spieloptionen</sys:String>
+    <sys:String x:Key="AssetGameOptionsDescription">Hintergrund der Spieloptionen, Links, Versionen und Notizen Seiten. Ohne sie wird der Spielhintergrund verwendet.</sys:String>
+    <sys:String x:Key="AssetMainMenuName">Hauptmenü / Quick Access</sys:String>
+    <sys:String x:Key="AssetMainMenuDescription">Vertikales Bild, das von Hauptmenü und Quick Access verwendet wird.</sys:String>
+    <sys:String x:Key="AssetSettingsMenuName">Menü Einstellungen</sys:String>
+    <sys:String x:Key="AssetSettingsMenuDescription">Einstellungen Seitenmenü Hintergrund.</sys:String>
+    <sys:String x:Key="AssetSettingsWindowName">Hintergrundeinstellungen</sys:String>
+    <sys:String x:Key="AssetSettingsWindowDescription">Hintergrund der Vollbildeinstellungen: 1920 × 1080. Ein Bild für die gesamte Seite. Legacy Packs werden weiterhin unterstützt.</sys:String>
+    <sys:String x:Key="AssetMessageBoxName">Nachrichtenbox</sys:String>
+    <sys:String x:Key="AssetMessageBoxDescription">Hintergrund des Nachrichtenfelds.</sys:String>
+    <sys:String x:Key="AssetLoginName">Login Banner</sys:String>
+    <sys:String x:Key="AssetLoginDescription">Banner der Anmeldekarte: 1180 × 370. Ältere Packs mit 550 × 200 oder 857 × 238 werden von Aniki Helper weiterhin unterstützt.</sys:String>
+    <sys:String x:Key="AssetReady">BEREIT</sys:String>
+    <sys:String x:Key="AssetMissing">FEHLEN</sys:String>
+    <sys:String x:Key="NoSourceImageSelected">Kein Quellbild ausgewählt</sys:String>
+
+    <sys:String x:Key="StatusSelectOrDrop">Wählen oder lassen Sie ein Bild zum Starten.</sys:String>
+    <sys:String x:Key="DialogSelectSourceImage">Quellbild auswählen für {0}</sys:String>
+    <sys:String x:Key="FilterImageFiles">Bilddateien|*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.tif;*.tiff|Alle Dateien|*.*</sys:String>
+    <sys:String x:Key="StatusImageCleared">Bild gelöscht für {0}.</sys:String>
+    <sys:String x:Key="FillMissingSelectSource">Wählen Sie zuerst ein Quellbild aus. Es wird auf jeden fehlenden Slot kopiert.</sys:String>
+    <sys:String x:Key="StatusNoMissingSlots">Jeder Visuelles Paket Slot hat bereits ein Quellbild.</sys:String>
+    <sys:String x:Key="StatusFilledMissingSlots">Füllte {0} fehlende Schlitze von {1}.</sys:String>
+    <sys:String x:Key="StatusNewProject">Neues Visual Pack-Projekt erstellt.</sys:String>
+    <sys:String x:Key="DialogOpenProject">Open Aniki Visuelles Paket Projekt</sys:String>
+    <sys:String x:Key="FilterOpenProject">Projekt für ein visuelles Aniki-Paket (*.avpc)|*.avpc|JSON-Dateien (*.json)|*.json</sys:String>
+    <sys:String x:Key="StatusProjectOpened">Projekt eröffnet: {0}</sys:String>
+    <sys:String x:Key="StatusLegacyProjectUpgraded">Projekt eröffnet: {0} — Metadaten der Gemeinschaft hinzugefügt. Speichern Sie das Projekt, um seine permanente Pack-ID zu behalten.</sys:String>
+    <sys:String x:Key="ErrorProjectOpen">Das Projekt konnte nicht eröffnet werden.</sys:String>
+    <sys:String x:Key="DialogSaveProject">Save Aniki Visuelles Paket Projekt</sys:String>
+    <sys:String x:Key="FilterSaveProject">Projekt für ein visuelles Aniki-Paket (*.avpc)|*.avpc</sys:String>
+    <sys:String x:Key="StatusProjectSaved">Projekt gerettet: {0}</sys:String>
+    <sys:String x:Key="ErrorProjectSave">Das Projekt konnte nicht gerettet werden.</sys:String>
+    <sys:String x:Key="DialogExportPack">Export Community Visuelles Paket</sys:String>
+    <sys:String x:Key="FilterVisualPackZip">Visuelles Paket · ZIP (*.zip)|*.zip</sys:String>
+    <sys:String x:Key="StatusGeneratingPack">Visuelles Paket generieren...</sys:String>
+    <sys:String x:Key="StatusGeneratingItem">Erzeugung von {0}...</sys:String>
+    <sys:String x:Key="StatusPackExported">Visuelles Paket exportiert: {0}</sys:String>
+    <sys:String x:Key="ExportSuccessMessage">Das Visuelles Paket ZIP wurde erfolgreich generiert und validiert.\n\n{0}</sys:String>
+    <sys:String x:Key="ExportCompleteTitle">Export vollständig</sys:String>
+    <sys:String x:Key="ErrorPackExport">Das Visuelles Paket konnte nicht exportiert werden.</sys:String>
+    <sys:String x:Key="StatusCommunitySubmissionOpened">Community Visual Pack-Eingabeseite, die in Ihrem Browser geöffnet wurde.</sys:String>
+    <sys:String x:Key="ErrorCommunitySubmissionOpen">Die Community Visual Pack-Einreichungsseite konnte nicht geöffnet werden.</sys:String>
+    <sys:String x:Key="StatusLoadedForAsset">Geladen {0} für {1}.</sys:String>
+    <sys:String x:Key="ErrorUnsupportedImage">Die ausgewählte Datei ist kein unterstütztes Bild.</sys:String>
+    <sys:String x:Key="StatusPreviewError">Vorschaufehler: {0}</sys:String>
+    <sys:String x:Key="StatusUiPreviewError">UI-Vorschau konnte nicht geladen werden: {0}</sys:String>
+    <sys:String x:Key="ValidationEnterPackName">Geben Sie einen Visual Pack-Namen ein.</sys:String>
+    <sys:String x:Key="ValidationEnterVersion">Geben Sie eine Visuelles Paket Version ein.</sys:String>
+    <sys:String x:Key="ValidationInvalidVersion">Geben Sie eine gültige semantische Version ein, zum Beispiel 1.0.0.</sys:String>
+    <sys:String x:Key="ValidationMissingImages">Fehlende Bilder: {0}</sys:String>
+    <sys:String x:Key="StatusProjectValid">Projekt gültig: Alle {0} Bilder sind fertig.</sys:String>
+    <sys:String x:Key="ValidationReadyMessage">Das Projekt ist gültig und bereit zum Export.</sys:String>
+    <sys:String x:Key="ValidationCompleteTitle">Validierung vollständig</sys:String>
+    <sys:String x:Key="StatusValidationFailed">Die Projektvalidierung scheiterte.</sys:String>
+    <sys:String x:Key="ValidationIncompleteTitle">Visuelles Paket ist unvollständig</sys:String>
+    <sys:String x:Key="UnsavedChangesMessage">Das aktuelle Projekt enthält ungespeicherte Änderungen. Weiterfahren ohne zu sparen?</sys:String>
+    <sys:String x:Key="UnsavedChangesTitle">Nicht gespeicherte Änderungen</sys:String>
+    <sys:String x:Key="CloseWithUnsavedProjectsMessage">Ein oder mehrere Projekte enthalten nicht gespeicherte Änderungen. Ausfahrt Aniki Pack Creator ohne zu sparen?</sys:String>
+
+    <sys:String x:Key="ServiceMissingSourceImages">Fehlende Quellbilder: \n{0}</sys:String>
+    <sys:String x:Key="ServicePackNameRequired">Ein Visuelles Paket Name ist erforderlich.</sys:String>
+    <sys:String x:Key="ServicePackIdRequired">Eine permanente Visuelles Paket ID ist erforderlich.</sys:String>
+    <sys:String x:Key="ServicePackVersionRequired">Eine Visuelles Paket Version ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceGeneratedManifestInvalid">Das generierte Manifest visualpack.json ist ungültig oder es fehlt seine permanente ID/Version.</sys:String>
+    <sys:String x:Key="ServiceGeneratedZipMissingFile">Generierte ZIP fehlt {0}.</sys:String>
+    <sys:String x:Key="ServiceGeneratedInvalidDimensions">Generiert {0} hat ungültige Dimensionen: {1}x{2} anstelle von {3}x{4}.</sys:String>
+    <sys:String x:Key="ServiceProjectEmptyInvalid">Das ausgewählte Projekt ist leer oder ungültig.</sys:String>
+    <sys:String x:Key="ServiceUnsupportedFormatVersion">Nicht unterstützte Projektformatversion: {0}. Erwartete Version 1.</sys:String>
+
+    <sys:String x:Key="StartupCouldNotStart">Aniki Pack Creator konnte nicht starten.</sys:String>
+    <sys:String x:Key="StartupErrorTitle">Aniki Pack Creator — Startfehler</sys:String>
+    <sys:String x:Key="SoundHeaderTitle">ERZEUGEN SIE IHR SOUNDPACK</sys:String>
+    <sys:String x:Key="SoundHeaderSubtitle">Erstellen Sie ein gemeinsam nutzbares Audiopaket für Aniki ReMake. Jeder Sound- und Musiktrack ist optional.</sys:String>
+    <sys:String x:Key="DefaultSoundPackName">Mein Audiopaket</sys:String>
+    <sys:String x:Key="SoundSlotsTitle">AUDIOINHALT</sys:String>
+    <sys:String x:Key="SoundSlotsHint">Wählen Sie nur die Sounds und Musik, die Sie ersetzen möchten. Leere Slots behalten das Aniki Standard-Audio.</sys:String>
+    <sys:String x:Key="SoundAssigned">BEREIT</sys:String>
+    <sys:String x:Key="SoundOptional">OPTIONAL</sys:String>
+    <sys:String x:Key="NoSoundSelected">Keine WAV ausgewählt</sys:String>
+    <sys:String x:Key="SelectSound">WAV auswählen</sys:String>
+    <sys:String x:Key="PreviewSound">▶ Vorschau</sys:String>
+    <sys:String x:Key="SoundDropHint">Lassen Sie hier eine Audiodatei fallen.</sys:String>
+    <sys:String x:Key="NoMusicSelected">Nr. MP3 ausgewählt</sys:String>
+    <sys:String x:Key="SelectMusic">Wählen Sie MP3</sys:String>
+    <sys:String x:Key="MusicDropHint">Lassen Sie hier eine Audiodatei fallen.</sys:String>
+    <sys:String x:Key="SoundFallbackNote">Es werden nur zugewiesene Audio-Elemente exportiert. Alles, was im Pack fehlt, fällt auf das aktuelle Aniki-Standard-Audio zurück, wenn das Pack angewendet wird.</sys:String>
+    <sys:String x:Key="SoundPackSummary">ZUSAMMENFASSUNG VON PACK</sys:String>
+    <sys:String x:Key="SoundSelectedCountFormat">{0} kundenspezifische Artikel von {1}</sys:String>
+    <sys:String x:Key="SoundSelectedCountHint">Ein Audiopaket kann teilweise sein. Jeder Sound oder jede Musik, die nicht konfiguriert ist, verwendet den Theme-Standard.</sys:String>
+    <sys:String x:Key="SoundFormatTitle">FORMAT</sys:String>
+    <sys:String x:Key="SoundFormatDescriptionWav">Soundeffekte werden als WAV exportiert.</sys:String>
+    <sys:String x:Key="SoundFormatDescriptionMp3">Ambient Music wird als MP3 exportiert.</sys:String>
+    <sys:String x:Key="ExportSoundPackZip">Audiopaket als ZIP exportieren</sys:String>
+    <sys:String x:Key="DialogSelectSourceSound">WAV für {0} auswählen</sys:String>
+    <sys:String x:Key="FilterWaveFiles">Audio (*.mp3;*.wav;*.ogg;*.flac;*.m4a;*.aac)|*.mp3;*.wav;*.ogg;*.flac;*.m4a;*.aac</sys:String>
+    <sys:String x:Key="DialogSelectSourceMusic">Wählen Sie die MP3 für {0}</sys:String>
+    <sys:String x:Key="FilterMp3Files">Audio (*.mp3;*.wav;*.ogg;*.flac;*.m4a;*.aac)|*.mp3;*.wav;*.ogg;*.flac;*.m4a;*.aac</sys:String>
+    <sys:String x:Key="SoundStatusSelect">Wählen Sie die Sounds zum Anpassen.</sys:String>
+    <sys:String x:Key="SoundStatusCleared">Audio für {0} entfernt.</sys:String>
+    <sys:String x:Key="SoundStatusNormalizingMusic">Normalisierung von {0}...</sys:String>
+    <sys:String x:Key="SoundStatusPreviewing">Vorschau {0}.</sys:String>
+    <sys:String x:Key="SoundStatusLoaded">Geladen {0} für {1}.</sys:String>
+    <sys:String x:Key="SoundStatusNewProject">Neues Audiopaket Projekt erstellt.</sys:String>
+    <sys:String x:Key="DialogOpenSoundProject">Open Aniki Audiopaket Projekt</sys:String>
+    <sys:String x:Key="FilterOpenSoundProject">Projekt für ein Aniki-Audiopaket (*.aspc)|*.aspc|JSON-Dateien (*.json)|*.json</sys:String>
+    <sys:String x:Key="SoundStatusLegacyProjectUpgraded">Projekt eröffnet: {0} — Metadaten der Gemeinschaft hinzugefügt. Speichern Sie das Projekt, um seine permanente Pack-ID zu behalten.</sys:String>
+    <sys:String x:Key="ErrorSoundProjectOpen">Das Audiopaket Projekt konnte nicht geöffnet werden.</sys:String>
+    <sys:String x:Key="DialogSaveSoundProject">Save Aniki Audiopaket Projekt</sys:String>
+    <sys:String x:Key="FilterSaveSoundProject">Projekt für ein Aniki-Audiopaket (*.aspc)|*.aspc</sys:String>
+    <sys:String x:Key="ErrorSoundProjectSave">Das Audiopaket Projekt konnte nicht gerettet werden.</sys:String>
+    <sys:String x:Key="DialogExportSoundPack">Audiopaket exportieren</sys:String>
+    <sys:String x:Key="FilterSoundPackZip">Audiopaket · ZIP (*.zip)|*.zip</sys:String>
+    <sys:String x:Key="SoundStatusGeneratingPack">Audiopaket erzeugen...</sys:String>
+    <sys:String x:Key="SoundStatusGeneratingItem">Hinzufügen von {0}...</sys:String>
+    <sys:String x:Key="SoundStatusPackExported">Audiopaket exportiert: {0}</sys:String>
+    <sys:String x:Key="SoundExportSuccessMessage">Das Audiopaket ZIP wurde erfolgreich generiert und validiert.\n\n{0}</sys:String>
+    <sys:String x:Key="ErrorSoundPackExport">Das Audiopaket konnte nicht exportiert werden.</sys:String>
+    <sys:String x:Key="ErrorSoundPreview">Die Audiodatei konnte nicht abgespielt werden.</sys:String>
+    <sys:String x:Key="ErrorUnsupportedSound">Die ausgewählte Datei ist keine gültige WAV-Datei.</sys:String>
+    <sys:String x:Key="ErrorUnsupportedMusic">Die ausgewählte Datei ist keine gültige MP3-Datei.</sys:String>
+    <sys:String x:Key="SoundValidationEnterPackName">Geben Sie einen Sound Pack-Namen ein.</sys:String>
+    <sys:String x:Key="SoundValidationEnterVersion">Geben Sie eine Audiopaket Version ein.</sys:String>
+    <sys:String x:Key="SoundValidationAtLeastOne">Weisen Sie dem Audiopaket mindestens eine Audiodatei zu.</sys:String>
+    <sys:String x:Key="SoundStatusProjectValid">Projektgültig: {0} Audio-Elemente werden exportiert.</sys:String>
+    <sys:String x:Key="SoundValidationIncompleteTitle">Audiopaket ist unvollständig</sys:String>
+    <sys:String x:Key="ServiceSoundProjectEmptyInvalid">Das ausgewählte Audiopaket Projekt ist leer oder ungültig.</sys:String>
+    <sys:String x:Key="ServiceSoundAtLeastOneRequired">Ein Audiopaket muss mindestens ein zugewiesenes Audioelement enthalten.</sys:String>
+    <sys:String x:Key="ServiceSoundPackNameRequired">Ein Audiopaket Name ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceSoundPackIdRequired">Eine permanente Audiopaket ID ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceSoundPackVersionRequired">Eine Audiopaket Version ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceGeneratedSoundManifestInvalid">Das generierte Manifest soundpack.json ist ungültig oder enthält keine ID/Version/Audio-Elemente.</sys:String>
+    <sys:String x:Key="ServiceSoundFileMissing">Die ausgewählte Audiodatei konnte nicht gefunden werden.</sys:String>
+    <sys:String x:Key="ServiceSoundWaveOnly">Dieser Slot akzeptiert nur WAV-Dateien.</sys:String>
+    <sys:String x:Key="ServiceSoundInvalidWave">{0} ist keine gültige RIFF/WAVE-Datei.</sys:String>
+    <sys:String x:Key="ServiceMusicMp3Only">Dieser Slot akzeptiert nur MP3-Dateien.</sys:String>
+    <sys:String x:Key="ServiceMusicInvalidMp3">{0} ist keine gültige MP3-Datei.</sys:String>
+    <sys:String x:Key="SoundSection_ThemeSounds">THEMENAUFTRÄGE</sys:String>
+    <sys:String x:Key="SoundSection_AmbientMusic">Umgebungsmusik</sys:String>
+    <sys:String x:Key="SoundCategory_Interface">Schnittstelle</sys:String>
+    <sys:String x:Key="SoundCategory_Events">Veranstaltungen</sys:String>
+    <sys:String x:Key="SoundName_Navigation">Thema Navigation</sys:String>
+    <sys:String x:Key="SoundName_Activation">Umschalter/Slider</sys:String>
+    <sys:String x:Key="SoundName_ChangeDisplay">Offene Sekundäransicht</sys:String>
+    <sys:String x:Key="SoundName_EnterGameDetails">Details zum Open Game</sys:String>
+    <sys:String x:Key="SoundName_ExitGameDetails">Spieldetails schließen</sys:String>
+    <sys:String x:Key="SoundName_HomeHubClose">Startbereich schließen</sys:String>
+    <sys:String x:Key="SoundName_OpenAdditionalView">Öffnen Sie eine Sekundäransicht</sys:String>
+    <sys:String x:Key="SoundName_Notification">Notifizierung</sys:String>
+    <sys:String x:Key="SoundName_SessionSummary">Sitzungszusammenfassung</sys:String>
+    <sys:String x:Key="SoundName_Warning">Warnung</sys:String>
+    <sys:String x:Key="SoundName_ApplicationStopped">Playnite Abschaltung</sys:String>
+    <sys:String x:Key="SoundName_GameInstalled">Spiel installiert</sys:String>
+    <sys:String x:Key="SoundName_GameStarting">Starten eines Spiels</sys:String>
+    <sys:String x:Key="SoundName_GameStarted">Das Spiel begann</sys:String>
+    <sys:String x:Key="SoundName_GameStopped">Spiel geschlossen</sys:String>
+    <sys:String x:Key="SoundName_GameUninstalled">Spiel deinstalliert</sys:String>
+    <sys:String x:Key="SoundName_LibraryUpdated">Bibliothek aktualisiert</sys:String>
+    <sys:String x:Key="SoundName_LoginMusic">Login-Musik</sys:String>
+    <sys:String x:Key="SoundName_HubMusic">Hubmusik</sys:String>
+    <sys:String x:Key="SoundName_SecondaryViewsMusic">Secondary Views Musik</sys:String>
+    <sys:String x:Key="TabVisualPack">Visuelles Paket</sys:String>
+    <sys:String x:Key="TabSoundPack">Audiopaket</sys:String>
+
+    <!-- Color Pack Creator -->
+    <sys:String x:Key="TabColorPack">Farbpaket</sys:String>
+    <sys:String x:Key="ColorHeaderTitle">ERZEUGEN SIE IHR FARBENSPACK</sys:String>
+    <sys:String x:Key="ColorHeaderSubtitle">Wählen Sie Ihre Farben und sehen Sie sich sofort an, wie sie in Aniki ReMake aussehen.</sys:String>
+    <sys:String x:Key="DefaultColorPackName">Mein Farbpaket</sys:String>
+    <sys:String x:Key="ColorPaletteTitle">EINFACHE PALETTE</sys:String>
+    <sys:String x:Key="ColorPaletteHint">Wählen Sie Farben für die Hauptteile des Themas. Schattierungen und Gradienten werden automatisch berechnet.</sys:String>
+    <sys:String x:Key="ColorGroupAccents">ZUGANG UND MASSNAHMEN</sys:String>
+    <sys:String x:Key="ColorGroupInterface">HINTERGRUNDSÄTZE UND GRENZEN</sys:String>
+    <sys:String x:Key="ColorGroupText">TEXT</sys:String>
+    <sys:String x:Key="ColorPrimaryAccent">Kleine Akzente · Karten und Social</sys:String>
+    <sys:String x:Key="ColorPrimaryAccentHint">Farben Symbole, dekorative Details und soziale Panel-Indikatoren.</sys:String>
+    <sys:String x:Key="ColorSecondaryAccent">Kartenakzente</sys:String>
+    <sys:String x:Key="ColorSecondaryAccentHint">Wird für alternative Akzente und einige sekundäre Karten oder Informationen verwendet.</sys:String>
+    <sys:String x:Key="ColorNotifications">Benachrichtigung · Hintergrund und Rahmen</sys:String>
+    <sys:String x:Key="ColorBars">Obere und untere Leiste</sys:String>
+    <sys:String x:Key="ColorProgress">Fortschrittsbalken</sys:String>
+    <sys:String x:Key="ColorActionButtons">Abspielen und Details Buttons</sys:String>
+    <sys:String x:Key="ColorBorder">Grenzen und Trennlinien</sys:String>
+    <sys:String x:Key="ColorResetPalette">Farben zurücksetzen</sys:String>
+    <sys:String x:Key="ColorPreviewTitle">PALETTENPRÜFUNG</sys:String>
+    <sys:String x:Key="ColorPreviewTabMenus">PANE</sys:String>
+    <sys:String x:Key="ColorPreviewTabDetails">ANGABEN ZUM SPIEL</sys:String>
+    <sys:String x:Key="ColorPreviewTabHub">ZU HAUSE</sys:String>
+    <sys:String x:Key="ColorPreviewTabMain">LIBRATUR</sys:String>
+    <sys:String x:Key="ColorPreviewHint">Wählen Sie eine Farbe aus, um zu sehen, welche Teile des Themas sich ändern.</sys:String>
+    <sys:String x:Key="ColorPreviewEditingFormat">Sie bearbeiten: {0}</sys:String>
+    <sys:String x:Key="ColorPreviewSuggestedViewFormat">Vorgeschlagene Ansicht: {0}</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_PrimaryAccent">Farbe des Lichteffekts auf Karten und kleiner Details: Glaslinien, Symbole und Markierungen auf der Social-Seite.</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_SecondaryAccent">Farben Akzente auf einige Nachrichten und Statistiken Karten.</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_ActionButtons">Farbt die Play- und Details-Buttons und einige andere Aktionen.</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_Progress">Gefüllter Teil und Hintergrund der Fortschrittsbalken sowie die Lautstärke bei Sprachanrufen.</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_Bars">Hintergrund der oberen und unteren Leiste und des Streifens hinter den Covern.</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_Border">Farbt die Trennwände und Grenzen von Panels, Listen und Karten.</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_Notifications">Hintergrund und Rahmen von Benachrichtigungen und vorübergehenden Meldungen.</sys:String>
+    <sys:String x:Key="ColorPreviewNotificationTitle">Notifizierung</sys:String>
+    <sys:String x:Key="ColorPreviewNotificationText">Eine neue Benachrichtigung ist verfügbar.</sys:String>
+    <sys:String x:Key="ColorTemplateSafetyNote">Referenzthema-Layouts. Kunstwerke und Daten sind Beispiele; Farben, Verläufe und Transparenz kommen aus Ihrer Palette.</sys:String>
+    <sys:String x:Key="ColorPackSummary">ZUSAMMENFASSUNG VON PACK</sys:String>
+    <sys:String x:Key="ColorGeneratedTitle">GENERIERTE KOLORE</sys:String>
+    <sys:String x:Key="ColorGeneratedCountFormat">Der Creator passt automatisch {0} Themenfarben aus Ihrer Palette an.</sys:String>
+    <sys:String x:Key="ColorExportTitle">EXPORT</sys:String>
+    <sys:String x:Key="ColorExportDescription">Der ZIP enthält Ihr komplettes Farbpaket mit allen Farben, die nach Aniki ReMake erforderlich sind.</sys:String>
+    <sys:String x:Key="ExportColorPackZip">Farbpaket als ZIP exportieren</sys:String>
+    <sys:String x:Key="ColorStatusReady">Farbpaket bereit.</sys:String>
+    <sys:String x:Key="ColorStatusPaletteUpdated">Palette aktualisiert.</sys:String>
+    <sys:String x:Key="ColorStatusPaletteReset">Farben zurückgesetzt.</sys:String>
+    <sys:String x:Key="ColorStatusNewProject">Neues Farbpaket Projekt erstellt.</sys:String>
+    <sys:String x:Key="DialogOpenColorProject">Open Aniki Farbpaket Projekt</sys:String>
+    <sys:String x:Key="FilterOpenColorProject">Projekt für ein Aniki-Farbpaket (*.acpc)|*.acpc|JSON-Dateien (*.json)|*.json</sys:String>
+    <sys:String x:Key="ErrorColorProjectOpen">Das Farbpaket Projekt konnte nicht geöffnet werden.</sys:String>
+    <sys:String x:Key="DialogSaveColorProject">Save Aniki Farbpaket Projekt</sys:String>
+    <sys:String x:Key="FilterSaveColorProject">Projekt für ein Aniki-Farbpaket (*.acpc)|*.acpc</sys:String>
+    <sys:String x:Key="ErrorColorProjectSave">Das Farbpaket Projekt konnte nicht gerettet werden.</sys:String>
+    <sys:String x:Key="DialogExportColorPack">Exportfarbenpackung</sys:String>
+    <sys:String x:Key="FilterColorPackZip">Farbpaket · ZIP (*.zip)|*.zip</sys:String>
+    <sys:String x:Key="ColorStatusGeneratingPack">Generieren von Farbpaket...</sys:String>
+    <sys:String x:Key="ColorStatusPackExported">Farbpaket exportiert: {0}</sys:String>
+    <sys:String x:Key="ColorExportSuccessMessage">Das Farbpaket ZIP wurde erfolgreich generiert und validiert.\n\n{0}</sys:String>
+    <sys:String x:Key="ErrorColorPackExport">Das Farbpaket konnte nicht exportiert werden.</sys:String>
+    <sys:String x:Key="ColorValidationEnterPackName">Geben Sie einen Color Pack-Namen ein.</sys:String>
+    <sys:String x:Key="ColorValidationEnterVersion">Geben Sie eine Farbpaket Version ein.</sys:String>
+    <sys:String x:Key="ColorValidationInvalidHex">{0} muss eine HEX-Farbe im #RRGGBB-Format sein.</sys:String>
+    <sys:String x:Key="ColorStatusProjectValid">Farbpaket Projekt ist gültig und bereit zum Export.</sys:String>
+    <sys:String x:Key="ColorValidationIncompleteTitle">Unvollständiges Farbpaket</sys:String>
+    <sys:String x:Key="ServiceColorProjectEmptyInvalid">Das ausgewählte Farbpaket Projekt ist leer oder ungültig.</sys:String>
+    <sys:String x:Key="ServiceColorUnsupportedTemplate">Nicht unterstützte Farbpaketvorlage: {0}.</sys:String>
+    <sys:String x:Key="ServiceColorPackNameRequired">Ein Farbpaket Name ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceColorPackIdRequired">Eine permanente Farbpaket ID ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceColorPackVersionRequired">Eine Farbpaket Version ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceColorGeneratedColorCountInvalid">Generated XAML enthält {0} Farben anstelle der erwarteten {1}.</sys:String>
+    <sys:String x:Key="ServiceGeneratedColorManifestInvalid">Das erzeugte Manifest colorpack.json ist ungültig oder unvollständig.</sys:String>
+
+    <sys:String x:Key="TabLoginPack">Anmeldepaket</sys:String>
+    <sys:String x:Key="LoginHeaderTitle">ERSTELLEN SIE IHR LOGINPACK</sys:String>
+    <sys:String x:Key="LoginHeaderSubtitle">Erstellen Sie ein gemeinsam nutzbares Login-Hintergrundvideopaket für Aniki ReMake.</sys:String>
+    <sys:String x:Key="DefaultLoginPackName">Mein Anmeldepaket</sys:String>
+    <sys:String x:Key="LoginVideoSectionTitle">ANMELDEVIDEO</sys:String>
+    <sys:String x:Key="LoginVideoSectionHint">Verwenden Sie ein MP4-Video für den Anmeldebildschirm. Aniki ReMake zeigt gedämpfte Anmeldevideos ab.</sys:String>
+    <sys:String x:Key="LoginSelectVideo">Wählen Sie MP4</sys:String>
+    <sys:String x:Key="LoginClearVideo">klar</sys:String>
+    <sys:String x:Key="LoginRestartPreview">Preview neu starten</sys:String>
+    <sys:String x:Key="LoginPreviewStatusEmpty">Nr. MP4 ausgewählt</sys:String>
+    <sys:String x:Key="LoginDropHint">Sie können hier auch eine .mp4-Datei ablegen.</sys:String>
+    <sys:String x:Key="LoginSummaryTitle">VIDEOINFORMATIONEN</sys:String>
+    <sys:String x:Key="LoginSummaryCodec">Video-Codec</sys:String>
+    <sys:String x:Key="LoginSummaryResolution">Auflösung</sys:String>
+    <sys:String x:Key="LoginSummaryDuration">Dauer</sys:String>
+    <sys:String x:Key="LoginSummarySize">Dateigröße</sys:String>
+    <sys:String x:Key="LoginSummaryAudio">Audiotracks</sys:String>
+    <sys:String x:Key="LoginSummaryAudioNone">Keine</sys:String>
+    <sys:String x:Key="LoginSummaryAudioPresent">Gegenwart – vom Thema ignoriert</sys:String>
+    <sys:String x:Key="LoginSummaryAudioPresentWithCodec">{0} - vom Thema ignoriert</sys:String>
+    <sys:String x:Key="LoginSummaryCompatibility">Vereinbarkeit</sys:String>
+    <sys:String x:Key="LoginSummaryCompatibilityOk">Kompatibel mit Aniki ReMake</sys:String>
+    <sys:String x:Key="LoginRulesTitle">FORMATREGELN</sys:String>
+    <sys:String x:Key="LoginRulesText">• Nur MP4
+• Dateigröße unter 50 MB
+• Unterstützte Videocodecs: H.264 / AVC und H.265 / HEVC
+• Eine Audiospur ist erlaubt, wird im Theme aber nicht abgespielt.</sys:String>
+    <sys:String x:Key="LoginRulesHint">Für maximale Kompatibilität bevorzugen Sie H.264.</sys:String>
+    <sys:String x:Key="ExportLoginPackZip">Anmeldepaket als ZIP exportieren</sys:String>
+    <sys:String x:Key="DialogSelectLoginVideo">Wählen Sie das MP4-Login-Video</sys:String>
+    <sys:String x:Key="FilterMp4Files">MP4-Video (*.mp4)|*.mp4</sys:String>
+    <sys:String x:Key="LoginStatusSelect">Wählen Sie ein Login-Video aus, um zu beginnen.</sys:String>
+    <sys:String x:Key="LoginStatusCleared">Login-Video entfernt.</sys:String>
+    <sys:String x:Key="LoginStatusPreviewing">Preview neu gestartet.</sys:String>
+    <sys:String x:Key="LoginStatusLoaded">Geladen {0}.</sys:String>
+    <sys:String x:Key="LoginStatusNewProject">Neues Login Pack-Projekt erstellt.</sys:String>
+    <sys:String x:Key="LoginStatusProjectValid">Das Anmeldepaket Projekt ist gültig und bereit zum Exportieren.</sys:String>
+    <sys:String x:Key="LoginStatusGeneratingPack">Anmeldepaket generieren...</sys:String>
+    <sys:String x:Key="LoginStatusGeneratingItem">Hinzufügen von {0}...</sys:String>
+    <sys:String x:Key="LoginStatusPackExported">Anmeldepaket exportiert: {0}</sys:String>
+    <sys:String x:Key="LoginStatusVideoMissingOnOpen">Das Projekt wurde eröffnet, aber das Quellvideo konnte nicht gefunden werden: {0}</sys:String>
+    <sys:String x:Key="DialogOpenLoginProject">Open Aniki Anmeldepaket Projekt</sys:String>
+    <sys:String x:Key="FilterOpenLoginProject">Projekt für ein Aniki-Anmeldepaket (*.alpc)|*.alpc|JSON-Dateien (*.json)|*.json</sys:String>
+    <sys:String x:Key="ErrorLoginProjectOpen">Das Anmeldepaket Projekt konnte nicht geöffnet werden.</sys:String>
+    <sys:String x:Key="DialogSaveLoginProject">Save Aniki Anmeldepaket Projekt</sys:String>
+    <sys:String x:Key="FilterSaveLoginProject">Projekt für ein Aniki-Anmeldepaket (*.alpc)|*.alpc</sys:String>
+    <sys:String x:Key="ErrorLoginProjectSave">Das Anmeldepaket Projekt konnte nicht gespeichert werden.</sys:String>
+    <sys:String x:Key="DialogExportLoginPack">Anmeldepaket exportieren</sys:String>
+    <sys:String x:Key="FilterLoginPackZip">Anmeldepaket · ZIP (*.zip)|*.zip</sys:String>
+    <sys:String x:Key="LoginExportSuccessMessage">Die ZIP-Datei des Anmeldepakets wurde erstellt und geprüft.
+
+{0}</sys:String>
+    <sys:String x:Key="ErrorLoginPackExport">Das Anmeldepaket konnte nicht exportiert werden.</sys:String>
+    <sys:String x:Key="ErrorLoginPreview">Das Anmeldevideo konnte nicht in der Vorschau angezeigt werden: {0}</sys:String>
+    <sys:String x:Key="ErrorUnsupportedLoginVideo">Die ausgewählte Datei ist kein gültiges Anmeldevideo.</sys:String>
+    <sys:String x:Key="LoginValidationEnterPackName">Geben Sie einen Login Pack-Namen ein.</sys:String>
+    <sys:String x:Key="LoginValidationEnterVersion">Geben Sie eine Anmeldepaket Version ein.</sys:String>
+    <sys:String x:Key="LoginValidationSelectVideo">Wählen Sie ein MP4-Login-Video.</sys:String>
+    <sys:String x:Key="LoginValidationIncompleteTitle">Anmeldepaket ist unvollständig</sys:String>
+    <sys:String x:Key="ServiceLoginProjectEmptyInvalid">Das ausgewählte Anmeldepaket Projekt ist leer oder ungültig.</sys:String>
+    <sys:String x:Key="ServiceLoginPackNameRequired">Ein Anmeldepaket Name ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceLoginPackIdRequired">Eine permanente Anmeldepaket ID ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceLoginPackVersionRequired">Eine Anmeldepaket Version ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceLoginVideoRequired">Ein Login-Video ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceLoginVideoFileMissing">Das ausgewählte Login-Video konnte nicht gefunden werden.</sys:String>
+    <sys:String x:Key="ServiceLoginMp4Only">Dieser Slot akzeptiert nur MP4-Dateien.</sys:String>
+    <sys:String x:Key="ServiceLoginFileTooLarge">Die MP4-Datei muss unter {0} bleiben.</sys:String>
+    <sys:String x:Key="ServiceLoginUnsupportedVideoCodec">Nicht unterstützter Videocodec: {0}. Akzeptierte Codecs sind H.264/AVC und H.265/HEVC.</sys:String>
+    <sys:String x:Key="ServiceLoginVideoTrackMissing">Die MP4-Datei enthält keine unterstützte Videospur.</sys:String>
+    <sys:String x:Key="ServiceGeneratedLoginManifestInvalid">Das erzeugte Manifest loginpack.json ist ungültig oder unvollständig.</sys:String>
+
+    <sys:String x:Key="LoginViewCouldNotOpen">Der Anmeldepaket Creator konnte nicht geöffnet werden. Der Rest von Aniki Pack Creator kann weiterhin verwendet werden.</sys:String>
+
+
+    <!-- Complete Pack -->
+    <sys:String x:Key="TabCompletePack">Komplettpaket</sys:String>
+    <sys:String x:Key="TabHome">Startseite</sys:String>
+    <sys:String x:Key="CompleteHeaderTitle">ERZEUGEN SIE IHR VOLLSTÄNDIGES PACK</sys:String>
+    <sys:String x:Key="CompleteHeaderSubtitle">Bringen Sie mehrere Aniki ReMake Anpassungen in einer Datei zusammen und installieren Sie sie alle auf einmal. Jedes Element kann später noch separat geändert werden.</sys:String>
+    <sys:String x:Key="DefaultCompletePackName">Mein Komplettpaket</sys:String>
+    <sys:String x:Key="CompleteSeparateBehaviorHint">Ein Komplettpaket installiert mehrere Aniki ReMake Elemente auf einmal. Visuals, das Anmeldevideo, Sounds und Farben bleiben unabhängig, so dass Sie eines ändern können, ohne die anderen zu beeinflussen.</sys:String>
+    <sys:String x:Key="CompleteVisualPack">Visuelles Paket</sys:String>
+    <sys:String x:Key="CompleteLoginPack">Anmeldepaket</sys:String>
+    <sys:String x:Key="CompleteSoundPack">Audiopaket</sys:String>
+    <sys:String x:Key="CompleteColorPack">Farbpaket</sys:String>
+    <sys:String x:Key="CompleteVisualHint">Hintergründe und visuelle Elemente von Aniki ReMake verwendet.</sys:String>
+    <sys:String x:Key="CompleteLoginHint">Video auf dem Aniki ReMake-Anmeldebildschirm.</sys:String>
+    <sys:String x:Key="CompleteSoundHint">Navigation Sounds und Ambient Musik für Aniki ReMake.</sys:String>
+    <sys:String x:Key="CompleteColorHint">Interface-Farben und Akzente für Aniki ReMake.</sys:String>
+    <sys:String x:Key="Required">ERFORDERLICH</sys:String>
+    <sys:String x:Key="CompleteNoPackSelected">Keine Paket ausgewählt</sys:String>
+    <sys:String x:Key="CompleteChooseZipHint">Wählen Sie die Pack-Datei, die mit Aniki Pack Creator erstellt wurde.</sys:String>
+    <sys:String x:Key="CompleteOptionalZipHint">Optional: Lassen Sie diese leer, wenn Sie diese Art der Anpassung nicht einschließen möchten.</sys:String>
+    <sys:String x:Key="CompleteChooseZip">Wählen Sie eine Paket</sys:String>
+    <sys:String x:Key="CompleteUnknownAuthor">Unbekannter Autor</sys:String>
+    <sys:String x:Key="CompleteSummaryTitle">ZUSAMMENFASSUNG VON PACK</sys:String>
+    <sys:String x:Key="CompleteSummaryOptionalNotIncluded">nicht enthalten</sys:String>
+    <sys:String x:Key="CompleteSummaryMissingRequired">Addieren Sie eine</sys:String>
+    <sys:String x:Key="CompleteInstallBehaviorTitle">In Aniki ReMake</sys:String>
+    <sys:String x:Key="CompleteInstallBehaviorText">Sobald das Komplettpaket installiert ist, bleibt jedes Element unabhängig. Beispielsweise können Sie nur das Anmeldevideo ändern, während Sie die gleichen Visuals, Sounds und Farben beibehalten.</sys:String>
+    <sys:String x:Key="CompleteStatusSelect">Fügen Sie ein Visuelles Paket und ein Anmeldepaket hinzu, um Ihr Komplettpaket zu erstellen.</sys:String>
+    <sys:String x:Key="CompleteStatusNewProject">Neues Komplettpaket Projekt erstellt.</sys:String>
+    <sys:String x:Key="CompleteStatusLoaded">Geladen {0} als {1}.</sys:String>
+    <sys:String x:Key="CompleteStatusCleared">{0} aus dem Komplettpaket entfernt.</sys:String>
+    <sys:String x:Key="CompleteStatusProjectValid">Alles ist bereit. Sie können Ihr Komplettpaket exportieren.</sys:String>
+    <sys:String x:Key="CompleteStatusGeneratingPack">Komplettes Paket erstellen...</sys:String>
+    <sys:String x:Key="CompleteStatusGeneratingItem">Hinzufügen von {0}...</sys:String>
+    <sys:String x:Key="CompleteStatusPackExported">Komplettes Paket exportiert: {0}</sys:String>
+    <sys:String x:Key="DialogSelectCompletePack">Wählen Sie {0} ZIP</sys:String>
+    <sys:String x:Key="FilterCompletePackZip">Paket · ZIP (*.zip)|*.zip</sys:String>
+    <sys:String x:Key="DialogOpenCompleteProject">Open Aniki Komplettpaket Projekt</sys:String>
+    <sys:String x:Key="FilterOpenCompleteProject">Projekt für ein Aniki-Komplettpaket (*.acmp)|*.acmp|JSON-Dateien (*.json)|*.json</sys:String>
+    <sys:String x:Key="DialogSaveCompleteProject">Save Aniki Komplettpaket Projekt</sys:String>
+    <sys:String x:Key="FilterSaveCompleteProject">Projekt für ein Aniki-Komplettpaket (*.acmp)|*.acmp</sys:String>
+    <sys:String x:Key="DialogExportCompletePack">Komplette Ausfuhrpackung</sys:String>
+    <sys:String x:Key="ExportCompletePackZip">Komplettpaket als ZIP exportieren</sys:String>
+    <sys:String x:Key="CompleteExportSuccessMessage">Ihr Komplettpaket wurde erfolgreich erstellt.\n\nIn Aniki ReMake bleiben die Packungen im Inneren unabhängig und können separat geändert werden.\n\n{0}</sys:String>
+    <sys:String x:Key="ErrorCompleteProjectOpen">Das Komplettpaket Projekt konnte nicht geöffnet werden.</sys:String>
+    <sys:String x:Key="ErrorCompleteProjectSave">Das Komplettpaket Projekt konnte nicht gerettet werden.</sys:String>
+    <sys:String x:Key="ErrorCompletePackSelect">Der ausgewählte ZIP konnte für diesen Slot nicht verwendet werden.</sys:String>
+    <sys:String x:Key="ErrorCompletePackExport">Das Komplettpaket konnte nicht exportiert werden.</sys:String>
+    <sys:String x:Key="CompleteValidationEnterPackName">Geben Sie einen Complete Pack-Namen ein.</sys:String>
+    <sys:String x:Key="CompleteValidationEnterVersion">Geben Sie eine Komplettpaket Version ein.</sys:String>
+    <sys:String x:Key="CompleteValidationVisualRequired">Fügen Sie ein Visuelles Paket hinzu, um ein Komplettpaket zu erstellen.</sys:String>
+    <sys:String x:Key="CompleteValidationLoginRequired">Fügen Sie ein Anmeldepaket hinzu, um ein Komplettpaket zu erstellen.</sys:String>
+    <sys:String x:Key="CompleteValidationIncompleteTitle">Komplettes Paket ist unvollständig</sys:String>
+    <sys:String x:Key="ServiceCompleteProjectEmptyInvalid">Das ausgewählte Komplettpaket Projekt ist leer oder ungültig.</sys:String>
+    <sys:String x:Key="ServiceCompletePackFileMissing">Die ausgewählte Paket ZIP konnte nicht gefunden werden.</sys:String>
+    <sys:String x:Key="ServiceCompleteZipOnly">Komplette Pack-Slots akzeptieren nur ZIP-Dateien.</sys:String>
+    <sys:String x:Key="ServiceCompleteWrongPackType">Dies ist kein gültiger {0}. Das Archiv muss {1} an seiner Wurzel enthalten.</sys:String>
+    <sys:String x:Key="ServiceCompleteManifestTypeMismatch">Unerwarteter Packungstyp. Erwartet {0}, gefunden {1}.</sys:String>
+    <sys:String x:Key="ServiceCompleteManifestMissingField">{0} fehlt das erforderliche Feld '{1}'.</sys:String>
+    <sys:String x:Key="ServiceCompletePackNameRequired">Ein Komplettpaket Name ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceCompletePackIdRequired">Eine permanente Komplettpaket ID ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceCompletePackVersionRequired">Eine Komplettpaket Version ist erforderlich.</sys:String>
+    <sys:String x:Key="ServiceCompletePackTypeInvalid">Ein Embedded Pack hat einen ungültigen Typ.</sys:String>
+    <sys:String x:Key="ServiceGeneratedCompleteManifestInvalid">Das erzeugte Manifest completepack.json ist ungültig oder unvollständig.</sys:String>
+
+    <!-- Home -->
+    <sys:String x:Key="AboutSubtitle">Erstellen, Kombinieren und Teilen von Paketen für Aniki ReMake aus einer Anwendung.</sys:String>
+    <sys:String x:Key="AboutCreatedBy">Erstellt von</sys:String>
+    <sys:String x:Key="AboutVersion">Version {0}</sys:String>
+    <sys:String x:Key="HomeWelcomeTitle">WILLKOMMEN IN ANIKI PACK CREATOR</sys:String>
+    <sys:String x:Key="HomeWelcomeText">Erstellen und Teilen von benutzerdefinierten Inhalten für Aniki ReMake. Jeder Packungstyp kann unabhängig voneinander erstellt und dann zu einem Komplettpaket für eine einzelne Installation kombiniert werden.</sys:String>
+    <sys:String x:Key="HomeStartCreating">Beginnen Sie mit dem Erstellen</sys:String>
+    <sys:String x:Key="AboutPackTypesTitle">Was kann ich erschaffen?</sys:String>
+    <sys:String x:Key="AboutPackTypesHint">Jeder Packungstyp bleibt unabhängig, so dass Benutzer einzelne Teile ihres Setups mischen und ersetzen können, wann immer sie möchten.</sys:String>
+    <sys:String x:Key="AboutVisualTitle">Visuelles Paket</sys:String>
+    <sys:String x:Key="AboutVisualText">Hintergründe und visuelle Assets, die in Aniki ReMake verwendet werden.</sys:String>
+    <sys:String x:Key="AboutSoundTitle">Audiopaket</sys:String>
+    <sys:String x:Key="AboutSoundText">Interface-Sounds, Spielereignisse und optionale Ambient-Musik.</sys:String>
+    <sys:String x:Key="AboutColorTitle">Farbpaket</sys:String>
+    <sys:String x:Key="AboutColorText">Erstellen Sie eine komplette Aniki ReMake Palette aus einem kleinen Satz von Master-Farben.</sys:String>
+    <sys:String x:Key="AboutLoginTitle">Anmeldepaket</sys:String>
+    <sys:String x:Key="AboutLoginText">Ein kompatibles MP4-Hintergrundvideo für den Anmeldebildschirm.</sys:String>
+    <sys:String x:Key="AboutCompleteTitle">Komplettpaket</sys:String>
+    <sys:String x:Key="AboutCompleteText">Bündelt ein erforderliches Visuelles Paket und Anmeldepaket sowie optionale Sound- und Color Packs. Es installiert sie zusammen, aber verschmilzt sie nie.</sys:String>
+    <sys:String x:Key="AboutLinksTitle">GEMEINSCHAFT UND PROJEKT</sys:String>
+    <sys:String x:Key="AboutLinksHint">Holen Sie sich Unterstützung, verfolgen Sie die Entwicklung oder unterstützen Sie das Projekt.</sys:String>
+    <sys:String x:Key="AboutCompleteInstallTitle">Entwickelt für Aniki ReMake</sys:String>
+    <sys:String x:Key="AboutCompleteInstallText">Aniki Pack Creator wurde entwickelt, um Aniki ReMake anzupassen. Die hier erstellten Packungen werden durch Aniki Helper importiert und angewendet, während sie voneinander unabhängig bleiben.</sys:String>
+    <sys:String x:Key="AboutDisclaimer">Aniki Pack Creator ist für Aniki ReMake gemacht und ist nicht mit Playnite verbunden.</sys:String>
+    <sys:String x:Key="CompleteViewCouldNotOpen">Die Komplettpaket Ansicht konnte nicht geöffnet werden.</sys:String>
+    <sys:String x:Key="HomeViewCouldNotOpen">Die Startseite konnte nicht geöffnet werden.</sys:String>
+    <sys:String x:Key="AboutLinkOpenError">Der Link konnte nicht geöffnet werden.</sys:String>
+
+    <sys:String x:Key="ColorContrastWarning">Schwer lesbar: „{0}“ auf „{1}“. Kontrast {2}:1, mindestens 4,5:1 anstreben.</sys:String>
+    <sys:String x:Key="ServiceColorResourceKeysInvalid">Generierte Palettenressourcen stimmen nicht mit der aktuellen Vorlage überein.</sys:String>
+    <sys:String x:Key="ColorPreviewLibrary">Bibliothek</sys:String>
+    <sys:String x:Key="ColorPreviewSettings">Einstellungen</sys:String>
+    <sys:String x:Key="ColorPreviewLastPlayed">Zuletzt gespielt</sys:String>
+    <sys:String x:Key="ColorPreviewShortcuts">Abkürzungen</sys:String>
+    <sys:String x:Key="ColorPreviewSocial">sozial</sys:String>
+    <sys:String x:Key="ColorPreviewSocialDetail">Freunde und Gespräche</sys:String>
+    <sys:String x:Key="ColorPreviewNotifications">Meldungen</sys:String>
+    <sys:String x:Key="ColorPreviewNotificationsDetail">Jüngste Warnungen</sys:String>
+    <sys:String x:Key="ColorPreviewAchievements">Errungenschaften</sys:String>
+    <sys:String x:Key="ColorPreviewAchievementsDetail">Dein Spielfortschritt</sys:String>
+    <sys:String x:Key="ColorPreviewSelect">Wählen</sys:String>
+    <sys:String x:Key="ColorPreviewBack">Rücken</sys:String>
+    <sys:String x:Key="ColorPreviewCinematicOverlay">Kinetisches Overlay</sys:String>
+    <sys:String x:Key="ColorBadges">Abzeichen und Zähler</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_Badges">Hintergrund von ungelesenen Nachrichtenzählern und Steam und Discord Punkten.</sys:String>
+    <sys:String x:Key="ColorActiveButtonTextFallback">Lassen Sie leer, um die primäre Textfarbe zu verwenden.</sys:String>
+<sys:String x:Key="ColorPreviewTabSocial">Abkürzungen und soziale</sys:String>
+<sys:String x:Key="AssetHomeProfileCardName">Home Profile Card</sys:String>
+<sys:String x:Key="AssetHomeProfileCardDescription">Profilkartenbanner: 1100 × 300. Wenn es weggelassen wird, verwendet das Theme das übliche Profile (StatView)-Hintergrund-Fallback.</sys:String>
+<sys:String x:Key="SoundName_ChangePage">Seitenänderung</sys:String>
+<sys:String x:Key="SoundName_LoginConfirm">Anmeldebestätigung</sys:String>
+    <sys:String x:Key="ExpertWindowTitle" xml:space="preserve">Aniki · Farbstudio</sys:String>
+    <sys:String x:Key="ExpertSave" xml:space="preserve">Änderungen übernehmen</sys:String>
+    <sys:String x:Key="ExpertCancel" xml:space="preserve">Stornierung</sys:String>
+    <sys:String x:Key="ExpertBadge" xml:space="preserve">EXPERTENMODUS</sys:String>
+    <sys:String x:Key="ExpertTitle" xml:space="preserve">Farbstudio</sys:String>
+    <sys:String x:Key="ExpertIntro" xml:space="preserve">Wählen Sie ein Element. Erschaffe seine Farbe. Sehen Sie das Ergebnis.</sys:String>
+    <sys:String x:Key="ExpertZoneHeading" xml:space="preserve">THEMENBEREICH</sys:String>
+    <sys:String x:Key="ExpertAllZones" xml:space="preserve">Alle Gebiete</sys:String>
+    <sys:String x:Key="ExpertNavigation" xml:space="preserve">Navigation</sys:String>
+    <sys:String x:Key="ExpertHome" xml:space="preserve">Zuhause</sys:String>
+    <sys:String x:Key="ExpertPanels" xml:space="preserve">Bereiche</sys:String>
+    <sys:String x:Key="ExpertButtonsZone" xml:space="preserve">Tasten und Auswahl</sys:String>
+    <sys:String x:Key="ExpertTextZone" xml:space="preserve">Text und Icons</sys:String>
+    <sys:String x:Key="ExpertSocial" xml:space="preserve">Social</sys:String>
+    <sys:String x:Key="ExpertAchievements" xml:space="preserve">Errungenschaften</sys:String>
+    <sys:String x:Key="ExpertNews" xml:space="preserve">Nachrichten</sys:String>
+    <sys:String x:Key="ExpertProgressZone" xml:space="preserve">Fortschritt</sys:String>
+    <sys:String x:Key="ExpertBackgroundZone" xml:space="preserve">Hintergründe und Wirkungen</sys:String>
+    <sys:String x:Key="ExpertSearchHint" xml:space="preserve">Suchen Sie nach einem Element: bar, Nachricht, Hintergrund...</sys:String>
+    <sys:String x:Key="ExpertSearch" xml:space="preserve">Suche nach einem Element</sys:String>
+    <sys:String x:Key="ExpertTechnical" xml:space="preserve">Technische Ressourcen</sys:String>
+    <sys:String x:Key="ExpertLibrary" xml:space="preserve">Bibliothek</sys:String>
+    <sys:String x:Key="ExpertDetails" xml:space="preserve">Details zum Spiel</sys:String>
+    <sys:String x:Key="ExpertCompare" xml:space="preserve">Originalfarben zeigen</sys:String>
+    <sys:String x:Key="ExpertPreviewHint" xml:space="preserve">Referenzthema-Layouts. Kunstwerke und Daten sind Beispiele; Farben, Verläufe und Transparenz kommen aus Ihrer Palette.</sys:String>
+    <sys:String x:Key="ExpertCustomize" xml:space="preserve">KUNDENELEMENT</sys:String>
+    <sys:String x:Key="ExpertSolid" xml:space="preserve">Festkörper</sys:String>
+    <sys:String x:Key="ExpertGradient" xml:space="preserve">Gefälle</sys:String>
+    <sys:String x:Key="ExpertAddColor" xml:space="preserve">+ Farbe</sys:String>
+    <sys:String x:Key="ExpertReset" xml:space="preserve">Zurücksetzen</sys:String>
+    <sys:String x:Key="ExpertTopBar" xml:space="preserve">Oberste Leiste · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertBottomBar" xml:space="preserve">Unterer Balken · Tönung</sys:String>
+    <sys:String x:Key="ExpertPagesBackground" xml:space="preserve">Seiten · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertPanelsBackground" xml:space="preserve">Panels und Menüs · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertPanelsHeader" xml:space="preserve">Details des Spiels · Header-Hintergrund</sys:String>
+    <sys:String x:Key="ExpertRowsBackground" xml:space="preserve">Zeilen und Karten · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertPanelBorder" xml:space="preserve">Panels und Dialoge · Rahmen</sys:String>
+    <sys:String x:Key="ExpertPlayButton" xml:space="preserve">Abspiel-Button · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertDetailsButton" xml:space="preserve">Details Button · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertGameBorder" xml:space="preserve">Fokus-Kontur</sys:String>
+    <sys:String x:Key="ExpertAnimatedSelection" xml:space="preserve">Fokus-Kontur · animierter Glanz</sys:String>
+    <sys:String x:Key="ExpertIdleButtons" xml:space="preserve">Kompatibilität · Leerlauftasten</sys:String>
+    <sys:String x:Key="ExpertSelectedButtons" xml:space="preserve">Tasten · ausgewählter Hintergrund</sys:String>
+    <sys:String x:Key="ExpertMessageBadges" xml:space="preserve">Soziale · ungelesene Abzeichen</sys:String>
+    <sys:String x:Key="ExpertActiveButtons" xml:space="preserve">Buttons · Hintergrund bei Fokus</sys:String>
+    <sys:String x:Key="ExpertActiveButtonForeground">Buttons · Text bei Fokus</sys:String>
+    <sys:String x:Key="ExpertOutgoingMessages" xml:space="preserve">Social · Meine Nachrichten</sys:String>
+    <sys:String x:Key="ExpertPrimaryText" xml:space="preserve">Primärtext</sys:String>
+    <sys:String x:Key="ExpertSecondaryText" xml:space="preserve">Sekundärtext</sys:String>
+    <sys:String x:Key="ExpertDescriptions" xml:space="preserve">Beschreibungstext</sys:String>
+    <sys:String x:Key="ExpertHighlightText" xml:space="preserve">Hervorgehobener Text</sys:String>
+    <sys:String x:Key="ExpertProgressFill" xml:space="preserve">Fortschrittsbalken · gefülltes Teil</sys:String>
+    <sys:String x:Key="ExpertProgressBackground" xml:space="preserve">Fortschrittsbalken · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertProfileBannerBorder" xml:space="preserve">Kompatibilität · Bannergrenze</sys:String>
+    <sys:String x:Key="ExpertHomeCardBorder" xml:space="preserve">Karten · Grenze</sys:String>
+    <sys:String x:Key="ExpertSuggestedBackground" xml:space="preserve">Karten · Etiketten</sys:String>
+    <sys:String x:Key="ExpertHomeAchievements" xml:space="preserve">Erfolge · Icon-Hintergrund</sys:String>
+    <sys:String x:Key="ExpertFriendBackground" xml:space="preserve">Klassische Freunde ansehen · Banner</sys:String>
+    <sys:String x:Key="ExpertNewsBackground" xml:space="preserve">Spielnachrichten · Kartenhintergrund</sys:String>
+    <sys:String x:Key="ExpertNewsBorder" xml:space="preserve">Spielnachrichten · Kartenrand</sys:String>
+    <sys:String x:Key="ExpertAchievementCard" xml:space="preserve">Leistungsausweis · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertNotificationBackground" xml:space="preserve">Benachrichtigung · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertNotificationBorder" xml:space="preserve">Notifizierung · Grenze</sys:String>
+    <sys:String x:Key="ExpertCinematic" xml:space="preserve">Schleier, wenn die obere Leiste ausgewählt ist</sys:String>
+    <sys:String x:Key="ExpertLibraryShade" xml:space="preserve">Hintergrundbild · Overlay-Tönung</sys:String>
+    <sys:String x:Key="ExpertDetailsShade" xml:space="preserve">linke Überlagerung</sys:String>
+    <sys:String x:Key="ExpertBottomShade" xml:space="preserve">Schleier hinter der Oberfläche</sys:String>
+    <sys:String x:Key="ExpertNavigationGlass" xml:space="preserve">Stäbe und Oberflächen · Glasglanz</sys:String>
+    <sys:String x:Key="ExpertVoiceVolume" xml:space="preserve">Sprachanruf · Volumenbalken</sys:String>
+    <sys:String x:Key="ExpertVoiceBorder" xml:space="preserve">Sprachanruf · Grenze</sys:String>
+    <sys:String x:Key="ExpertInactivePages" xml:space="preserve">Pagination · inaktive Punkte</sys:String>
+    <sys:String x:Key="ExpertActivePage" xml:space="preserve">Pagination · aktiver Punkt</sys:String>
+    <sys:String x:Key="ExpertSmallAccents" xml:space="preserve">Social · kleine Akzente</sys:String>
+    <sys:String x:Key="ExpertChoose" xml:space="preserve">Wählen Sie ...</sys:String>
+    <sys:String x:Key="ExpertGradientHint" xml:space="preserve">Ziehen Sie einen nummerierten Anschlag, um seine Position anzupassen. Klicken Sie auf seinen Swatch, um die Farbe zu bearbeiten.</sys:String>
+    <sys:String x:Key="ExpertCustomized" xml:space="preserve">Angepasst</sys:String>
+    <sys:String x:Key="ExpertColor" xml:space="preserve">Farbe</sys:String>
+    <sys:String x:Key="ExpertDirection" xml:space="preserve">Steigungsrichtung</sys:String>
+    <sys:String x:Key="ExpertDown" xml:space="preserve">Von oben nach unten</sys:String>
+    <sys:String x:Key="ExpertRight" xml:space="preserve">Links nach rechts</sys:String>
+    <sys:String x:Key="ExpertDiagonalDown" xml:space="preserve">Diagonal ↘</sys:String>
+    <sys:String x:Key="ExpertDiagonalUp" xml:space="preserve">Diagonal</sys:String>
+    <sys:String x:Key="ExpertCustomDirection" xml:space="preserve">Zollanweisung</sys:String>
+    <sys:String x:Key="ExpertSelectedColor" xml:space="preserve">Ausgewählte Farbe</sys:String>
+    <sys:String x:Key="ExpertPosition" xml:space="preserve">Position</sys:String>
+    <sys:String x:Key="ExpertRemoveColor" xml:space="preserve">Ausgewählte Farbe entfernen</sys:String>
+    <sys:String x:Key="ExpertGlobalOpacity" xml:space="preserve">Gesamttrübung</sys:String>
+    <sys:String x:Key="ExpertPrecision" xml:space="preserve">Präzisionseinstellungen · Codes und Koordinaten</sys:String>
+    <sys:String x:Key="ExpertResource" xml:space="preserve">Ressourcen: </sys:String>
+    <sys:String x:Key="ExpertCount" xml:space="preserve">{0} kundenspezifische Elemente</sys:String>
+    <sys:String x:Key="ExpertBefore" xml:space="preserve">VOR · </sys:String>
+    <sys:String x:Key="ExpertLive" xml:space="preserve">LEBENSPRÜFUNG · </sys:String>
+    <sys:String x:Key="ExpertPreviewUnavailable" xml:space="preserve">Preview nicht verfügbar: </sys:String>
+    <sys:String x:Key="ExpertHue" xml:space="preserve">Farbton</sys:String>
+    <sys:String x:Key="ExpertOpacity" xml:space="preserve">Trübung</sys:String>
+    <sys:String x:Key="ExpertStatus" xml:space="preserve">Maßgeschneidert · {0} Expertenressourcen</sys:String>
+    <sys:String x:Key="ExpertUnknownResource" xml:space="preserve">Unbekannte Ressource: </sys:String>
+    <sys:String x:Key="ExpertInvalidType" xml:space="preserve">Art der ungültigen Ressource: </sys:String>
+    <sys:String x:Key="ExpertPreserveTransform" xml:space="preserve">Die Theme-Transformation muss erhalten bleiben.</sys:String>
+    <sys:String x:Key="ExpertInvalidElement" xml:space="preserve">Element nicht erlaubt.</sys:String>
+    <sys:String x:Key="ExpertInvalidAttribute" xml:space="preserve">Attribut nicht erlaubt.</sys:String>
+    <sys:String x:Key="ExpertInvalidGradient" xml:space="preserve">Ungültiger Gradientenmodus.</sys:String>
+    <sys:String x:Key="ExpertInvalidPosition" xml:space="preserve">Position/Opazität: Geben Sie einen Wert zwischen 0 und 1 ein.</sys:String>
+    <sys:String x:Key="ExpertInvalidPoint" xml:space="preserve">Ungültiger Punkt.</sys:String>
+    <sys:String x:Key="ExpertAttributePrefix" xml:space="preserve">Attribut nicht erlaubt: </sys:String>
+    <sys:String x:Key="ExpertTwoStops" xml:space="preserve">Ein Gefälle benötigt mindestens zwei Anschläge.</sys:String>
+    <sys:String x:Key="ExpertColorFormat" xml:space="preserve">Erwartete Farbe: #RRGGBB oder #AARRGGBB.</sys:String>
+    <sys:String x:Key="ExpertSimpleMode" xml:space="preserve">VEREINFACHTER MODELL</sys:String>
+    <sys:String x:Key="ExpertOpenExpert" xml:space="preserve">Expertenmodus ...</sys:String>
+    <sys:String x:Key="ExpertUndo" xml:space="preserve">Letzte Anpassung rückgängig machen</sys:String>
+    <sys:String x:Key="ExpertShortcutsHeading" xml:space="preserve">SHORTCUTS UND SOZIAL</sys:String>
+    <sys:String x:Key="ExpertSampleNavigation" xml:space="preserve">Bibliothek Profil Media Store News</sys:String>
+    <sys:String x:Key="ExpertShortcuts" xml:space="preserve">Abkürzungen der oberen Balken</sys:String>
+    <sys:String x:Key="ExpertPinHint" xml:space="preserve">Pin deine Lieblings-Features</sys:String>
+    <sys:String x:Key="ExpertDownloads" xml:space="preserve">↓ Downloads</sys:String>
+    <sys:String x:Key="ExpertAchievementShortcut" xml:space="preserve">★ Erfolge</sys:String>
+    <sys:String x:Key="ExpertMusic" xml:space="preserve">♬ Musik Player</sys:String>
+    <sys:String x:Key="ExpertGallery" xml:space="preserve">Screenshot Galerie</sys:String>
+    <sys:String x:Key="ExpertSampleQuestion" xml:space="preserve">Sollen wir heute Abend zusammen spielen?</sys:String>
+    <sys:String x:Key="ExpertSampleAnswer" xml:space="preserve">Ja, das Spiel jetzt starten!</sys:String>
+    <sys:String x:Key="ExpertTyping" xml:space="preserve">Spieler 3 tippt...</sys:String>
+    <sys:String x:Key="ExpertControllerHints" xml:space="preserve">Ⓐ Auswählen       Ⓑ Zurück</sys:String>
+    <sys:String x:Key="ExpertPlayer" xml:space="preserve">Spieler</sys:String>
+    <sys:String x:Key="ExpertProfile" xml:space="preserve">Profil</sys:String>
+    <sys:String x:Key="ExpertMedia" xml:space="preserve">Medien</sys:String>
+    <sys:String x:Key="ExpertBackgroundWord" xml:space="preserve">Hintergrund</sys:String>
+    <sys:String x:Key="ExpertBorderWord" xml:space="preserve">Grenze</sys:String>
+    <sys:String x:Key="ExpertTopWord" xml:space="preserve">oben</sys:String>
+    <sys:String x:Key="ExpertBottomWord" xml:space="preserve">Boden</sys:String>
+    <sys:String x:Key="ExpertLeftWord" xml:space="preserve">Links</sys:String>
+    <sys:String x:Key="ExpertRightWord" xml:space="preserve">rechts</sys:String>
+    <sys:String x:Key="ExpertMiddleWord" xml:space="preserve">Mittelmittel</sys:String>
+    <sys:String x:Key="ExpertFocusWord" xml:space="preserve">Auswahl</sys:String>
+    <sys:String x:Key="ExpertTextWord" xml:space="preserve">Text</sys:String>
+    <sys:String x:Key="ExpertButtonWord" xml:space="preserve">Schaltfläche</sys:String>
+    <sys:String x:Key="ExpertPanelWord" xml:space="preserve">Bereich</sys:String>
+    <sys:String x:Key="ExpertLightWord" xml:space="preserve">Licht</sys:String>
+    <sys:String x:Key="ExpertDarkWord" xml:space="preserve">Dunkel</sys:String>
+    <sys:String x:Key="CreatorMinimize" xml:space="preserve">Minimierung</sys:String>
+    <sys:String x:Key="CreatorMaximize" xml:space="preserve">Maximieren</sys:String>
+    <sys:String x:Key="CreatorClose" xml:space="preserve">Schließen</sys:String>
+    <sys:String x:Key="CreatorWindowTitle" xml:space="preserve">Aniki Pack Creator — {0}</sys:String>
+    <sys:String x:Key="CreatorUnhandledError" xml:space="preserve">Aniki Pack Creator ist ein Fehler aufgetreten.</sys:String>
+    <sys:String x:Key="CreatorTemplateMissing" xml:space="preserve">Die eingebettete 3.GoldenGraphite.xaml Vorlage konnte nicht geöffnet werden.</sys:String>
+    <sys:String x:Key="CreatorInvalidGeneratedDictionary" xml:space="preserve">Das generierte Farbpaket XAML ist kein ResourceDictionary.</sys:String>
+    <sys:String x:Key="CreatorMissingGeneratedRoot" xml:space="preserve">Das generierte Farbpaket XAML hat kein Wurzelelement.</sys:String>
+    <sys:String x:Key="CreatorInvalidPreviewDictionary" xml:space="preserve">Die generierte Farbpaket Vorschau XAML ist kein ResourceDictionary.</sys:String>
+    <sys:String x:Key="CreatorHostMissing" xml:space="preserve">Das Hostfenster Aniki Pack Creator ist nicht verfügbar.</sys:String>
+    <sys:String x:Key="CreatorPlayer" xml:space="preserve">Spieler</sys:String>
+    <sys:String x:Key="CreatorOnline" xml:space="preserve">● Online</sys:String>
+    <sys:String x:Key="CreatorOpenSteam" xml:space="preserve">Öffnen Sie Steam</sys:String>
+    <sys:String x:Key="CreatorSettings" xml:space="preserve">Einstellungen</sys:String>
+    <sys:String x:Key="CreatorProfile" xml:space="preserve">Profil</sys:String>
+    <sys:String x:Key="CreatorActivity" xml:space="preserve">Aktivität</sys:String>
+    <sys:String x:Key="CreatorAchievements" xml:space="preserve">Errungenschaften</sys:String>
+    <sys:String x:Key="CreatorCollection" xml:space="preserve">Sammlung</sys:String>
+    <sys:String x:Key="CreatorHome" xml:space="preserve">Startseite</sys:String>
+    <sys:String x:Key="CreatorMyGames" xml:space="preserve">Meine Spiele</sys:String>
+    <sys:String x:Key="CreatorLibrary" xml:space="preserve">Bibliothek</sys:String>
+    <sys:String x:Key="CreatorStore" xml:space="preserve">Shop</sys:String>
+    <sys:String x:Key="CreatorGeneral" xml:space="preserve">Allgemein</sys:String>
+    <sys:String x:Key="CreatorAppearance" xml:space="preserve">Darstellung</sys:String>
+    <sys:String x:Key="CreatorMainView" xml:space="preserve">Hauptansicht</sys:String>
+    <sys:String x:Key="CreatorDetails" xml:space="preserve">Details zum Spiel</sys:String>
+    <sys:String x:Key="CreatorAudio" xml:space="preserve">Audio und Medien</sys:String>
+    <sys:String x:Key="CreatorControls" xml:space="preserve">Steuerung</sys:String>
+    <sys:String x:Key="CreatorFeatures" xml:space="preserve">Merkmale</sys:String>
+    <sys:String x:Key="CreatorSystem" xml:space="preserve">System</sys:String>
+    <sys:String x:Key="CreatorUserName" xml:space="preserve">Benutzername</sys:String>
+    <sys:String x:Key="CreatorSteamPicture" xml:space="preserve">Steam-Profilbild verwenden</sys:String>
+    <sys:String x:Key="CreatorChooseAvatar" xml:space="preserve">Avatar auswählen</sys:String>
+    <sys:String x:Key="CreatorAvatar" xml:space="preserve">Avatar 12 ⌄</sys:String>
+    <sys:String x:Key="CreatorProfileStats" xml:space="preserve">Profilstatistiken</sys:String>
+    <sys:String x:Key="CreatorHiddenGames" xml:space="preserve">Versteckte Spiele einbeziehen</sys:String>
+    <sys:String x:Key="CreatorStartup" xml:space="preserve">Login und Startup</sys:String>
+    <sys:String x:Key="CreatorShowLogin" xml:space="preserve">Anmeldebildschirm beim Starten anzeigen</sys:String>
+    <sys:String x:Key="CreatorLoginBackground" xml:space="preserve">Hintergrund des Anmeldebildschirms</sys:String>
+    <sys:String x:Key="CreatorDefault" xml:space="preserve">Ausfall</sys:String>
+    <sys:String x:Key="CreatorIntroduction" xml:space="preserve">Show Startup Einführung</sys:String>
+    <sys:String x:Key="CreatorUserNameHelp" xml:space="preserve">Legt den Namen fest, der im Aniki-ReMake-Theme angezeigt wird. Dein Steam-Kontoname bleibt unverändert.</sys:String>
+    <sys:String x:Key="CreatorSettingsHints" xml:space="preserve">Ⓨ Inhalt / Suche     LT / RT Bereich wechseln     Ⓐ Auswählen     Ⓑ Zurück</sys:String>
+    <sys:String x:Key="CreatorGamingJourney" xml:space="preserve">Deine Gaming-Reise</sys:String>
+    <sys:String x:Key="CreatorRpgFan" xml:space="preserve">RPG-Fan</sys:String>
+    <sys:String x:Key="CreatorTotalPlayTime" xml:space="preserve">Gesamtspielzeit</sys:String>
+    <sys:String x:Key="CreatorAveragePlaytime" xml:space="preserve">Durchschnittliche Spielzeit pro Spiel</sys:String>
+    <sys:String x:Key="CreatorMonthlyPlayTime" xml:space="preserve">Monatliche Spielzeit</sys:String>
+    <sys:String x:Key="CreatorYesterday" xml:space="preserve">Gestern</sys:String>
+    <sys:String x:Key="CreatorPlayedThisMonth" xml:space="preserve">Diesen Monat gespielt</sys:String>
+    <sys:String x:Key="CreatorPlayCount" xml:space="preserve">Spielzähler</sys:String>
+    <sys:String x:Key="CreatorNewBeginning" xml:space="preserve">Ein neuer Anfang</sys:String>
+    <sys:String x:Key="CreatorCommon" xml:space="preserve">Gemeingut</sys:String>
+    <sys:String x:Key="CreatorAchievementProgress" xml:space="preserve">ZUGANGSPROGRESS</sys:String>
+    <sys:String x:Key="CreatorTotalGames" xml:space="preserve">Spiele insgesamt</sys:String>
+    <sys:String x:Key="CreatorInstalledGames" xml:space="preserve">Installierte Spiele</sys:String>
+    <sys:String x:Key="CreatorFavoriteGames" xml:space="preserve">Lieblingsspiele</sys:String>
+    <sys:String x:Key="CreatorFranchise" xml:space="preserve">Top-Franchise Call of Duty</sys:String>
+    <sys:String x:Key="CreatorProfileHints" xml:space="preserve">LB / RB Bereich wechseln       Ⓑ Zurück</sys:String>
+    <sys:String x:Key="CreatorFeatured" xml:space="preserve">Empfohlen</sys:String>
+    <sys:String x:Key="CreatorForYou" xml:space="preserve">Für dich</sys:String>
+    <sys:String x:Key="CreatorEvents" xml:space="preserve">Events</sys:String>
+    <sys:String x:Key="CreatorDeals" xml:space="preserve">Angebote</sys:String>
+    <sys:String x:Key="CreatorUpcoming" xml:space="preserve">Demnächst</sys:String>
+    <sys:String x:Key="CreatorBrowse" xml:space="preserve">Stöbern</sys:String>
+    <sys:String x:Key="CreatorReleaseDate" xml:space="preserve">⚲ Releasedatum</sys:String>
+    <sys:String x:Key="CreatorAdventureDescription" xml:space="preserve">Entdecken Sie ein neues Abenteuer, erkunden Sie eine reiche Welt und treffen Sie Ihre Lieblingsfiguren.</sys:String>
+    <sys:String x:Key="CreatorStoreHints" xml:space="preserve">LT / RT Bereich wechseln       Ⓐ Auswählen</sys:String>
+    <sys:String x:Key="CreatorSteamFriend" xml:space="preserve">Steam Freund</sys:String>
+    <sys:String x:Key="CreatorInGame" xml:space="preserve">im Spiel</sys:String>
+    <sys:String x:Key="CreatorMessagesAction" xml:space="preserve">☏ Nachrichten</sys:String>
+    <sys:String x:Key="CreatorAchievementsAction" xml:space="preserve">☆ Errungenschaften</sys:String>
+    <sys:String x:Key="CreatorSteamAction" xml:space="preserve">Ansicht auf Steam</sys:String>
+    <sys:String x:Key="CreatorSteamLevel" xml:space="preserve">Steam Ebene</sys:String>
+    <sys:String x:Key="CreatorBadges" xml:space="preserve">Abzeichen</sys:String>
+    <sys:String x:Key="CreatorLastWeeks" xml:space="preserve">Letzte 2 Wochen</sys:String>
+    <sys:String x:Key="CreatorLastOnline" xml:space="preserve">Letzter Online-Zugang</sys:String>
+    <sys:String x:Key="CreatorGames" xml:space="preserve">Spiele</sys:String>
+    <sys:String x:Key="CreatorInCommon" xml:space="preserve">Gemeinsam</sys:String>
+    <sys:String x:Key="CreatorTotalPlaytime" xml:space="preserve">Gesamtspielzeit</sys:String>
+    <sys:String x:Key="CreatorAchievementLevel" xml:space="preserve">Erreichungsniveau</sys:String>
+    <sys:String x:Key="CreatorScore" xml:space="preserve">Punktzahl</sys:String>
+    <sys:String x:Key="CreatorOverview" xml:space="preserve">Übersicht</sys:String>
+    <sys:String x:Key="CreatorPlayedLastWeeks" xml:space="preserve">Gespielt in den letzten 2 Wochen</sys:String>
+    <sys:String x:Key="CreatorMostPlayed" xml:space="preserve">Meist gespielt</sys:String>
+    <sys:String x:Key="CreatorRecentAchievements" xml:space="preserve">Jüngste Erfolge</sys:String>
+    <sys:String x:Key="CreatorRecentAchievement" xml:space="preserve">Eine kürzlich freigeschaltete Errungenschaft</sys:String>
+    <sys:String x:Key="CreatorFriendsHints" xml:space="preserve">LB / RB Bereich wechseln       Ⓐ Auswählen       Ⓧ Nachrichten       Ⓑ Zurück</sys:String>
+    <sys:String x:Key="CreatorAccessCode" xml:space="preserve">Zugangscode</sys:String>
+    <sys:String x:Key="CreatorActiveProfile" xml:space="preserve">Aktives Profil</sys:String>
+    <sys:String x:Key="CreatorSignIn" xml:space="preserve">Anmelden</sys:String>
+    <sys:String x:Key="CreatorFightingFan" xml:space="preserve">Kampflüfter</sys:String>
+    <sys:String x:Key="CreatorTotalPlayTimeValue" xml:space="preserve">Gesamtspielzeit · 1d 11h</sys:String>
+    <sys:String x:Key="CreatorPlatform" xml:space="preserve">Top-Plattform · Steam</sys:String>
+    <sys:String x:Key="CreatorInstalled" xml:space="preserve">Installiert</sys:String>
+    <sys:String x:Key="CreatorFavorite" xml:space="preserve">Favorit</sys:String>
+    <sys:String x:Key="CreatorCompleted" xml:space="preserve">Abgeschlossen</sys:String>
+    <sys:String x:Key="CreatorFavoriteButton" xml:space="preserve">♡ Favorit</sys:String>
+    <sys:String x:Key="CreatorPlay" xml:space="preserve">SPIEL</sys:String>
+    <sys:String x:Key="CreatorDetailsButton" xml:space="preserve">ANGABEN</sys:String>
+    <sys:String x:Key="CreatorProfileNavigation" xml:space="preserve">Bibliothek erfasst Media Store</sys:String>
+    <sys:String x:Key="CreatorLevel" xml:space="preserve">Level: 102</sys:String>
+    <sys:String x:Key="CreatorPlayTimeValue" xml:space="preserve">Gesamtspielzeit: 463d 4h</sys:String>
+    <sys:String x:Key="CreatorGamesHeading" xml:space="preserve">SPIELE</sys:String>
+    <sys:String x:Key="CreatorInstalledHeading" xml:space="preserve">EINGESETZT</sys:String>
+    <sys:String x:Key="CreatorFavoriteHeading" xml:space="preserve">FAVORIT</sys:String>
+    <sys:String x:Key="CreatorMonthHeading" xml:space="preserve">MONAT</sys:String>
+    <sys:String x:Key="CreatorPlayedHeading" xml:space="preserve">SPIELEN</sys:String>
+    <sys:String x:Key="CreatorCompleteHeading" xml:space="preserve">KOMPLETTE</sys:String>
+    <sys:String x:Key="CreatorLibraryNews" xml:space="preserve">Bibliothek Nachrichten</sys:String>
+    <sys:String x:Key="CreatorNewsHeading" xml:space="preserve">NEUIGKEITEN</sys:String>
+    <sys:String x:Key="CreatorNewContent" xml:space="preserve">Neue Inhalte verfügbar</sys:String>
+    <sys:String x:Key="CreatorDescription" xml:space="preserve">Eine kurze sekundäre Beschreibung erscheint hier.</sys:String>
+    <sys:String x:Key="CreatorLibraryUpdate" xml:space="preserve">Bibliotheks-Update</sys:String>
+    <sys:String x:Key="CreatorLatestNews" xml:space="preserve">Neueste Nachrichten</sys:String>
+    <sys:String x:Key="CreatorUpdateHeading" xml:space="preserve">UPDAT</sys:String>
+    <sys:String x:Key="CreatorCommunityNews" xml:space="preserve">Thema und Community News</sys:String>
+    <sys:String x:Key="CreatorTextComparison" xml:space="preserve">Hervorgehobener und sekundärer Text bleiben leicht zu vergleichen.</sys:String>
+    <sys:String x:Key="CreatorLatestArticle" xml:space="preserve">Letzter Artikel</sys:String>
+    <sys:String x:Key="CreatorInstall" xml:space="preserve">INSTALLIEREN</sys:String>
+    <sys:String x:Key="CreatorTimePlayed" xml:space="preserve">Gespielte Zeit</sys:String>
+    <sys:String x:Key="CreatorTenMinutes" xml:space="preserve">10 Minuten</sys:String>
+    <sys:String x:Key="CreatorLastPlayed" xml:space="preserve">Zuletzt gespielt</sys:String>
+    <sys:String x:Key="CreatorActionAdventure" xml:space="preserve">Action / Abenteuer</sys:String>
+    <sys:String x:Key="CreatorSinglePlayer" xml:space="preserve">Einzelspieler</sys:String>
+    <sys:String x:Key="CreatorTrailer" xml:space="preserve">TRAILER</sys:String>
+    <sys:String x:Key="CreatorMediaPreview" xml:space="preserve">MEDIENPRÜFUNG</sys:String>
+    <sys:String x:Key="CreatorCardBorderAccent" xml:space="preserve">Karte / Grenze / Akzent</sys:String>
+    <sys:String x:Key="CreatorMessagesPlayer" xml:space="preserve">Nachrichten · Spieler 3</sys:String>
+    <sys:String x:Key="CreatorRestore">Wiederherstellung</sys:String>
+    <sys:String x:Key="ExpertGuideColorOpacity">Farbtrübung</sys:String>
+    <sys:String x:Key="ExpertGuideOverallOpacity">Gesamttrübung</sys:String>
+    <sys:String x:Key="ExpertGuideColorOpacityHelp">Kontrolliert die Transparenz dieser Farbe.</sys:String>
+    <sys:String x:Key="ExpertGuideOverallOpacityHelp">Fügt dem gesamten Element Transparenz hinzu, zusätzlich zur Opazität jeder Farbe.</sys:String>
+    <sys:String x:Key="ExpertGuideResetElement">Dieses Element zurücksetzen</sys:String>
+    <sys:String x:Key="ExpertGuideResetHelp">Stellen Sie das Ergebnis des vereinfachten Modus für dieses Element wieder her.</sys:String>
+    <sys:String x:Key="ExpertGuideShowElement">Showelement</sys:String>
+    <sys:String x:Key="ExpertGuideLocateElement">Element finden</sys:String>
+    <sys:String x:Key="ExpertGuideLocated">Dieses Element wird in dieser Vorschau gezeigt.</sys:String>
+    <sys:String x:Key="ExpertGuideOtherScene">Um dieses Element zu sehen, öffnen Sie die Vorschau {0}.</sys:String>
+    <sys:String x:Key="ExpertGuideNotRepresented">Dieses Element ist in diesen Previews nicht dargestellt. Der Swatch zeigt seine tatsächliche Farbe.</sys:String>
+    <sys:String x:Key="ExpertGuideNoResults">Keine passenden Elemente</sys:String>
+    <sys:String x:Key="ExpertGuideHighlightHelp">Der Cyanumriss lokalisiert kurz die betroffenen Elemente. Es ist nicht Teil deines Themas.</sys:String>
+    <sys:String x:Key="SceneFriendProfile">Freundliches Profil</sys:String>
+    <sys:String x:Key="SceneSocialFriends">Soziale / Freunde</sys:String>
+    <sys:String x:Key="SceneMessages">Nachrichten</sys:String>
+    <sys:String x:Key="SceneMainMenu">Hauptmenü</sys:String>
+    <sys:String x:Key="SceneShortcuts">Abkürzungen</sys:String>
+    <sys:String x:Key="SceneUsageSelection">Gemeinsame Auswahlgrenze: Spiele, Karten, Einstellungszeilen und Schaltflächen.</sys:String>
+    <sys:String x:Key="SceneUsageCards">Normale Kartengrenzen in Home und Store. Die Auswahl kann diese Grenze ersetzen.</sys:String>
+    <sys:String x:Key="SceneUsagePanels">Panel-, Menü- und Profilgrenzen.</sys:String>
+    <sys:String x:Key="SceneUsageBanner">Geteilter Kartenhintergrund, einschließlich Home und Store DLC. Das persönliche Profilbanner verwendet andere geschichtete Ressourcen.</sys:String>
+    <sys:String x:Key="SceneUsageLegacyFriends">Dies gehört zu einer separaten freundesansicht, nicht zum social panel oder freundenprofil.</sys:String>
+    <sys:String x:Key="SceneUsageLegacy">Behalten für Kompatibilität. Diese Ressource wird in den aktuellen Referenzszenen nicht dargestellt.</sys:String>
+    <sys:String x:Key="SceneUsageMessages">Ausgehende Nachrichten fügen 55% Kontrollopazität auf dieser Bürste hinzu.</sys:String>
+    <sys:String x:Key="SceneUsageShared">Echte Palettenressource. Es kann mehrere Elemente betreffen; Vorschaudaten und Kunstwerke sind Beispiele.</sys:String>
+    <sys:String x:Key="SceneText0">Alle Spiele</sys:String>
+    <sys:String x:Key="SceneText1">nicht installiert</sys:String>
+    <sys:String x:Key="SceneText2">Favoriten</sys:String>
+    <sys:String x:Key="SceneText3">Suchen</sys:String>
+    <sys:String x:Key="SceneText4">Sortierung: Name</sys:String>
+    <sys:String x:Key="SceneText5">Filter: Alle</sys:String>
+    <sys:String x:Key="SceneText6">434 Spiele</sys:String>
+    <sys:String x:Key="SceneText7">Aufnahmen</sys:String>
+    <sys:String x:Key="SceneText8">Benachrichtigungen</sys:String>
+    <sys:String x:Key="SceneText9">Beste Rabatte</sys:String>
+    <sys:String x:Key="SceneText10">Offline</sys:String>
+    <sys:String x:Key="SceneText11">Steam</sys:String>
+    <sys:String x:Key="SceneText12">SOZIAL</sys:String>
+    <sys:String x:Key="SceneText13">Freunde</sys:String>
+    <sys:String x:Key="SceneText14">Nachrichten</sys:String>
+    <sys:String x:Key="SceneText15">Ansicht auf Steam</sys:String>
+    <sys:String x:Key="SceneText16">Abkürzungen der oberen Balken</sys:String>
+    <sys:String x:Key="SceneText17">Pin deine Lieblings-Features</sys:String>
+    <sys:String x:Key="SceneText18">Downloads</sys:String>
+    <sys:String x:Key="SceneText19">Musikabspielgerät</sys:String>
+    <sys:String x:Key="SceneText20">Screenshot Galerie</sys:String>
+    <sys:String x:Key="SceneText21">Gemeinschaftspackungen</sys:String>
+    <sys:String x:Key="SceneText22">Extras</sys:String>
+    <sys:String x:Key="SceneText23">Profil wechseln</sys:String>
+    <sys:String x:Key="SceneText24">Hilfe und Support</sys:String>
+    <sys:String x:Key="SceneText25">Energie</sys:String>
+    <sys:String x:Key="SceneText26">Weiterspielen</sys:String>
+    <sys:String x:Key="SceneText27">Ⓐ Auswählen       Ⓑ Zurück</sys:String>
+    <sys:String x:Key="SceneText28">Ⓑ Zurück</sys:String>
+    <sys:String x:Key="SceneText29">LT / RT Filtern       Ⓐ Auswählen       Ⓨ Suchen       Ⓑ Zurück</sys:String>
+    <sys:String x:Key="SceneTrophy0">All · Sort Order : Last Unlock · All</sys:String>
+    <sys:String x:Key="SceneTrophy1">LB / RB Plattformen     Ⓧ Sortierung     Ⓨ Anzeigen     Ⓐ Auswählen     Ⓑ Zurück</sys:String>
+    <sys:String x:Key="SceneMain0">Level 101</sys:String>
+    <sys:String x:Key="SceneMain2">Gesamtspielzeit: 465d 7h</sys:String>
+    <sys:String x:Key="SceneMain3">Top-Plattform</sys:String>
+    <sys:String x:Key="SceneMain4">Top-Franchise</sys:String>
+    <sys:String x:Key="SceneMain5">Top-Tag</sys:String>
+    <sys:String x:Key="SceneMain6">Abgeschlossene Spiele</sys:String>
+    <sys:String x:Key="SceneMain13">Nach Spiel</sys:String>
+    <sys:String x:Key="SceneMain14">Verwalten</sys:String>
+    <sys:String x:Key="SceneMain15">KAPITEL</sys:String>
+    <sys:String x:Key="SceneMain16">GALLERIE</sys:String>
+    <sys:String x:Key="SceneMain17">Sort: Neueste Aufnahme</sys:String>
+    <sys:String x:Key="SceneMain18">63 Spiele · 1249 Captures</sys:String>
+    <sys:String x:Key="SceneMain19">LB / RB Tabs     LT / RT Sortieren     Ⓨ Medien aktualisieren     Ⓑ Zurück     Ⓐ Auswählen</sys:String>
+    <sys:String x:Key="SceneSocial0">Apps</sys:String>
+    <sys:String x:Key="SceneSocial1">Aktualisieren</sys:String>
+    <sys:String x:Key="SceneSocial2">IM SPIEL · 1</sys:String>
+    <sys:String x:Key="SceneSocial3">ONLINE · 2</sys:String>
+    <sys:String x:Key="SceneSocial4">OFFLINE · 2</sys:String>
+    <sys:String x:Key="SceneSocial5">Ⓨ Status     Ⓐ Auswählen     Ⓑ Zurück</sys:String>
+    <sys:String x:Key="SceneHub0">Alle</sys:String>
+    <sys:String x:Key="SceneHub1">Aktualisierungen</sys:String>
+    <sys:String x:Key="SceneHub2">Heute</sys:String>
+    <sys:String x:Key="SceneHub3">Neuer Erfolg entsperrt: Ein neuer Anfang</sys:String>
+    <sys:String x:Key="SceneHub4">Ein Update ist für dieses Spiel verfügbar.</sys:String>
+    <sys:String x:Key="SceneHub5">Dein Freund spielt jetzt dieses Spiel.</sys:String>
+    <sys:String x:Key="SceneHub6">Ⓧ Alle als gelesen markieren     Ⓨ Optionen     Ⓑ Zurück     Ⓐ Auswählen</sys:String>
+    <sys:String x:Key="SceneHub7">Download von Yakuza 0...</sys:String>
+    <sys:String x:Key="SceneHub8">Ⓑ Abbrechen</sys:String>
+    <sys:String x:Key="SceneHub9">WEBBROWSER</sys:String>
+    <sys:String x:Key="SceneHub10">Suchen oder Geben Sie eine Adresse ein</sys:String>
+    <sys:String x:Key="SceneHub11">Jüngste</sys:String>
+    <sys:String x:Key="SceneHub12">Ⓐ Auswählen     ☰ Eingabe     ⧉ Webansicht schließen     Ⓧ Tastatur</sys:String>
+    <sys:String x:Key="SceneHub13">Spielen</sys:String>
+    <sys:String x:Key="SceneHub14">Zu den Favoriten hinzufügen</sys:String>
+    <sys:String x:Key="SceneHub15">Verstecken Sie dieses Spiel</sys:String>
+    <sys:String x:Key="SceneHub16">System HDR</sys:String>
+    <sys:String x:Key="SceneHub17">Felder bearbeiten</sys:String>
+    <sys:String x:Key="SceneHub18">Anpassen von Bildern</sys:String>
+    <sys:String x:Key="SceneHub19">Musikkarte</sys:String>
+    <sys:String x:Key="SceneHub20">Verlängerungen</sys:String>
+    <sys:String x:Key="SceneHub21">Spiellinks</sys:String>
+    <sys:String x:Key="SceneHub22">Erkunden</sys:String>
+    <sys:String x:Key="SceneHub23">Mediengalerie</sys:String>
+    <sys:String x:Key="SceneHub24">Achievements Erinnerungen</sys:String>
+    <sys:String x:Key="SceneHub25">Ⓑ Zurück     Ⓐ Auswählen</sys:String>
+    <sys:String x:Key="SceneStatusOnline">Online</sys:String>
+    <sys:String x:Key="ExpertCompareHelp" xml:space="preserve">Zeigt die Farben, wenn das Studio eröffnet wurde, ohne Ihre Bearbeitungen zu verwerfen.</sys:String>
+    <sys:String x:Key="SceneMostPlayedYear" xml:space="preserve">Die meisten spielten in diesem Jahr</sys:String>
+    <sys:String x:Key="SceneExampleGameDescription" xml:space="preserve">Entdecken Sie ein neues Abenteuer und erkunden Sie seine Welt.</sys:String>
+    <sys:String x:Key="ExpertUsageTopBar" xml:space="preserve">Oberer Balkenhintergrund, geteilt durch mehrere Seiten und die Anmeldekarte.</sys:String>
+    <sys:String x:Key="ExpertUsageBottomBar" xml:space="preserve">Tönung der unteren Leiste, zu 18 % unter der Glasschicht aufgetragen. Die Vorschau behält diese Mischung bei, statt eine deckende Fläche zu zeigen.</sys:String>
+    <sys:String x:Key="ExpertUsageSecondaryViewBackground" xml:space="preserve">Allgemeiner Hintergrund der Seiten, hinter den Bildern: Startseite, Bibliothek, Einstellungen, Profil und die anderen. Ein Bild oder ein Schleier kann ihn verdecken.</sys:String>
+    <sys:String x:Key="ExpertUsageBackgroundMenu" xml:space="preserve">Hintergrund des Hauptmenüs, der Bereiche und der großen Blöcke hinter den Karten: Meine Reise, Bereich der Spieldetails Modern, Steam-Anmeldung, Ersteinrichtung des Themes und Tooltips. Wähle eine andere Farbe als die Hauptfarbe, damit sich die Karten abheben.</sys:String>
+    <sys:String x:Key="ExpertUsageHeaderMenu" xml:space="preserve">Hintergrund einiger Game-Details Header und Abschnitte, einschließlich News.</sys:String>
+    <sys:String x:Key="ExpertUsageOverlayMenu_Mid" xml:space="preserve">Hauptfarbe des Themes: Hintergrund der Zeilen (Einstellungen, Menüs, Listen) und der Karten (Startseite, Profil, Freunde, Neuigkeiten). Ihre Fokusfarbe wird automatisch daraus berechnet. Buttons haben eine eigene Einstellung: Buttons · Hintergrund bei Fokus.</sys:String>
+    <sys:String x:Key="ExpertUsageMenuBorderBrush" xml:space="preserve">Gemeinsame Grenze für Panels, Profilkarten, Dialoge und die Anmeldekarte.</sys:String>
+    <sys:String x:Key="ExpertUsageButtonPlayColor" xml:space="preserve">Wird vom Theme nicht mehr angezeigt: Die Schaltflächen der Spieldetails nutzen die Farben aktiver Schaltflächen (Fokus und Mausberührung).</sys:String>
+    <sys:String x:Key="ExpertUsageButtonDetailsColor" xml:space="preserve">Wird vom Theme nicht mehr angezeigt: Die Schaltflächen der Spieldetails nutzen die Farben aktiver Schaltflächen (Fokus und Mausberührung).</sys:String>
+    <sys:String x:Key="ExpertUsageFocusGameBorderBrush" xml:space="preserve">Kontur des Elements, auf dem du bist, im ganzen Theme: Spiele, Karten, Zeilen und Buttons. Der animierte Glanz folgt diesen Farben, sofern er nicht separat geändert wird.</sys:String>
+    <sys:String x:Key="ExpertUsageAnimatedFocusGameBorderBrush" xml:space="preserve">Kontur, die im ganzen Theme um die ausgewählte Karte oder das Cover läuft: Meine Spiele, Startseite, Bibliothek, Store, Profil, Apps, Spieldetails usw. Aktiv, wenn „Animierte Auswahlkontur“ eingeschaltet ist. Die mittlere Farbe ist der laufende Teil, die äußere der Rest der Kontur. Hier an fester Position gezeigt.</sys:String>
+    <sys:String x:Key="ExpertUsageButtonBackgroundFocus" xml:space="preserve">Fokussierter Action-Button-Hintergrund. Die Vorschau zeigt ausgewählte Details an; Einstellungszeilen verwenden den gemeinsamen Zeilenhintergrund.</sys:String>
+    <sys:String x:Key="ExpertUsageBadgeBackgroundBrush" xml:space="preserve">Punkte und Zähler für ungelesene Nachrichten: Freundesliste und Social-Seite, Freundesprofil und Overlay im Spiel. Die Zähler der oberen Leiste haben einen eigenen Stil. Das vergrößerte Detail zeigt den Punkt.</sys:String>
+    <sys:String x:Key="ExpertUsageActiveButtonBackgroundBrush" xml:space="preserve">Hintergrund des fokussierten Buttons im ganzen Theme: Spielen, Details, Zurück zum Spiel, runde Buttons, Ja / Nein, Tabs, Filter und Sortierung. Ohne Fokus sind diese Buttons transparent; ein ausgewählter Tab oder Filter behält nur eine Kontur. Zeilen und Karten verwenden diese Farbe nicht.</sys:String>
+    <sys:String x:Key="ExpertUsageActiveButtonForeground">Text und Symbole auf dem fokussierten Button sowie auf den Profil-Etiketten in dieser Farbe. Auf guten Kontrast zwischen beiden achten.</sys:String>
+    <sys:String x:Key="ExpertUsageOutgoingMessageBackgroundBrush" xml:space="preserve">Hintergrund Ihrer ausgehenden Nachrichten. Das Panel trägt eine zusätzliche 55% Opazität auf diese Farbe auf.</sys:String>
+    <sys:String x:Key="ExpertUsageTextBrush" xml:space="preserve">Haupttextfarbe; einige Stile verwenden sie auch für Icons und Linien.</sys:String>
+    <sys:String x:Key="ExpertUsageTextAltBrush" xml:space="preserve">Sekundärtext: Untertitel, Daten und unterstützende Informationen in Ansichten, die diese Ressource verwenden.</sys:String>
+    <sys:String x:Key="ExpertUsageTextDetailBrush" xml:space="preserve">Beschreibungen und detaillierte Beschriftungen, insbesondere in Feature-Panels und Ansichten. Separat vom Sekundärtext.</sys:String>
+    <sys:String x:Key="ExpertUsageTextHighlightBrush" xml:space="preserve">Hervorgehobener Text, aktive Tabs und verschiedene kleine Indikatoren, Linien und Akzente.</sys:String>
+    <sys:String x:Key="ExpertUsageProgressBrush" xml:space="preserve">Gefüllter Teil der Fortschrittsleisten mit dem gemeinsamen Stil, wie Errungenschaften und Musikwiedergabe.</sys:String>
+    <sys:String x:Key="ExpertUsageProgressBackgroundBrush" xml:space="preserve">Ungefüllter Teil der Balken mit dem gemeinsamen Stil. Manche Ansichten haben ihren eigenen Hintergrund.</sys:String>
+    <sys:String x:Key="ExpertUsageHubCardBorderBrush" xml:space="preserve">Normale Grenze für Home, Store und einige Nachrichtenkarten. Die Auswahl kann sie ersetzen.</sys:String>
+    <sys:String x:Key="ExpertUsageHubSuggestedGameBannerBackgroundBrush" xml:space="preserve">Hintergrund der Etiketten einiger Karten auf der Startseite, zum Beispiel Neuigkeiten und Empfehlungen.</sys:String>
+    <sys:String x:Key="ExpertUsageHubAchievementsBackgroundBrush" xml:space="preserve">Backdrop hinter Achievement-Icons, auch im Profil. Das vergrößerte Detail zeigt den Bereich um das Symbol herum, nicht den gesamten Kartenhintergrund.</sys:String>
+
+    <sys:String x:Key="ExpertUsageCardNewsBackgroundBrush" xml:space="preserve">Hintergrund der Spiel-News-Karten und einige News-Bereiche in Spieldetails.</sys:String>
+    <sys:String x:Key="ExpertUsageCardNewsBorderBrush" xml:space="preserve">Grenze der Spiel-Nachrichten-Karten und einige News-Bereiche in Spieldetails.</sys:String>
+    <sys:String x:Key="ExpertUsageNotificationBackgroundBrush" xml:space="preserve">Hintergrund von Benachrichtigungen und mehreren temporären Nachrichten: Schließen des Spiels, Zusammenfassung der Sitzung und soziale Warnungen.</sys:String>
+    <sys:String x:Key="ExpertUsageNotificationBorder" xml:space="preserve">Grenzüberschreitungen und mehrere vorübergehende Ausschreibungen.</sys:String>
+    <sys:String x:Key="ExpertUsageCinematicOverlayTintBrush" xml:space="preserve">15 % Tönung auf dem dunklen Schleier, der die Seite bedeckt, solange die obere Leiste ausgewählt ist: Meine Spiele, Startseite, Bibliothek, Apps, Social, Store und Einstellungen. Die Vorschau zeigt die ausgewählte obere Leiste.</sys:String>
+    <sys:String x:Key="ExpertUsageShadeBackground" xml:space="preserve">Tönen Sie über das Hintergrundbild Meine Spiele, getrennt von der lokalisierten unteren Verdunkelung. Covers und die obere Bar bleiben unabhängig.</sys:String>
+    <sys:String x:Key="ExpertUsageShadeBackgroundDetails" xml:space="preserve">Gradient über der linken Seite des Hintergrundbildes, in Meine Spiele und auf der Spieldetailseite. Es verdunkelt das Bild hinter den Informationen.</sys:String>
+    <sys:String x:Key="ExpertUsageShadeBottom" xml:space="preserve">Farbe der dunklen Verläufe auf dem Hintergrundbild, hinter der Oberfläche: beide Ansichten von Meine Spiele, die Spieldetailseite und ein Teil des Stores. Jeder Verlauf behält seine eigene Transparenz.</sys:String>
+    <sys:String x:Key="ExpertUsageGlassMainBrush" xml:space="preserve">Reflexionsschicht, die von Stäben und verschiedenen Oberflächen geteilt wird. Es sitzt über ihren Hintergrundfarben.</sys:String>
+    <sys:String x:Key="ExpertUsageSocialVoiceVolumeBrush" xml:space="preserve">Farbe des gefüllten Teils des Stimmvolumenbalkens. Ändert nicht die Audio-Ebene.</sys:String>
+    <sys:String x:Key="ExpertUsageSocialVoiceBorderBrush" xml:space="preserve">Legacy-Ressource zur Kompatibilität beibehalten. Keine Grenze in dieser Ansicht verwendet sie im Referenzthema.</sys:String>
+    <sys:String x:Key="ExpertUsagePageDotsBackgroundBrush" xml:space="preserve">Farbe der Seitenpunkte für nicht ausgewählte Seiten.</sys:String>
+    <sys:String x:Key="ExpertUsagePageDotsFocusBrush" xml:space="preserve">Farbe des current-page dot. Getrennt von der Tab-Titel-Farbe.</sys:String>
+    <sys:String x:Key="ExpertUsageAccentBrush" xml:space="preserve">Kleine Akzente: Symbol und Titel der Spielzeit-Benachrichtigung, angeheftete Elemente und aktive Audio-Bedienelemente des Hauptmenüs sowie das Discord-Panel (Trennlinie, eingehender Anruf, Tippanzeige).</sys:String>
+
+    <sys:String x:Key="ExpertLowOpacityHint" xml:space="preserve">Diese Farbe ist sehr transparent. Erhöhen Sie die Deckkraft, damit der Effekt deutlicher sichtbar wird, besonders an dünnen Rändern.</sys:String>
+    <sys:String x:Key="SceneIncomingCall" xml:space="preserve">Eingehender Anruf</sys:String>
+    <sys:String x:Key="SceneNewUpdate" xml:space="preserve">Neues Update</sys:String>
+    <sys:String x:Key="SceneDiscordName" xml:space="preserve">Discord</sys:String>
+    <sys:String x:Key="PreviewSampleInvite" xml:space="preserve">Sollen wir heute Abend zusammen spielen?</sys:String>
+    <sys:String x:Key="PreviewSampleReply" xml:space="preserve">Ja, das Spiel jetzt starten!</sys:String>
+    <sys:String x:Key="PreviewSampleTyping" xml:space="preserve">Spieler 3 tippt...</sys:String>
+    <sys:String x:Key="ExpertMainListBackground" xml:space="preserve">Streifen hinter den Covern</sys:String>
+    <sys:String x:Key="ExpertUsageMainListBackground" xml:space="preserve">Nur für die Ansicht „Horizontal“ von Meine Spiele: Hintergrund des Info-Streifens und des gesamten Bereichs hinter den Covern. Die Standardansicht hat keinen Streifen.</sys:String>
+    <sys:String x:Key="ExpertPreviewDetail" xml:space="preserve">Detail des vergrößerten Elements</sys:String>
+    <sys:String x:Key="ExpertShadeColorOnly" xml:space="preserve">Wählen Sie eine Farbe. Der Gradient und seine Transparenz bleiben automatisch erhalten.</sys:String>
+<sys:String x:Key="ServiceAuthorRequired">Ein Erstellername ist erforderlich.</sys:String>
+    <sys:String x:Key="FlipHorizontal">Horizontale Kippbewegung</sys:String>
+    <sys:String x:Key="ToolTipFlipHorizontal">Spiegeln Sie das ausgewählte Quellbild für diesen visuellen Slot horizontal.</sys:String>
+    <sys:String x:Key="CommunityShareNote">GitHub begrenzt ZIP-Anhänge auf 25 MB. Große Packungen werden automatisch als mehrere Upload-Teile vorbereitet, wenn sie geteilt werden.</sys:String>
+    <sys:String x:Key="StatusCommunityPreparing">Vorbereitung des Community Packs...</sys:String>
+    <sys:String x:Key="StatusCommunityPreparingFiles">Vorbereitung von GitHub Upload-Dateien...</sys:String>
+    <sys:String x:Key="StatusCommunityCancelled">Community-Sharing abgesagt.</sys:String>
+    <sys:String x:Key="StatusCommunityMultipartReady">Community-Upload in {0} Teilen vorbereitet. Befestigen Sie alle Teile auf GitHub.</sys:String>
+    <sys:String x:Key="StatusCommunitySingleReady">Community Upload vorbereitet. Befestigen Sie den ZIP auf GitHub.</sys:String>
+    <sys:String x:Key="CommunityShareLargePackTitle">Großes Community Pack</sys:String>
+    <sys:String x:Key="CommunityShareLargePackMessage">Dieses Paket ist {0:F1} MB groß. GitHub begrenzt ZIP-Anhänge in Issues auf 25 MB. Aniki Pack Creator teilt das Paket daher in {1} kleinere Teile auf.
+
+Das normale Paketformat bleibt erhalten. Hängen Sie ALLE erzeugten Teile an das GitHub-Issue an.
+
+Fortfahren?</sys:String>
+    <sys:String x:Key="CommunityShareChooseFolder">Wählen Sie aus, wo Sie die Upload-Dateien des Community Packs erstellen möchten.</sys:String>
+    <sys:String x:Key="CommunityShareGeneratedPackMissing">Das temporäre Community Pack konnte nicht generiert werden.</sys:String>
+    <sys:String x:Key="CommunityShareReadyTitle">Community Upload bereit</sys:String>
+    <sys:String x:Key="CommunityShareMultipartReadyMessage">{0} Upload-Teile wurden hier erstellt:
+{1}
+
+Der Ordner und die Einreichungsseite auf GitHub werden geöffnet. Hängen Sie ALLE erzeugten .zip-Teile an und behalten Sie die Dateinamen bei.</sys:String>
+    <sys:String x:Key="CommunityShareSingleReadyMessage">{0} wurde hier erstellt:
+{1}
+
+Der Ordner und die Einreichungsseite auf GitHub werden geöffnet. Hängen Sie diese ZIP-Datei an das Issue an.</sys:String>
+    <sys:String x:Key="ErrorCommunitySharePrepare">Die Upload-Dateien des Community Packs konnten nicht vorbereitet werden.</sys:String>
+
+    <sys:String x:Key="AssetOptional">OPTIONAL</sys:String>
+    <sys:String x:Key="ValidationEnterAuthor">Geben Sie den Schöpfernamen ein.</sys:String>
+    <sys:String x:Key="StopSound">Stoppen</sys:String>
+    <sys:String x:Key="SoundStatusPreviewStopped">Die Vorschau wurde für {0} eingestellt.</sys:String>
+    <sys:String x:Key="SoundValidationEnterAuthor">Geben Sie den Schöpfernamen ein.</sys:String>
+    <sys:String x:Key="SoundName_HomeHubOpen">Startbereich öffnen</sys:String>
+    <sys:String x:Key="SoundName_OpenPanel">Öffnen Sie ein Panel</sys:String>
+    <sys:String x:Key="SoundName_CloseAdditionalView">Schließen einer Sekundäransicht</sys:String>
+    <sys:String x:Key="SoundName_ScreenSaverMusic">Screensaver Musik</sys:String>
+    <sys:String x:Key="SoundDescription_Navigation">Gespielt beim Wechsel zwischen Buttons, Spielen und anderen Interface-Elementen.</sys:String>
+    <sys:String x:Key="SoundDescription_Activation">Gespielt, wenn eine Option überprüft oder deaktiviert wird oder sich ein Slider-Wert ändert (Volume...). Nicht gespielt, wenn ein Knopf gedrückt wird.</sys:String>
+    <sys:String x:Key="SoundDescription_LoginConfirm">Gespielt, wenn der Anmeldebildschirm bestätigt wurde, um Aniki ReMake einzugeben.</sys:String>
+    <sys:String x:Key="SoundDescription_OpenPanel">Öffnen von Quick Access, Benachrichtigungen oder bestimmten oberen Balkenfeldern.</sys:String>
+    <sys:String x:Key="SoundDescription_OpenAdditionalView">Öffnen des Browsers, Erfolge oder bestimmte sekundäre Ansichten.</sys:String>
+    <sys:String x:Key="SoundDescription_CloseAdditionalView">Gespielt beim Schließen einer sekundären Aniki-Inhaltsansicht und Rückkehr zur vorherigen Benutzeroberfläche.</sys:String>
+    <sys:String x:Key="SoundDescription_EnterGameDetails">Gespielt beim Öffnen der Detailansicht eines Spiels.</sys:String>
+    <sys:String x:Key="SoundDescription_ExitGameDetails">Gespielt beim Verlassen der Detailansicht eines Spiels.</sys:String>
+    <sys:String x:Key="SoundDescription_HomeHubOpen">Gespielt beim Öffnen des Home Hubs.</sys:String>
+    <sys:String x:Key="SoundDescription_HomeHubClose">Gespielt beim Schließen des Home Hubs und Rückkehr in die Spielbibliothek.</sys:String>
+    <sys:String x:Key="SoundDescription_Notification">Gespielt für aniki-benachrichtigungen und toastnachrichten.</sys:String>
+    <sys:String x:Key="SoundDescription_SessionSummary">Gespielt, wenn die Sitzungszusammenfassung nach dem Schließen eines Spiels erscheint.</sys:String>
+    <sys:String x:Key="SoundDescription_Warning">Legacy-Sound bleibt bei der Wiederherstellung bestehender Projekte erhalten. Kein V4-Trigger identifiziert.</sys:String>
+    <sys:String x:Key="SoundDescription_ApplicationStopped">Gespielt, wenn Playnite heruntergefahren wird.</sys:String>
+    <sys:String x:Key="SoundDescription_GameInstalled">Gespielt, wenn Playnite erkennt, dass ein Spiel installiert wurde.</sys:String>
+    <sys:String x:Key="SoundDescription_GameStarting">Gespielt, wenn Playnite beginnt, ein Spiel zu starten.</sys:String>
+    <sys:String x:Key="SoundDescription_GameStarted">Gespielt, wenn Playnite bestätigt, dass das Spiel begonnen hat.</sys:String>
+    <sys:String x:Key="SoundDescription_GameStopped">Gespielt, wenn ein laufendes Spiel endet und Playnite von der Sitzung zurückkehrt.</sys:String>
+    <sys:String x:Key="SoundDescription_GameUninstalled">Gespielt, wenn Playnite erkennt, dass ein Spiel deinstalliert wurde.</sys:String>
+    <sys:String x:Key="SoundDescription_LibraryUpdated">Gespielt, wenn ein Update der Playnite-Bibliothek beendet ist.</sys:String>
+    <sys:String x:Key="SoundDescription_LoginMusic">Hintergrundmusik, die auf dem Aniki-Anmeldebildschirm abgespielt wird.</sys:String>
+    <sys:String x:Key="SoundDescription_HubMusic">Hauptthema Ambiente, abhängig von Seite und Audio-Modus.</sys:String>
+    <sys:String x:Key="SoundDescription_SecondaryViewsMusic">Ambiente in sekundären Fenstern, wenn ihre Musikoption aktiv ist.</sys:String>
+    <sys:String x:Key="SoundDescription_ScreenSaverMusic">Hintergrundmusik gespielt, während der Aniki Screensaver aktiv ist.</sys:String>
+    <sys:String x:Key="SoundLegacyOpenViewConflictTitle">Projekt Older Audiopaket</sys:String>
+    <sys:String x:Key="SoundLegacyOpenViewConflictMessage">Dieses alte Projekt verwendet unterschiedliche Quellen für OpenAdditionalView und den früheren Eintrag ChangeDisplay. OpenAdditionalView ist jetzt der Standard-Sound für zusätzliche Ansichten.
+
+Ja – {0} behalten (Zusatzansicht öffnen)
+Nein – {1} behalten (alter Eintrag ChangeDisplay)
+Abbrechen – Projekt nicht öffnen</sys:String>
+    <sys:String x:Key="SoundStatusLegacySoundLayoutUpgraded">Projekt eröffnet: {0} — der ältere ChangeDisplay-Sound wurde auf Open Secondary View migriert. Speichern Sie das Projekt, um das aktualisierte Layout beizubehalten.</sys:String>
+    <sys:String x:Key="ColorValidationEnterAuthor">Geben Sie den Schöpfernamen ein.</sys:String>
+    <sys:String x:Key="LoginValidationEnterAuthor">Geben Sie den Schöpfernamen ein.</sys:String>
+    <sys:String x:Key="CompleteValidationEnterAuthor">Geben Sie den Schöpfernamen ein.</sys:String>
+    <sys:String x:Key="RestoreFromZip">ZIP wiederherstellen</sys:String>
+    <sys:String x:Key="DialogRestoreVisualZip">Wiederherstellen eines Visual Packs aus ZIP</sys:String>
+    <sys:String x:Key="DialogRestoreLoginZip">Wiederherstellen eines Login Packs aus ZIP</sys:String>
+    <sys:String x:Key="DialogRestoreSoundZip">Audiopaket aus ZIP wiederherstellen</sys:String>
+    <sys:String x:Key="DialogRestoreColorZip">Wiederherstellen eines Farbpakets aus ZIP</sys:String>
+    <sys:String x:Key="DialogRestoreCompleteZip">Wiederherstellen eines Komplettpakets aus ZIP</sys:String>
+    <sys:String x:Key="StatusProjectRestored">Projekt restauriert: {0}</sys:String>
+    <sys:String x:Key="RestoreExistingTitle">ZIP bereits wiederhergestellt</sys:String>
+    <sys:String x:Key="RestoreExistingPrompt">Diese ZIP wurde bereits in diesem Ordner wiederhergestellt:\n{0}\n\nDieses Projekt mit deinen gespeicherten Änderungen öffnen? Wähle Nein, um in einem neuen Ordner wieder mit der ZIP zu beginnen.</sys:String>
+    <sys:String x:Key="RestoreSuccessTitle">Projekt wiederhergestellt</sys:String>
+    <sys:String x:Key="RestoreProjectSuccessMessage">Das Projekt wurde aus dem exportierten ZIP wiederhergestellt und behält seine ursprüngliche Paket-ID.
+
+Wiederhergestellte Dateien:
+{0}</sys:String>
+    <sys:String x:Key="RestoreVisualSuccessMessage">Das Projekt wurde mit seiner ursprünglichen Paket-ID wiederhergestellt. Exportierte Bilder gelten als fertig und werden erst dann erneut mit der Aniki-Bildverarbeitung bearbeitet, wenn Sie ein Bild ersetzen.
+
+Wiederhergestellte Dateien:
+{0}</sys:String>
+    <sys:String x:Key="RestoreCompleteSuccessMessage">Das Komplettpaket und {0} Teilprojekte wurden mit ihren ursprünglichen Paket-IDs wiederhergestellt und in den entsprechenden Tabs geöffnet. Bearbeiten Sie die Teilprojekte in ihren Tabs, exportieren Sie sie in den Packs-Ordner und exportieren Sie dann das Komplettpaket.
+
+Wiederhergestellte Dateien:
+{1}</sys:String>
+    <sys:String x:Key="ErrorProjectRestore">Das Projekt konnte aus diesem ZIP nicht wiederhergestellt werden.</sys:String>
+    <sys:String x:Key="ServiceRestoreUnsupportedSoundTarget">Das Audiopaket enthält ein nicht unterstütztes Audioziel: {0}</sys:String>
+    <sys:String x:Key="ServiceRestoreInvalidManifest">{0} enthält kein gültiges JSON-Objekt.</sys:String>
+    <sys:String x:Key="MultipartRestoreInvalidPart">{0} gehört zu diesem geteilten Paket, aber seine Teilangaben sind ungültig.</sys:String>
+    <sys:String x:Key="MultipartRestoreDuplicatePart">Teil {0} des geteilten Pakets ist doppelt vorhanden: {1} und {2}. Behalte nur eine Kopie im Ordner.</sys:String>
+    <sys:String x:Key="MultipartRestoreMissingParts">Dieses Paket wurde in mehrere ZIP-Dateien geteilt und es fehlen Teile: {0}.\n\nLege alle Teile in denselben Ordner und versuche es erneut.\nOrdner: {1}</sys:String>
+    <sys:String x:Key="MultipartRestoreCorruptPart">{0} ist beschädigt: Der Inhalt entspricht nicht der erwarteten Größe oder Prüfsumme.</sys:String>
+    <sys:String x:Key="MultipartRestoreRebuiltMismatch">Die Teile wurden zusammengefügt, aber das wiederhergestellte Paket entspricht nicht dem Original. Möglicherweise ist ein Teil beschädigt.</sys:String>
+    <sys:String x:Key="ServiceRestoreInvalidColor">Das wiederhergestellte Farbpaket enthält eine ungültige Masterfarbe: {0}</sys:String>
+    <sys:String x:Key="ToolTipNewProject">Starten Sie ein neues leeres Projekt.</sys:String>
+    <sys:String x:Key="ToolTipOpenProject">Öffnen Sie eine vorhandene Creator-Projektdatei.</sys:String>
+    <sys:String x:Key="ToolTipRestoreZip">Erstellen Sie ein Projekt aus einem exportierten Pack-ZIP, während Sie die ursprüngliche Pack-ID beibehalten. Complete Packs erstellen auch ihre Kinderprojekte neu.</sys:String>
+    <sys:String x:Key="ToolTipSaveProject">Speichern Sie das aktuelle Projekt, damit es später bearbeitet und aktualisiert werden kann.</sys:String>
+    <sys:String x:Key="ToolTipChooseCommunityPreview">Wählen Sie das Bild aus, das für dieses Paket in Community Packs angezeigt wird.</sys:String>
+    <sys:String x:Key="ToolTipRemoveCommunityPreview">Entfernen Sie die ausgewählte Community-Vorschau.</sys:String>
+    <sys:String x:Key="ToolTipExportPack">Exportieren Sie das aktuelle Paket als ZIP bereit für Aniki Helper.</sys:String>
+    <sys:String x:Key="ToolTipShareCommunityPack">Bereiten Sie dieses Paket für eine Einreichung von GitHub Community Packs vor.</sys:String>
+    <sys:String x:Key="ToolTipSelectImage">Wählen oder ersetzen Sie das Quellbild für diesen Slot.</sys:String>
+    <sys:String x:Key="ToolTipClearSelection">Entfernen Sie die aktuell ausgewählte Datei aus diesem Slot.</sys:String>
+    <sys:String x:Key="ToolTipResetCrop">Setzen Sie dieses Bild auf die Standardposition und Zoom zurück.</sys:String>
+    <sys:String x:Key="ToolTipSelectLoginVideo">Wählen oder ersetzen Sie die MP4 von diesem Anmeldepaket verwendet.</sys:String>
+    <sys:String x:Key="ToolTipRestartLoginPreview">Starten Sie die Login-Videovorschau von Anfang an neu.</sys:String>
+    <sys:String x:Key="ToolTipSelectAudio">Wählen oder ersetzen Sie die Audiodatei für diesen Slot.</sys:String>
+    <sys:String x:Key="ToolTipPreviewAudio">Wiedergabe einer Vorschau der ausgewählten Audiodatei.</sys:String>
+    <sys:String x:Key="ToolTipStopAudio">Stoppen Sie die aktuelle Audiovorschau.</sys:String>
+    <sys:String x:Key="ToolTipChooseColor">Öffnen Sie den Farbwähler für dieses Thema Farbe.</sys:String>
+    <sys:String x:Key="ToolTipResetPalette">Stellen Sie alle Master-Farben auf der Standard-Aniki-Palette wieder her.</sys:String>
+    <sys:String x:Key="ToolTipChooseCompletePack">Wählen Sie ein exportiertes Paket-ZIP aus, das in dieses Komplettpaket aufgenommen werden soll.</sys:String>
+    <sys:String x:Key="ToolTipClearCompletePack">Entfernen Sie dieses Paket aus dem Komplettpaket.</sys:String>
+
+    <sys:String x:Key="CommunityPreviewTitle">Community-Vorschau</sys:String>
+    <sys:String x:Key="CommunityPreviewHint">JPG oder PNG, max. 20 MB. Eingebettet in das Paket ZIP und automatisch veröffentlicht unter GitHub.</sys:String>
+    <sys:String x:Key="ChooseCommunityPreview">Vorschaubild auswählen</sys:String>
+    <sys:String x:Key="RemoveCommunityPreview">Entfernt</sys:String>
+    <sys:String x:Key="CommunityPreviewNone">Keine Vorschau ausgewählt</sys:String>
+    <sys:String x:Key="DialogSelectCommunityPreview">Wählen Sie Community Preview</sys:String>
+    <sys:String x:Key="FilterCommunityPreview">Bilddateien (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png</sys:String>
+    <sys:String x:Key="CommunityPreviewFileMissing">Das ausgewählte Vorschaubild existiert nicht mehr.</sys:String>
+    <sys:String x:Key="CommunityPreviewInvalidSize">Das Vorschaubild muss kleiner als 20 MB sein.</sys:String>
+    <sys:String x:Key="CommunityPreviewInvalidFormat">Die Vorschau muss ein echtes JPG- oder PNG-Bild sein.</sys:String>
+    <sys:String x:Key="CommunityPreviewInvalidImage">Das Vorschaubild konnte nicht dekodiert werden.</sys:String>
+    <sys:String x:Key="CommunityPreviewMultipleEmbedded">Die Paket enthält mehr als ein eingebettetes Vorschaubild.</sys:String>
+    <sys:String x:Key="CommunityPreviewRequiredForShare">Wählen Sie eine Community-Vorschau, bevor Sie dieses Paket teilen.</sys:String>
+    <sys:String x:Key="ErrorCommunityPreview">Fehler in der Gemeinschaftsvorschau</sys:String>
+
+    <sys:String x:Key="HomeCheckUpdates">Nach Updates suchen</sys:String>
+    <sys:String x:Key="HomeCheckingUpdates">Suche nach Updates …</sys:String>
+    <sys:String x:Key="HomeUpToDate">Der Creator ist auf dem neuesten Stand.</sys:String>
+    <sys:String x:Key="HomeUpdateAvailable">Version {0} ist verfügbar.</sys:String>
+    <sys:String x:Key="HomeUpdateCheckFailed">Die Suche nach Updates ist fehlgeschlagen.</sys:String>
+    <sys:String x:Key="HomeOpenDownloadPage">Downloadseite öffnen</sys:String>
+    <sys:String x:Key="ToolTipCheckUpdates">Überprüfen Sie die neueste Version Aniki Pack Creator auf GitHub.</sys:String>
+    <sys:String x:Key="ToolTipOpenUpdatePage">Öffnen Sie die neueste Release-Seite in Ihrem Browser.</sys:String>
+    <sys:String x:Key="ValidationPackNameRequired">Packname ist erforderlich.</sys:String>
+    <sys:String x:Key="ValidationAuthorRequired">Der Name des Creators ist erforderlich.</sys:String>
+    <sys:String x:Key="ValidationVersionRequired">Eine Version ist erforderlich.</sys:String>
+    <sys:String x:Key="ValidationPackIdRequired">Die permanente Pack ID fehlt.</sys:String>
+    <sys:String x:Key="ValidationDescriptionRequired">Beschreibung ist erforderlich.</sys:String>
+    <sys:String x:Key="ValidationDescriptionTooLong">Die Beschreibung darf 160 Zeichen nicht überschreiten.</sys:String>
+    <sys:String x:Key="ValidationPreviewRequired">Ein Community-Vorschaubild ist erforderlich.</sys:String>
+    <sys:String x:Key="ValidationExportBlockedTitle">Pack kann nicht exportiert werden</sys:String>
+    <sys:String x:Key="ValidationPublishBlockedTitle">Pack kann nicht veröffentlicht werden</sys:String>
+    <sys:String x:Key="ValidationWarningsTitle">Medienqualitätswarnung</sys:String>
+    <sys:String x:Key="PackIdLabel">Packungskennung</sys:String>
+    <sys:String x:Key="PackIdPending">Automatisch beim ersten Speichern oder Exportieren generiert</sys:String>
+    <sys:String x:Key="MediaWarningLowResolutionImage">Dieses Bild ist {0} × {1}, unter dem empfohlenen {2} × {3} für diese Verwendung. Es kann nach der Verarbeitung weich aussehen.</sys:String>
+    <sys:String x:Key="MediaWarningLargeImage">Dieses Bild ist groß ({0}). Es kann das Projekt schwerer als nötig machen.</sys:String>
+    <sys:String x:Key="MediaWarningLargeAudio">Diese Audiodatei ist groß ({0}). Es kann die Packungsgröße merklich erhöhen.</sys:String>
+    <sys:String x:Key="MediaWarningSilentAudio">Dieses WAV scheint still oder fast still zu sein.</sys:String>
+    <sys:String x:Key="MediaWarningVeryQuietAudio">Dieses WAV ist extrem leise ({0:0.0} dB aktives RMS). Es wird normalisiert, aber überprüfen Sie, ob die Quelle korrekt ist.</sys:String>
+    <sys:String x:Key="MediaWarningLowResolutionVideo">Dieses Video hat eine relativ niedrige Auflösung ({0} × {1}). Es kann auf einem Fernseher weich aussehen.</sys:String>
+    <sys:String x:Key="MediaWarningLargeVideo">Dieses Video ist groß ({0}). Ziehen Sie in Betracht, es zu komprimieren, wenn die Paket zu schwer wird.</sys:String>
+    <sys:String x:Key="CommunityPublishSummaryTitle">Bereit zur Veröffentlichung</sys:String>
+    <sys:String x:Key="CommunityPublishSummaryMessage">{0}
+von {1}
+Version: {2}
+Paket-ID: {3}
+Typ: {4}
+
+Inhalt:
+{5}
+✓ Community-Vorschau
+
+Gesamtgröße: {6:0.0} MB
+
+Mit der Veröffentlichung fortfahren?</sys:String>
+    <sys:String x:Key="CompleteValidationDuplicateChildId">Zwei Embedded Packs verwenden die gleiche Pack ID: {0}.</sys:String>
+    <sys:String x:Key="CompleteValidationEmptyChildPack">Das Embedded Pack enthält keine nutzbaren Inhalte.</sys:String>
+
+
+    <sys:String x:Key="ProcessingTitle">Verarbeitung</sys:String>
+    <sys:String x:Key="ProcessingHint">Bitte warten Sie, während Ihre Dateien verarbeitet werden.</sys:String>
+    <sys:String x:Key="ProcessingCancel">Abbrechen</sys:String>
+    <sys:String x:Key="ProcessingCancelling">Wird abgebrochen …</sys:String>
+    <sys:String x:Key="ProcessingCancelled">Vorgang abgebrochen.</sys:String>
+    <sys:String x:Key="ProcessingRestore">Paket wird wiederhergestellt …</sys:String>
+    <sys:String x:Key="ProcessingExported">Paket exportiert</sys:String>
+    <sys:String x:Key="ProcessingOpenFolder">Offener Ausgabeordner</sys:String>
+    <sys:String x:Key="ProcessingClose">Schließen</sys:String>
+    <sys:String x:Key="ProcessingItem">Verarbeitung {0} ({1}/{2})...</sys:String>
+    <sys:String x:Key="ProcessingFinalizing">Paket wird fertiggestellt …</sys:String>
+    <sys:String x:Key="RedesignHomeEyebrow">KREATIVE STUDIE</sys:String>
+    <sys:String x:Key="RedesignHomeTitle">Aniki ReMake anpassen</sys:String>
+    <sys:String x:Key="RedesignHomeHint">Erstellen Sie ein individuelles Paket oder kombinieren Sie vorhandene Pakete.</sys:String>
+    <sys:String x:Key="RedesignAssemble">Komplettpaket zusammenstellen</sys:String>
+    <sys:String x:Key="RedesignAssembleHint">Fassen Sie vorhandene Pakete in einer ZIP-Datei zusammen.</sys:String>
+    <sys:String x:Key="RedesignDetails">Packungsangaben</sys:String>
+    <sys:String x:Key="RedesignInstall">Importieren Sie den ZIP in Aniki Helper, um Ihr Paket anzuwenden.</sys:String>
+    <sys:String x:Key="RedesignProgress">{0} / {1} Bilder bereit</sys:String>
+    <sys:String x:Key="RedesignBeforeExport">Vor der Export</sys:String>
+    <sys:String x:Key="RedesignTodo">Zu tun</sys:String>
+    <sys:String x:Key="RedesignReady">Bereit für die endgültige Validierung</sys:String>
+    <sys:String x:Key="RedesignAddSound">Hinzufügen eines Sounds</sys:String>
+    <sys:String x:Key="RedesignPlaySound">Spielen Sie Ihren Sound</sys:String>
+    <sys:String x:Key="RedesignOpenProject">Projekt öffnen</sys:String>
+    <sys:String x:Key="RedesignRecentProjects">Letzte Projekte</sys:String>
+    <sys:String x:Key="RedesignProjectFiles">Aniki Pack Creator Projekte</sys:String>
+    <sys:String x:Key="RedesignVisualTitle">Visuelles Paket</sys:String>
+    <sys:String x:Key="RedesignVisualHint">Ändern Sie die Hintergründe Ihrer Ansichten.</sys:String>
+    <sys:String x:Key="RedesignSoundTitle">Audiopaket</sys:String>
+    <sys:String x:Key="RedesignSoundHint">Ersetzen Sie die Sounds des Themes.</sys:String>
+    <sys:String x:Key="RedesignColorTitle">Farbpaket</sys:String>
+    <sys:String x:Key="RedesignColorHint">Ändern Sie die Farbpalette des Themes.</sys:String>
+    <sys:String x:Key="RedesignLoginTitle">Anmeldepaket</sys:String>
+    <sys:String x:Key="RedesignLoginHint">Fügen Sie ein Video für den Anmeldebildschirm hinzu.</sys:String>
+    <sys:String x:Key="RedesignHelp">Support</sys:String>
+    <sys:String x:Key="RedesignNoRecentProjects">Hier erscheinen Ihre gespeicherten Projekte.</sys:String>
+    <sys:String x:Key="VisualContentStep">1 · Inhalt</sys:String>
+    <sys:String x:Key="VisualReviewStep">2 · Überprüfung</sys:String>
+    <sys:String x:Key="VisualExportStep">3 · Export</sys:String>
+    <sys:String x:Key="VisualCheckPack">Überprüfungspackung</sys:String>
+    <sys:String x:Key="VisualPreviewTheme">In Aniki ReMake</sys:String>
+    <sys:String x:Key="VisualPreviewImage">Nur Bild</sys:String>
+    <sys:String x:Key="VisualReadyToExport">Ihre Paket ist bereit zum Export</sys:String>
+    <sys:String x:Key="VisualProjectMenu">Projekt</sys:String>
+    <sys:String x:Key="VisualSaveProjectAs">Sparen Sie sich als...</sys:String>
+    <sys:String x:Key="VisualUntitledProject">Unbetiteltes Projekt</sys:String>
+    <sys:String x:Key="VisualReplaceImage">Bild ersetzen</sys:String>
+    <sys:String x:Key="VisualResizeViews">Größe der Ansichtsspalte ändern</sys:String>
+    <sys:String x:Key="VisualSourceResolution">Bildquelle: {0} × {1} px</sys:String>
+    <sys:String x:Key="VisualOutputResolution">Ausgabe:</sys:String>
+    <sys:String x:Key="VisualContentLabel">Inhalt</sys:String>
+    <sys:String x:Key="VisualReviewLabel">Prüfung</sys:String>
+    <sys:String x:Key="VisualExportLabel">Export</sys:String>
+    <sys:String x:Key="VisualSourceLabel">Quellenauflösung</sys:String>
+    <sys:String x:Key="VisualOutputLabel">Outputauflösung</sys:String>
+    <sys:String x:Key="VisualTransformLabel">Transformation</sys:String>
+    <sys:String x:Key="VisualZoomLabel">Zoom</sys:String>
+    <sys:String x:Key="VisualRemoveImage">Bild entfernen</sys:String>
+    <sys:String x:Key="VisualUpscaleWarning">Bild vergrößert beim Export — die Schärfe kann abnehmen.</sys:String>
+    <sys:String x:Key="VisualReviewHeading">Bilder überprüfen</sys:String>
+    <sys:String x:Key="VisualReviewHint">Wählen Sie eine Ansicht aus, um das Bild hinzuzufügen oder anzupassen.</sys:String>
+    <sys:String x:Key="VisualReviewCanExport">Sie können bereits exportieren. Ansichten ohne Bild erhalten im Theme ein Ersatzbild.</sys:String>
+    <sys:String x:Key="VisualReviewSummary">Paketstatus</sys:String>
+    <sys:String x:Key="VisualReviewIncomplete">Fügen Sie die fehlenden Bilder hinzu, um fortzufahren.</sys:String>
+    <sys:String x:Key="VisualReviewComplete">Alle Bilder sind bereit.</sys:String>
+    <sys:String x:Key="VisualBackToContent">Zurück zum Inhalt</sys:String>
+    <sys:String x:Key="VisualContinueExport">Weiter exportieren</sys:String>
+    <sys:String x:Key="VisualExportHeading">Paket fertigstellen</sys:String>
+    <sys:String x:Key="VisualExportHint">Geben Sie die Paketdaten ein und wählen Sie ein Vorschaubild aus.</sys:String>
+    <sys:String x:Key="VisualExportPreviewHint">Erforderliche Vorschau: JPG oder PNG, bis zu 20 MB. Es wird in das ZIP aufgenommen.</sys:String>
+    <sys:String x:Key="VisualExportSummary">Vor dem Export</sys:String>
+    <sys:String x:Key="VisualExportDetailsReady">Erforderliche Angaben werden ausgefüllt.</sys:String>
+    <sys:String x:Key="VisualShareHint">Bereiten Sie die Dateien vor, um Ihr Paket unter GitHub an die Community zu senden.</sys:String>
+    <sys:String x:Key="VisualBackToReview">Zurück zur Überprüfung</sys:String>
+    <sys:String x:Key="VisualGalleryEmpty">Hinzufügen eines Bildes</sys:String>
+    <sys:String x:Key="VisualGalleryUpscale">Bild im Export hochskaliert</sys:String>
+    <sys:String x:Key="VisualMetadataHeading">Paketdaten</sys:String>
+    <sys:String x:Key="VisualRequiredName">Packungsname *</sys:String>
+    <sys:String x:Key="VisualRequiredAuthor">Autor *</sys:String>
+    <sys:String x:Key="VisualRequiredVersion">Version *</sys:String>
+    <sys:String x:Key="VisualDropPreview">Lassen Sie Ihr Bild hier fallen</sys:String>
+    <sys:String x:Key="VisualReplacePreview">Ersetzen der Vorschau</sys:String>
+    <sys:String x:Key="RedesignHomeSubtitle">Erstellen Sie eigene Pakete und teilen Sie sie mit der Community.</sys:String>
+    <sys:String x:Key="RedesignRecentEmptyTitle">Keine letzten Projekte</sys:String>
+    <sys:String x:Key="RedesignRecentModified">Geändert am {0}</sys:String>
+    <sys:String x:Key="AudioHeading">Sounds anpassen</sys:String>
+    <sys:String x:Key="AudioHint">Ersetzen Sie die Sounds, die Sie wollen. Alle anderen behalten Anikis Standard-Audio.</sys:String>
+    <sys:String x:Key="AudioAll">alle</sys:String>
+    <sys:String x:Key="AudioInterface">Schnittstelle</sys:String>
+    <sys:String x:Key="AudioEvents">Veranstaltungen</sys:String>
+    <sys:String x:Key="AudioMusic">Musik</sys:String>
+    <sys:String x:Key="AudioOriginal">Aniki-Original</sys:String>
+    <sys:String x:Key="AudioCustom">Zoll</sys:String>
+    <sys:String x:Key="AudioListen">▶ Zuhören</sys:String>
+    <sys:String x:Key="AudioDefault">Standard-Audio</sys:String>
+    <sys:String x:Key="AudioAdd">+ Addition</sys:String>
+    <sys:String x:Key="AudioReplace">Ersetzen</sys:String>
+    <sys:String x:Key="AudioRemove">Audio entfernen</sys:String>
+    <sys:String x:Key="AudioSummary">Paketstatus</sys:String>
+    <sys:String x:Key="AudioPlayer">Audioplayer</sys:String>
+    <sys:String x:Key="AudioPause">Pause</sys:String>
+    <sys:String x:Key="AudioResume">Lebenslauf</sys:String>
+    <sys:String x:Key="AudioVolume">Wiedergabevolumen</sys:String>
+    <sys:String x:Key="AudioFormats">Soundeffekte: WAV beim Export. Musik: MP3 im Export.</sys:String>
+    <sys:String x:Key="AudioCanExport">Ihre Inhalte sind bereit.</sys:String>
+    <sys:String x:Key="AudioNothingPlaying">Nichts spielt</sys:String>
+    <sys:String x:Key="AudioAtLeastOne">mindestens ein benutzerdefiniertes Audioelement</sys:String>
+    <sys:String x:Key="AudioDescriptionRequired">Beschreibung *</sys:String>
+    <sys:String x:Key="AudioLegacyGroup">Legacy Sounds</sys:String>
+    <sys:String x:Key="SoundDescription_ChangePage">Wechsel zwischen Hauptseiten oder Hub-Seiten.</sys:String>
+    <sys:String x:Key="AudioSearch">Suchgeräusche...</sys:String>
+    <sys:String x:Key="AudioElementHeader">Tonelement</sys:String>
+    <sys:String x:Key="AudioCustomHeader">Anpassung</sys:String>
+    <sys:String x:Key="AudioNoResults">Keine Sounds passen zu Ihrer Suche.</sys:String>
+    <sys:String x:Key="AudioRestart">Neustart</sys:String>
+    <sys:String x:Key="AudioContinueExport">Weiter zum Export</sys:String>
+    <sys:String x:Key="AudioCountZero">{0} kundenspezifische Artikel von {1}</sys:String>
+    <sys:String x:Key="AudioCountOne">{0} kundenspezifische Artikel aus {1}</sys:String>
+    <sys:String x:Key="AudioSeek">Wiedergabeposition</sys:String>
+
+    <sys:String x:Key="LoginVideoHeading">Anmeldevideo</sys:String>
+    <sys:String x:Key="LoginVideoOnly">Nur Video</sys:String>
+    <sys:String x:Key="LoginAddVideo">Fügen Sie Ihr Video hinzu</sys:String>
+    <sys:String x:Key="LoginDropVideo">Lassen Sie hier eine MP4-Datei fallen.</sys:String>
+    <sys:String x:Key="LoginVideoInfoHeading">Video</sys:String>
+    <sys:String x:Key="LoginReplaceVideo">Ersetzen des Videos</sys:String>
+    <sys:String x:Key="LoginRemoveVideo">Video entfernen</sys:String>
+    <sys:String x:Key="LoginMutedHint">Muted Preview, genau wie im Theme.</sys:String>
+    <sys:String x:Key="LoginPlayPause">Spiel/Pause</sys:String>
+    <sys:String x:Key="LoginLoop">In Schleife abspielen</sys:String>
+    <sys:String x:Key="LoginLoopOn">Loop aktiviert</sys:String>
+    <sys:String x:Key="LoginLoopOff">Schleusensperre</sys:String>
+    <sys:String x:Key="LoginFullscreen">Vollständiger Bildschirm</sys:String>
+    <sys:String x:Key="LoginFullscreenHint">Esc: Ausstieg · Raum: Spiel / Pause</sys:String>
+    <sys:String x:Key="LoginContentReady">Ihre Inhalte sind bereit.</sys:String>
+    <sys:String x:Key="LoginPreviewPrompt">Drücken, um sich anzumelden</sys:String>
+    <sys:String x:Key="LoginPreviewUnavailable">Videovorschau nicht verfügbar. Der Codec erfordert möglicherweise einen Windows-Decoder.</sys:String>
+
+    <sys:String x:Key="LoginPreviewWelcome">Willkommen</sys:String>
+    <sys:String x:Key="LoginPreviewPlayer">Spieler</sys:String>
+    <sys:String x:Key="LoginPreviewGoodToSee">Gut, dich zu sehen</sys:String>
+    <sys:String x:Key="LoginMutedShort">Mutierte Vorschau</sys:String>
+    <sys:String x:Key="LoginFormatValidated">validiertes Videoformat</sys:String>
+    <sys:String x:Key="LoginCheckMp4">MP4-Format</sys:String>
+    <sys:String x:Key="LoginCheckSize">Unter 50 MB</sys:String>
+    <sys:String x:Key="LoginCheckCodec">H.264 / H.265</sys:String>
+    <sys:String x:Key="LoginExitFullscreen">Vollbildausstieg</sys:String>
+    <sys:String x:Key="LoginPreviewChangeProfile">Änderungsprofil</sys:String>
+    <sys:String x:Key="LoginPreviewPower">Stromstärke</sys:String>
+    <sys:String x:Key="CompleteAssembleHeading">Komplettpaket zusammenstellen</sys:String>
+    <sys:String x:Key="CompleteAssembleHint">Verwenden Sie Ihre aktuellen Kreationen direkt oder importieren Sie bestehende ZIP-Packs.</sys:String>
+    <sys:String x:Key="CompleteRequiredHeading">Erforderliche Packungen</sys:String>
+    <sys:String x:Key="CompleteOptionalHeading">Fakultative Packungen</sys:String>
+    <sys:String x:Key="CompleteDropZip">Lassen Sie ein ZIP-Pack hier</sys:String>
+    <sys:String x:Key="CompletePreviewUnavailable">Preview nicht verfügbar</sys:String>
+    <sys:String x:Key="CompleteAddPack">+ Paket hinzufügen</sys:String>
+    <sys:String x:Key="CompleteReplacePack">Ersetzen</sys:String>
+    <sys:String x:Key="CompleteRemovePack">Entfernt</sys:String>
+    <sys:String x:Key="CompleteStateHeading">Paketstatus</sys:String>
+    <sys:String x:Key="CompleteRequiredProgress">{0}/2 erforderliche Packungen bereit</sys:String>
+    <sys:String x:Key="CompleteOptionalProgress">{0} / 2 optionale Packungen enthalten</sys:String>
+    <sys:String x:Key="CompleteTotalSize">Kombinierte Packungsgröße: {0}</sys:String>
+    <sys:String x:Key="CompleteIndependentHint">Nach der Installation kann jede Komponente unabhängig in Aniki ReMake geändert werden.</sys:String>
+    <sys:String x:Key="CompleteRecentExports">Kürzlich exportierte Packungen</sys:String>
+    <sys:String x:Key="CompleteBrowseZip">Durchsuchen von ZIP-Dateien...</sys:String>
+    <sys:String x:Key="SupportIntro">Hier finden Sie Anleitungen und die Community.</sys:String>
+    <sys:String x:Key="SupportGuides">Anleitungen und Dokumentation</sys:String>
+    <sys:String x:Key="SupportRead">Leseleitfaden</sys:String>
+    <sys:String x:Key="SupportBack">Zurück zur Unterstützung</sys:String>
+    <sys:String x:Key="SupportOfficial">Online-Dokumentation</sys:String>
+    <sys:String x:Key="SupportCommunity">Gemeinschaft und Entwicklung</sys:String>
+    <sys:String x:Key="SupportApplication">Anwendung</sys:String>
+    <sys:String x:Key="SupportCredit">Entwickelt von Mike Aniki</sys:String>
+    <sys:String x:Key="SupportDiscord">Chatten und hilfe bekommen.</sys:String>
+    <sys:String x:Key="SupportKofi">Unterstützung der Entwicklung.</sys:String>
+    <sys:String x:Key="SupportCatalog">Entdecken und teilen Sie Packs.</sys:String>
+    <sys:String x:Key="SupportCreator">Source Code, Releases und Bug-Reports.</sys:String>
+    <sys:String x:Key="SupportTheme">Entdecken Sie das Fullscreen-Thema.</sys:String>
+    <sys:String x:Key="SupportHelper">Installieren und verwalten Sie Ihre Packs.</sys:String>
+    <sys:String x:Key="SupportCreateTitle">Erstellen eines Packs</sys:String>
+    <sys:String x:Key="SupportCreateDesc">Wählen Sie aus, was Sie anpassen und Ihren ersten ZIP vorbereiten möchten.</sys:String>
+    <sys:String x:Key="SupportCreate1Title">1. Wählen Sie einen Packungstyp</sys:String>
+    <sys:String x:Key="SupportCreate1Body">Visual: Hintergründe und Bilder. Sound: Effekte und Musik. Farbe: Themenpalette. Login: Anmeldevideo. Vollständig: Bundle Exported Packs.</sys:String>
+    <sys:String x:Key="SupportCreate2Title">2. Hinzufügen von Inhalten</sys:String>
+    <sys:String x:Key="SupportCreate2Body">Dateien ablegen oder die Add-Buttons verwenden. Visual Packs haben 16 Bilder. Sound Packs können so wenig wie eines von 22 Audio-Elementen enthalten. Complete erfordert ein Visuelles Paket und ein Anmeldepaket.</sys:String>
+    <sys:String x:Key="SupportCreate3Title">3. Überprüfen Sie die Preview</sys:String>
+    <sys:String x:Key="SupportCreate3Body">Verwenden Sie die Vorschau- und Wiedergabesteuerelemente. Passen Sie die Bildgestaltung an oder vergleichen Sie benutzerdefinierte Sounds mit den Originalen.</sys:String>
+    <sys:String x:Key="SupportCreate4Title">4. Speichern Sie Ihr Projekt</sys:String>
+    <sys:String x:Key="SupportCreate4Body">Verwenden Sie das Projektmenü, um unvollendete Arbeiten zu speichern und später wieder aufzunehmen. Halten Sie das Projekt für zukünftige veröffentlichte Updates bereit.</sys:String>
+    <sys:String x:Key="SupportCreate5Title">5. Exportieren Sie Ihre Paket</sys:String>
+    <sys:String x:Key="SupportCreate5Body">Geben Sie den Namen, den Autor, die Version, die Beschreibung (maximal 160 Zeichen) und die Community-Vorschau ein. Exportieren Sie den ZIP für den persönlichen Gebrauch oder wählen Sie Community-Sharing.</sys:String>
+    <sys:String x:Key="SupportInstallTitle">Paket installieren</sys:String>
+    <sys:String x:Key="SupportInstallDesc">Tragen Sie Ihre Kreationen mit Aniki Helper auf.</sys:String>
+    <sys:String x:Key="SupportInstall1Title">1. Bereiten Sie den ZIP vor</sys:String>
+    <sys:String x:Key="SupportInstall1Body">Verwenden Sie den normalen von Export produzierten ZIP, nicht die Split-Archive, die für GitHub vorbereitet wurden. Es ist keine Extraktion erforderlich.</sys:String>
+    <sys:String x:Key="SupportInstall2Title">2. Offen Aniki Helper</sys:String>
+    <sys:String x:Key="SupportInstall2Body">Öffnen Sie im Desktop-Modus Playnite die Erweiterungseinstellungen Aniki Helper und gehen Sie zum Abschnitt Pakete.</sys:String>
+    <sys:String x:Key="SupportInstall3Title">3. Importieren Sie die Paket</sys:String>
+    <sys:String x:Key="SupportInstall3Body">Verwenden Sie in der Bibliothek für den passenden Pakettyp die Importschaltfläche und wählen Sie Ihren ZIP aus. Wählen Sie die importierte Paket aus, um sie in Aniki ReMake anzuwenden.</sys:String>
+    <sys:String x:Key="SupportInstall4Title">4. Frei anpassen</sys:String>
+    <sys:String x:Key="SupportInstall4Body">Die Komponenten eines Complete Packs bleiben unabhängig. Sie können eine Anpassung ändern, ohne die anderen zu beeinflussen.</sys:String>
+    <sys:String x:Key="SupportShareTitle">Teilen Sie ein Pack</sys:String>
+    <sys:String x:Key="SupportShareDesc">Reichen Sie Ihre Kreation in den Community-Katalog ein.</sys:String>
+    <sys:String x:Key="SupportShare1Title">1. Bereite deine Schöpfung vor</sys:String>
+    <sys:String x:Key="SupportShare1Body">Speichern Sie das Projekt und stellen Sie sicher, dass Sie die Erlaubnis haben, seine Inhalte zu teilen. Füllen Sie die Pack-Details und die Vorschau aus.</sys:String>
+    <sys:String x:Key="SupportShare2Title">2. Upload-Dateien vorbereiten</sys:String>
+    <sys:String x:Key="SupportShare2Body">Wählen Sie auf der Exportseite Share Community Pack und ein Ziel aus. Melden Sie sich bei GitHub an und öffnen Sie das Formular für Ihren Pakettyp.</sys:String>
+    <sys:String x:Key="SupportShare3Title">3. Füllen Sie die Paket ein</sys:String>
+    <sys:String x:Key="SupportShare3Body">Wählen Sie ein neues Release oder ein Update. Fügen Sie jedes generierte ZIP an, ohne es umzubenennen oder zu bearbeiten. Die Preview ist bereits eingebettet.</sys:String>
+    <sys:String x:Key="SupportShare4Title">4. Große Dateien</sys:String>
+    <sys:String x:Key="SupportShare4Body">Der Creator teilt Community-Uploads auf, um das 25-MB-Limit von GitHub pro Anlage zu erfüllen. Befestigen Sie jedes Teil; das veröffentlichte ZIP wird automatisch rekonstruiert.</sys:String>
+    <sys:String x:Key="SupportShare5Title">5. Folgen Sie der Überprüfung</sys:String>
+    <sys:String x:Key="SupportShare5Body">Automatisierte Überprüfungen validieren den Inhalt. Ein Maintainer muss die Veröffentlichung genehmigen. Wenn die Validierung fehlschlägt, korrigieren Sie die Dateien und aktualisieren Sie das Problem.</sys:String>
+    <sys:String x:Key="SupportUpdateTitle">Aktualisieren Sie ein Pack</sys:String>
+    <sys:String x:Key="SupportUpdateDesc">Veröffentlichen Sie eine neuere Version, während Sie ihre Identität behalten.</sys:String>
+    <sys:String x:Key="SupportUpdate1Title">1. Öffnen Sie das ursprüngliche Projekt</sys:String>
+    <sys:String x:Key="SupportUpdate1Body">Die permanente Pack ID identifiziert Ihre Kreation. Ein neues Projekt schafft eine neue Identität.</sys:String>
+    <sys:String x:Key="SupportUpdate2Title">2. Bearbeiten des Inhalts</sys:String>
+    <sys:String x:Key="SupportUpdate2Body">Nehmen Sie Änderungen vor und erhöhen Sie die Version, zum Beispiel von 1.0.0 auf 1.1.0.</sys:String>
+    <sys:String x:Key="SupportUpdate3Title">3. Bereiten Sie den Upload vor</sys:String>
+    <sys:String x:Key="SupportUpdate3Body">Speichern Sie das Projekt und nutzen Sie das Community-Sharing erneut. Wählen Sie im Formular ein Update für ein vorhandenes Pack aus.</sys:String>
+    <sys:String x:Key="SupportUpdate4Title">4. Achtung des Eigentums</sys:String>
+    <sys:String x:Key="SupportUpdate4Body">Verwenden Sie das GitHub-Konto, das das Paket besitzt. Updates müssen vor der Veröffentlichung die Validierung und Genehmigung bestehen.</sys:String>
+    <sys:String x:Key="SupportRemoveTitle">Entfernen eines veröffentlichten Pakets</sys:String>
+    <sys:String x:Key="SupportRemoveDesc">Fordern Sie das Entfernen Ihrer Kreation aus dem Katalog an.</sys:String>
+    <sys:String x:Key="SupportRemove1Title">1. Finden Sie die Pack ID</sys:String>
+    <sys:String x:Key="SupportRemove1Body">Identifizieren Sie die genaue veröffentlichte Paket mit ihrer permanenten ID.</sys:String>
+    <sys:String x:Key="SupportRemove2Title">2. Öffnen eines Antrags</sys:String>
+    <sys:String x:Key="SupportRemove2Body">Öffnen Sie in Aniki Community Packs das Formular zum Entfernen eines Pakets. Geben Sie die Paket-ID und den Grund für die Entfernung an.</sys:String>
+    <sys:String x:Key="SupportRemove3Title">3. Warten auf Überprüfung</sys:String>
+    <sys:String x:Key="SupportRemove3Body">Nach Verifizierung und Genehmigung verschwindet das Paket aus dem Katalog und Aniki Helper. Sein bestehendes GitHub-Release wird als Archiv beibehalten.</sys:String>
+    <sys:String x:Key="SupportFaqTitle">Häufig gestellte Fragen</sys:String>
+    <sys:String x:Key="SupportFaqDesc">Formate, Projekte, Kompatibilität und Fehlerbehebung.</sys:String>
+    <sys:String x:Key="SupportFaq1Title">Welche Formate sollte ich verwenden?</sys:String>
+    <sys:String x:Key="SupportFaq1Body">Bilder werden in den erforderlichen Dimensionen jeder Ansicht exportiert. Effekte exportieren als WAV und Musik als MP3. Login verwendet H.264 oder H.265 MP4 bis zu 50 MB.</sys:String>
+    <sys:String x:Key="SupportFaq2Title">Warum wird mein Video nicht abgespielt?</sys:String>
+    <sys:String x:Key="SupportFaq2Body">Die Wiedergabe von H.265 hängt von Windows-Decodern ab. Bevorzugt H.264 für die Kompatibilität. Login-Videos spielen leise im Thema.</sys:String>
+    <sys:String x:Key="SupportFaq3Title">Muss ich alles ersetzen?</sys:String>
+    <sys:String x:Key="SupportFaq3Body">Nein. Fehlende Sounds verwenden Defaults. Einige Ansichten und die Sound- und Color-Komponenten eines Complete Packs können weggelassen werden.</sys:String>
+    <sys:String x:Key="SupportFaq4Title">Warum ist der Export behindert?</sys:String>
+    <sys:String x:Key="SupportFaq4Body">Überprüfen Sie die erforderlichen Inhalte und Pflichtfelder im Export-Panel, einschließlich der Beschreibung und der JPG- oder PNG-Vorschau (20 MB maximal).</sys:String>
+    <sys:String x:Key="SupportFaq5Title">Projekt oder ZIP?</sys:String>
+    <sys:String x:Key="SupportFaq5Body">Mit einem Projekt können Sie die Bearbeitung fortsetzen. Ein normales ZIP installiert das Paket. Split ZIPs sind nur für GitHub Einreichungen. Behalten Sie das ursprüngliche Projekt für zukünftige Updates.</sys:String>
+
+    <sys:String x:Key="ColorStudioPalette">Palette</sys:String>
+    <sys:String x:Key="ColorStudioHint">Wähle deine Farben. Die mit „Automatik“ markierten folgen den anderen, bis du sie änderst.</sys:String>
+    <sys:String x:Key="ColorStudioPreview">Theme Preview</sys:String>
+    <sys:String x:Key="ColorStudioPreviewHint">Farben werden in Echtzeit auf die Referenzszenen angewendet.</sys:String>
+    <sys:String x:Key="ColorStudioUndo">Rückgängig</sys:String>
+    <sys:String x:Key="ColorStudioRedo">Wiederholen</sys:String>
+    <sys:String x:Key="ColorStudioResetOne">Farbe zurücksetzen</sys:String>
+    <sys:String x:Key="ColorStudioShowOriginal">Originalpalette anzeigen</sys:String>
+    <sys:String x:Key="ColorStudioShowCustom">Zeigen Sie meine Palette</sys:String>
+    <sys:String x:Key="ColorStudioAutomatic">Automatik</sys:String>
+    <sys:String x:Key="ColorStudioAutoText">Wieder automatisch</sys:String>
+    <sys:String x:Key="ColorStudioApply">Bewerben</sys:String>
+    <sys:String x:Key="ColorStudioSelectedColor">Farbe</sys:String>
+    <sys:String x:Key="ColorStudioSV">Sättigung und Helligkeit</sys:String>
+    <sys:String x:Key="ColorStudioModifiedCount">{0} kundenspezifische Farben</sys:String>
+    <sys:String x:Key="ColorStudioOriginal">Original</sys:String>
+    <sys:String x:Key="ColorStudioCustom">Meine Palette</sys:String>
+    <sys:String x:Key="ColorStudioCopy">Kopie</sys:String>
+    <sys:String x:Key="ColorStudioModifiedOne">{0} angepasste Farbe</sys:String>
+    <sys:String x:Key="ExpertStudioElements">Elemente</sys:String>
+    <sys:String x:Key="ExpertStudioBefore">Vorher</sys:String>
+    <sys:String x:Key="ExpertStudioAfter">Nachher</sys:String>
+    <sys:String x:Key="ExpertStudioEdit">Anpassung</sys:String>
+    <sys:String x:Key="ExpertStudioLinear">linear</sys:String>
+    <sys:String x:Key="ExpertStudioRadial">Radial</sys:String>
+    <sys:String x:Key="ExpertStudioAngle">Winkel</sys:String>
+    <sys:String x:Key="ExpertStudioRadiusX">Horizontaler Radius</sys:String>
+    <sys:String x:Key="ExpertStudioRadiusY">Vertikaler Radius</sys:String>
+    <sys:String x:Key="ExpertStudioProperties">Eigenschaften</sys:String>
+    <sys:String x:Key="ExpertStudioModifyElement">Element bearbeiten</sys:String>
+    <sys:String x:Key="ExpertStudioCancelEdit">Bearbeitung abbrechen</sys:String>
+    <sys:String x:Key="ExpertStudioApplyEdit">Übernehmen und zurück</sys:String>
+    <sys:String x:Key="ExpertStudioNotRepresented">Dieses Element wird in diesen Vorschauen nicht gezeigt. Der Swatch zeigt seine tatsächliche Farbe an.</sys:String>
+    <sys:String x:Key="ExpertStudioCountOne">{0} kundenspezifisches Element</sys:String>
+    <sys:String x:Key="ExpertStudioCountMany">{0} kundenspezifische Elemente</sys:String>
+    <sys:String x:Key="DialogContinue">Weiterfahren</sys:String>
+    <sys:String x:Key="DialogNo">Nein</sys:String>
+    <sys:String x:Key="DialogYes">Ja</sys:String>
+    <sys:String x:Key="DialogDiscard">Weiterfahren ohne zu sparen</sys:String>
+    <sys:String x:Key="DialogReset">Zurücksetzen</sys:String>
+    <sys:String x:Key="DialogResetPaletteTitle">Die Palette zurücksetzen?</sys:String>
+    <sys:String x:Key="DialogResetPaletteMessage">Alle benutzerdefinierten Farben werden durch die ursprünglichen Aniki-Farben ersetzt. Sie können diese Änderung rückgängig machen.</sys:String>
+    <sys:String x:Key="DialogOpenFolder">Ordner öffnen</sys:String>
+    <sys:String x:Key="DialogExportReady">Ihr Paket ist bereit für den Import in Aniki Helper.</sys:String>
+    <sys:String x:Key="DialogProgressCompleted">{0} / {1} verarbeitete Artikel</sys:String>
+    <sys:String x:Key="SceneVoicePreview">Voice Chat</sys:String>
+    <sys:String x:Key="SceneMessageGreat">Großartig!</sys:String>
+    <sys:String x:Key="SceneMessageWrite">Schreibe eine Nachricht...</sys:String>
+    <sys:String x:Key="SceneMessageSend">Senden</sys:String>
+    <sys:String x:Key="SceneMessageSent">Abgesandt</sys:String>
+    <sys:String x:Key="SceneMessageHints">Ⓨ Status     Ⓑ Zurück</sys:String>
+    <sys:String x:Key="SceneVoiceVolumeLabel">Voice Chat Volumen</sys:String>
+    <sys:String x:Key="SceneVoiceMenu">Stimme</sys:String>
+    <sys:String x:Key="SceneServersPreview">Server</sys:String>
+    <sys:String x:Key="SceneSocialRequests">Ersuchen</sys:String>
+    <sys:String x:Key="SceneSocialAddFriend">Fügen Sie Freund hinzu</sys:String>
+    <sys:String x:Key="SceneVoiceChannels">STIMMKANÄLE</sys:String>
+    <sys:String x:Key="SceneTextChannels">TEXTKANÄLE</sys:String>
+    <sys:String x:Key="SceneJoinVoice">Einsteigen</sys:String>
+    <sys:String x:Key="SceneShareScreen">Bildschirm teilen</sys:String>
+    <sys:String x:Key="SceneMicrophone">Mikrofon</sys:String>
+    <sys:String x:Key="SceneVoiceSound">Geräusche</sys:String>
+    <sys:String x:Key="SceneCamera">Kamera</sys:String>
+    <sys:String x:Key="SceneSoundboard">Resonanzboden</sys:String>
+    <sys:String x:Key="SceneBrowseServers">Server durchsuchen</sys:String>
+    <sys:String x:Key="SceneLeaveVoice">Sprachkanal verlassen</sys:String>
+    <sys:String x:Key="SceneMuteForMe">Mute für mich</sys:String>
+    <sys:String x:Key="SceneGaming">Gaming</sys:String>
+    <sys:String x:Key="SceneAlternate">Alternat</sys:String>
+    <sys:String x:Key="CompleteUseCurrentDraft">Aktuelles Projekt nutzen</sys:String>
+    <sys:String x:Key="CompleteLiveDraft">Aktuelle Schöpfung</sys:String>
+    <sys:String x:Key="CompleteSavedDraft">Inkludiertes Projekt</sys:String>
+    <sys:String x:Key="CompleteDraftReady">Exportbereit</sys:String>
+    <sys:String x:Key="CompleteDraftIncomplete">Erforderliche Fertigstellung</sys:String>
+    <sys:String x:Key="CompleteEditDraft">Bearbeiten</sys:String>
+    <sys:String x:Key="CompleteFinalizeDraft">Fertigpackung</sys:String>
+    <sys:String x:Key="CompleteDraftsNeedDetails">Beenden Sie die ausgewählten Packungen oder entfernen Sie unvollständige optionale Packungen.</sys:String>
+    <sys:String x:Key="CompleteDraftSizePending">Berechnung der endgültigen Ausfuhrgröße</sys:String>
+    <sys:String x:Key="CompleteDraftMissingAsset">Fehlende Datei: {0}</sys:String>
+    <sys:String x:Key="CompleteDraftGenerating">Vorbereitungspackung: {0}</sys:String>
+    <sys:String x:Key="CompleteExportSeparate">Exportieren Sie auch Einzelpackungen</sys:String>
+    <sys:String x:Key="CompleteExportSeparateHint">Bewahren Sie einzelne ZIP-Dateien neben dem Komplettpaket auf.</sys:String>
+    <sys:String x:Key="CompleteSeparateExists">Diese Datei existiert bereits. Wählen Sie einen anderen vollständigen Packnamen: {0}</sys:String>
+    <sys:String x:Key="CompleteSourcePicker">Wählen Sie die Pack-Quelle</sys:String>
+    <sys:String x:Key="CompleteDraftReplaceWarning">Dieses enthaltene Projekt wird die Erstellung ersetzen, die derzeit in diesem Editor geöffnet ist. Weiter so?</sys:String>
+    <sys:String x:Key="CompleteDestinationIsSource">Das Komplettpaket ZIP kann eines der importierten Pakete nicht ersetzen.</sys:String>
+    <sys:String x:Key="CompleteChildContentReady">✓ Inhalt fertig</sys:String>
+    <sys:String x:Key="CompleteChildContentIncomplete">! Inhalt unvollständig</sys:String>
+    <sys:String x:Key="CompleteIssuesCount">Artikel zu vervollständigen ({0})</sys:String>
+    <sys:String x:Key="CompleteRequiredIssueHint">Füllen Sie diese Paket aus, bevor Sie weiter exportieren.</sys:String>
+    <sys:String x:Key="CompleteOptionalIssueHint">Vervollständigen Sie dieses Paket oder entfernen Sie es aus dem Komplettpaket.</sys:String>
+    <sys:String x:Key="CompleteFinalizePackAction">Fertigpackung</sys:String>
+    <sys:String x:Key="CompleteFixContentAction">Vollständiger Inhalt</sys:String>
+    <sys:String x:Key="CompleteExportBlocked">Exportsperre</sys:String>
+    <sys:String x:Key="CompleteAddSpecificPack">Hinzufügen: {0}</sys:String>
+    <sys:String x:Key="CompleteFixSpecificPack">Vollständig: {0}</sys:String>
+    <sys:String x:Key="CompleteFinalizeSpecificPack">Abgeschlossen: {0}</sys:String>
+    <sys:String x:Key="CompleteReturnToAssembly">← Zurück zum Komplettpaket</sys:String>
+    <sys:String x:Key="VisualPasteHint">Lassen Sie hier ein Bild fallen oder fügen Sie es mit Strg + V ein.</sys:String>
+    <sys:String x:Key="VisualClipboardEmpty">Kopieren Sie ein Bild in Ihrem Browser und fügen Sie es dann hier ein.</sys:String>
+    <sys:String x:Key="VisualClipboardImage">Zwischenablage</sys:String>
+    <sys:String x:Key="VisualClipboardError">Ich konnte das Bild nicht einfügen.</sys:String>
+    <sys:String x:Key="RecoveryTitle">Entwürfe wieder einziehen</sys:String>
+    <sys:String x:Key="RecoveryPrompt">Entwürfe aus einer früheren Sitzung sind verfügbar ({0}). Recover sie? Wählen Sie Nein, um sie zu verwerfen. Geborgene Entwürfe öffnen sich als ungespeicherte Projekte.</sys:String>
+    <sys:String x:Key="RecoveryStatus">Eingezogener Entwurf. Speichern Sie das Projekt, um es zu behalten.</sys:String>
+    <sys:String x:Key="UseSceneAsCommunityPreview">Verwendung als Preview</sys:String>
+    <sys:String x:Key="CommunityPreviewCreated">Das aktuelle Bild wurde als Vorschaubild für den Export gespeichert.</sys:String>
+    <sys:String x:Key="CommunityPreviewFromScene">Aus der Szene generiertes Bild</sys:String>
+    <sys:String x:Key="CommunityCoverSceneUnavailable">Die Vorschau wird immer noch geladen.</sys:String>
+    <sys:String x:Key="CommunityCoverFrameUnavailable">Konnte keinen Videorahmen an dieser Position extrahieren.</sys:String>
+    <sys:String x:Key="VisualApplyImageToViews">Anwenden auf mehrere Ansichten</sys:String>
+    <sys:String x:Key="VisualApplyImageSource">Mit dem Bild von {0}. Wählen Sie die Ansichten zum Aktualisieren aus.</sys:String>
+    <sys:String x:Key="VisualApplyImageFilledView">{0} · Hat bereits ein Bild</sys:String>
+    <sys:String x:Key="VisualApplyImageCopyCrop">Kopier-Crop und horizontaler Flip</sys:String>
+    <sys:String x:Key="VisualApplyImageReplaceWarning">Vorhandene Bilder in den ausgewählten Ansichten werden ersetzt.</sys:String>
+    <sys:String x:Key="VisualApplyImageDone">Bild angewendet auf die ausgewählten Ansichten.</sys:String>
+    <sys:String x:Key="LoginAdaptTitle">Anmeldevideo anpassen</sys:String>
+    <sys:String x:Key="LoginAdaptIntro">Original Video {0} · Anmeldepaket Limit {1}</sys:String>
+    <sys:String x:Key="LoginAdaptStart">Start · {0}</sys:String>
+    <sys:String x:Key="LoginAdaptEnd">Ende · {0}</sys:String>
+    <sys:String x:Key="LoginAdaptContinue">Wählen Sie, wo Sie sparen</sys:String>
+    <sys:String x:Key="LoginAdaptAudioNote">Die Kopie wird als H.264 ohne Audio codiert. Login-video ist im thema stummgeschaltet.</sys:String>
+    <sys:String x:Key="LoginAdaptInvalidRange">Das Ende muss nach dem Start sein.</sys:String>
+    <sys:String x:Key="LoginAdaptReview">Angepasstes Video überprüfen</sys:String>
+    <sys:String x:Key="LoginAdaptSizeResult">Die Videogröße wurde von {0} auf {1} reduziert.</sys:String>
+    <sys:String x:Key="LoginAdaptUseVideo">Verwenden Sie dieses Video</sys:String>
+    <sys:String x:Key="LoginAdaptReviewFailed">Die angepasste Kopie konnte nicht abgespielt werden.</sys:String>
+    <sys:String x:Key="LoginAdaptUnknownDuration">Konnte die videodauer nicht bestimmen.</sys:String>
+    <sys:String x:Key="LoginAdaptSave">Angepasste Kopie speichern</sys:String>
+    <sys:String x:Key="LoginAdaptOriginalDestination">Wählen Sie einen anderen Namen, um das Originalvideo zu erhalten.</sys:String>
+    <sys:String x:Key="LoginAdaptEncoding">Video wird komprimiert (RF {0}) …</sys:String>
+    <sys:String x:Key="LoginAdaptStillTooLarge">Das Video erreicht immer noch das 50 MB Limit bei RF 24. Mehr Kompression könnte das Bild zu sehr verschlechtern. Wählen Sie ein anderes Video oder versuchen Sie einen kürzeren Clip. Zurück zum Trimmen?</sys:String>
+    <sys:String x:Key="ErrorLoginAdaptation">Konnte das Login-Video nicht anpassen.</sys:String>
+    <sys:String x:Key="LoginAdaptFullMode">Gesamtes Video komprimieren</sys:String>
+    <sys:String x:Key="LoginAdaptTrimMode">Zuschneiden und komprimieren</sys:String>
+    <sys:String x:Key="LoginAdaptQualitySummary">Ausgewählte Dauer · {0}. Die Dateigröße wird nach der Komprimierung gemessen.</sys:String>
+    <sys:String x:Key="LoginAdaptPlayClip">Ausgewählter Clip abspielen</sys:String>
+    <sys:String x:Key="LoginAdaptSourcePreviewFailed">Das Video konnte hier nicht abgespielt werden. Sie können die Schieber immer noch anpassen.</sys:String>
+    <sys:String x:Key="ProcessingTimeRemaining">Vergangen {0} · Noch etwa {1}</sys:String>
+    <sys:String x:Key="ProcessingEstimatingTime">Vergangen {0} · Restzeit wird berechnet …</sys:String>
+    <sys:String x:Key="LoginAdaptRetryEncoding">Versuchen RF {0} unter 50 MB zu bleiben ...</sys:String>
+    <sys:String x:Key="LoginAdaptWrittenSize">Schriftlich {0:0.0} / {1:0} MB</sys:String>
+    <sys:String x:Key="LoginAdaptSampling">Analyse bei RF {0} · Probe {1} von {2}...</sys:String>
+    <sys:String x:Key="LoginAdaptEncodingWithEstimate">Komprimierung mit RF {0} · Geschätzte Größe {1}</sys:String>
+    <sys:String x:Key="PlayniteImportAction">In Playnite importieren</sys:String>
+    <sys:String x:Key="PlayniteImportChooseExecutable">Wählen Sie die ausführbare Playnite</sys:String>
+    <sys:String x:Key="PlayniteImportExecutableFilter">Playnite Desktop (Playnite.DesktopApp.exe)|Playnite.DesktopApp.exe</sys:String>
+    <sys:String x:Key="PlayniteImportInvalidExecutable">Wählen Sie Playnite.DesktopApp.exe in Ihrer Playnite Installation.</sys:String>
+    <sys:String x:Key="PlayniteImportWaiting">Warte auf den Import durch Aniki Helper …</sys:String>
+    <sys:String x:Key="PlayniteImportSucceeded">Das Paket ist in der entsprechenden Bibliothek von Aniki Helper verfügbar. Sie können es dort anwenden.</sys:String>
+    <sys:String x:Key="PlayniteImportFailed">Das Paket konnte nicht in Playnite importiert werden.</sys:String>
+    <sys:String x:Key="PlayniteImportNoResponse">Aniki Helper hat nicht geantwortet. Prüfen Sie, ob das Plugin aktiv ist und den Import aus dem Creator unterstützt.</sys:String>
+    <sys:String x:Key="PlayniteImportStillRunning">Aniki Helper hat die Anfrage erhalten. Der Import läuft noch. Prüfen Sie die Paketbibliothek in Playnite.</sys:String>
+    <sys:String x:Key="TabSettings">Einstellungen</sys:String>
+    <sys:String x:Key="SettingsPlayniteFolder">Playnite-Ordner</sys:String>
+    <sys:String x:Key="SettingsPlayniteHint">Der Creator verwendet diesen Ordner, um Pakete in Playnite zu importieren.</sys:String>
+    <sys:String x:Key="SettingsPlayniteBrowse">Ordner auswählen</sys:String>
+    <sys:String x:Key="SettingsPlayniteReset">Automatisch erkennen</sys:String>
+    <sys:String x:Key="SettingsPlayniteDetected">Installation automatisch erkannt.</sys:String>
+    <sys:String x:Key="SettingsPlayniteCustom">Ordner manuell ausgewählt.</sys:String>
+    <sys:String x:Key="SettingsPlayniteMissing">Playnite wurde nicht gefunden. Wählen Sie den Installationsordner aus.</sys:String>
+    <sys:String x:Key="SettingsPlayniteInvalidFolder">Dieser Ordner muss Playnite.DesktopApp.exe enthalten.</sys:String>
+    <sys:String x:Key="LoginThemeTestAction">Im Theme testen</sys:String>
+    <sys:String x:Key="LoginThemeTestStarting">Eröffnung des Login-Tests in Playnite...</sys:String>
+    <sys:String x:Key="LoginThemeTestPlaying">Das Testvideo ist in Playnite geöffnet.</sys:String>
+    <sys:String x:Key="LoginThemeTestFullscreenMissing">Playnite.FullscreenApp.exe konnte nicht im ausgewählten Ordner Playnite gefunden werden.</sys:String>
+    <sys:String x:Key="LoginThemeTestClosePlaynite">Beenden Sie Playnite vollständig und starten Sie den Test erneut, um eine dedizierte Sitzung zu öffnen.</sys:String>
+    <sys:String x:Key="LoginThemeTestNoResponse">Playnite hat den Teststart nicht bestätigt. Prüfen Sie, ob Aniki Helper diesen Modus unterstützt.</sys:String>
+    <sys:String x:Key="LoginThemeTestUnavailable">Das Testvideo konnte nicht abgespielt werden. Überprüfen Sie, ob Aniki ReMake im Vollbild aktiv ist und der Anmeldebildschirm aktiviert ist.</sys:String>
+    <sys:String x:Key="PackThemeTestStarting">Vorbereitung des Tests in Playnite...</sys:String>
+    <sys:String x:Key="PackThemeTestPlaying">Die Packungsvorschau ist in Playnite aktiv.</sys:String>
+    <sys:String x:Key="PackThemeTestUnavailable">Die Testpackung konnte nicht angezeigt werden. Überprüfen Sie, ob Aniki ReMake in Fullscreen aktiv ist.</sys:String>
+    <sys:String x:Key="PackThemeTestInvalidEntry">Die Packdatei {0} ist leer, dupliziert, unvollständig oder zu groß zum Testen.</sys:String>
+    <sys:String x:Key="UpdateTitle">Creator Update</sys:String>
+    <sys:String x:Key="UpdateLater">Später</sys:String>
+    <sys:String x:Key="UpdateDownloading">Herunterladen der Version {0} im Hintergrund...</sys:String>
+    <sys:String x:Key="UpdateReady">Version {0} ist bereit zur Installation.</sys:String>
+    <sys:String x:Key="UpdateRestart">Neustarten des Updates</sys:String>
+    <sys:String x:Key="UpdateRetry">Wiederholen</sys:String>
+    <sys:String x:Key="UpdateDownloadFailed">Die Version {0} konnte nicht heruntergeladen werden.</sys:String>
+    <sys:String x:Key="UpdateDownloadPortable">Laden Sie das portable ZIP herunter</sys:String>
+    <sys:String x:Key="UpdateOpenRelease">Release auf GitHub ansehen</sys:String>
+    <sys:String x:Key="UpdateSaveProjects">Speichern Sie Ihre offenen Projekte, bevor Sie das Update neu starten, um es anzuwenden.</sys:String>
+    <sys:String x:Key="UpdateApplyFailed">Das Update konnte nicht gestartet werden. Sie können es erneut vom Banner aus versuchen.</sys:String>
+    <sys:String x:Key="UpdateSeeBanner">Ein Update ist verfügbar. Seht das Banner an der Spitze des Creators.</sys:String>
+    <sys:String x:Key="SettingsAppearance">Darstellung</sys:String>
+    <sys:String x:Key="SettingsAppearanceHint">Wählen Sie ein Farbschema. „System“ übernimmt die Windows-Einstellung.</sys:String>
+    <sys:String x:Key="SettingsAppearanceSystem">System</sys:String>
+    <sys:String x:Key="SettingsAppearanceLight">Hell</sys:String>
+    <sys:String x:Key="SettingsAppearanceDark">Dunkel</sys:String>
+    <sys:String x:Key="SettingsStartup">Beim Start</sys:String>
+    <sys:String x:Key="SettingsStartMaximized">Creator maximiert starten</sys:String>
+    <sys:String x:Key="SettingsStartupUpdates">Überprüfen Sie auf Updates</sys:String>
+    <sys:String x:Key="HomeConfigurePlaynite">Playnite einrichten</sys:String>
+    <sys:String x:Key="HomePlayniteReady">Playnite ist bereit</sys:String>
+    <sys:String x:Key="HomePlayniteSetup">Playnite einrichten</sys:String>
+    <sys:String x:Key="HomePlayniteSetupHint">Wählen Sie Ihre Playnite-Installation aus, um Pakete zu importieren und im Theme zu testen.</sys:String>
+    <sys:String x:Key="SettingsLanguage">Sprache des Creators</sys:String>
+    <sys:String x:Key="SettingsLanguageRestart">Starten Sie den Creator neu, um die ausgewählte Sprache zu übernehmen.</sys:String>
+    <sys:String x:Key="SettingsShowRecentProjects">Letzte Projekte auf der Startseite anzeigen</sys:String>
+    <sys:String x:Key="ProjectSaveOfferTitle">Projekt ebenfalls speichern?</sys:String>
+    <sys:String x:Key="ProjectSaveOfferMessage">Dieses Projekt wurde noch nie gespeichert. Lege eine Projektdatei neben die ZIP-Datei, damit du dieses Paket später aktualisieren kannst, ohne von vorn zu beginnen.\n\nDatei: {0}\nOrdner: {1}</sys:String>
+    <sys:String x:Key="ProjectSaveOfferDontAsk">Nicht mehr fragen</sys:String>
+    <sys:String x:Key="ProjectSaveOfferSkip">Nicht jetzt</sys:String>
+    <sys:String x:Key="ProjectSaveOfferSave">Projekt speichern</sys:String>
+    <sys:String x:Key="SettingsOfferProjectSave">Nach einem Export oder Community-Teilen anbieten, das Projekt zu speichern</sys:String>
+    <sys:String x:Key="SettingsExports">ZIP-Exporte</sys:String>
+    <sys:String x:Key="SettingsExportHint">Dieser Ordner wird beim Export eines ZIP-Pakets vorgeschlagen.</sys:String>
+    <sys:String x:Key="SettingsExportSystem">Von Windows ausgewählter Ordner</sys:String>
+    <sys:String x:Key="SettingsExportReset">Automatischen Speicherort wiederherstellen</sys:String>
+    <sys:String x:Key="SettingsUpdateAtStartup">Beim Start nach Updates suchen</sys:String>
+    <sys:String x:Key="SettingsRememberWindowPlacement">Fenstergröße und Position merken</sys:String>
+    <sys:String x:Key="CreatorMoreTabs">Mehr</sys:String>
+    <sys:String x:Key="SupportCreatorHelperRequirement">Der direkte Import in Playnite und der Test im Theme erfordern Aniki Helper 2.0.7 oder neuer.</sys:String>
+    <sys:String x:Key="SceneHome0">Akkus</sys:String>
+    <sys:String x:Key="SceneHome1">Kein Controller verbunden</sys:String>
+    <sys:String x:Key="SceneHome2">Letzte Benachrichtigung</sys:String>
+    <sys:String x:Key="SceneHome3">Speicher</sys:String>
+    <sys:String x:Key="SceneHome4">Gerade jetzt</sys:String>
+    <sys:String x:Key="SceneHome5">{0} spielt {1}</sys:String>
+    <sys:String x:Key="SceneHome6">Wunschlisten-Angebot</sys:String>
+    <sys:String x:Key="SceneHome7">{0} aus deiner Wunschliste ist jetzt im Angebot ({1}).</sys:String>
+    <sys:String x:Key="SceneHome8">Benachrichtigungscenter</sys:String>
+    <sys:String x:Key="SceneHome9">Schnellstart</sys:String>
+    <sys:String x:Key="SceneHome10">Halten</sys:String>
+    <sys:String x:Key="SceneHome11">Menü</sys:String>
+    <sys:String x:Key="SceneHome12">Auswählen</sys:String>
+    <sys:String x:Key="SceneHome13">Bereich wechseln</sys:String>
+    <sys:String x:Key="SceneHome14">Startseite bearbeiten</sys:String>
+    <sys:String x:Key="SceneMenu0">Audio</sys:String>
+    <sys:String x:Key="SceneMenu1">Sperrbildschirm</sys:String>
+    <sys:String x:Key="SceneMenu2">Schnellzugriff</sys:String>
+    <sys:String x:Key="SceneMenu3">Entdecken-Seite</sys:String>
+    <sys:String x:Key="SceneMenu4">Aufnahmengalerie</sys:String>
+    <sys:String x:Key="SceneMenu5">Aniki-Webbrowser</sys:String>
+    <sys:String x:Key="SceneMenu6">Theme-Shop</sys:String>
+    <sys:String x:Key="SceneMenu7">Erweiterungs-Suite</sys:String>
+    <sys:String x:Key="SceneMenu8">Zurück</sys:String>
+    <sys:String x:Key="SceneMenu9">Playnite neu starten?</sys:String>
+    <sys:String x:Key="SceneMenu10">Playnite muss neu gestartet werden, um die neuen Einstellungen anzuwenden. Jetzt neu starten?\n\nEin Neustart bricht alle laufenden Aufgaben (Downloads) ab.</sys:String>
+    <sys:String x:Key="SceneMenu11">Ja</sys:String>
+    <sys:String x:Key="SceneMenu12">Nein</sys:String>
+    <sys:String x:Key="SceneProfile0">Level</sys:String>
+    <sys:String x:Key="SceneProfile1">Nächstes Level</sys:String>
+    <sys:String x:Key="SceneProfile2">Nachmittagsspieler</sys:String>
+    <sys:String x:Key="SceneProfile3">Spielzeit</sys:String>
+    <sys:String x:Key="SceneProfile4">Dein Jahr</sys:String>
+    <sys:String x:Key="SceneProfile5">Fortschritt</sys:String>
+    <sys:String x:Key="SceneProfile6">Zu spielen</sys:String>
+    <sys:String x:Key="SceneProfile7">Zuletzt gespielt</sys:String>
+    <sys:String x:Key="SceneProfile8">vor 2 Tagen  ·  5 Std. 21 Min.</sys:String>
+    <sys:String x:Key="SceneProfile9">NEUESTER ERFOLG</sys:String>
+    <sys:String x:Key="SceneProfile10">Top 3 des Jahres</sys:String>
+    <sys:String x:Key="SceneProfile11">nach Spielzeit</sys:String>
+    <sys:String x:Key="SceneProfile12">Spielerprofil</sys:String>
+    <sys:String x:Key="SceneProfile13">Dein Zeitfenster</sys:String>
+    <sys:String x:Key="SceneProfile14">Sonntag, 12 – 15 Uhr</sys:String>
+    <sys:String x:Key="SceneProfile15">Aktive Tage</sys:String>
+    <sys:String x:Key="SceneProfile16">Dieses Jahr gespielt</sys:String>
+    <sys:String x:Key="SceneSettings0">Start</sys:String>
+    <sys:String x:Key="SceneSettings1">Im Spiel</sys:String>
+    <sys:String x:Key="SceneSettings2">Audio und Video</sys:String>
+    <sys:String x:Key="SceneSettings3">Standard-Avatar</sys:String>
+    <sys:String x:Key="SceneSettings4">Bildschirmschoner</sys:String>
+    <sys:String x:Key="SceneSettings5">Aniki ScreenSaver aktivieren</sys:String>
+    <sys:String x:Key="SceneSettings6">Start nach Inaktivität</sys:String>
+    <sys:String x:Key="SceneSettings7">Spielquelle</sys:String>
+    <sys:String x:Key="SceneSettings8">Spiel wechseln alle</sys:String>
+    <sys:String x:Key="SceneSettings9">Inhalt / Suche</sys:String>
+    <sys:String x:Key="SceneGames0">Details</sys:String>
+    <sys:String x:Key="SceneGames1">Gespielt am {0}</sys:String>
+    <sys:String x:Key="SceneMyGamesStrip">Meine Spiele · Horizontal</sys:String>
+    <sys:String x:Key="SceneInLibrary">In deiner Bibliothek</sys:String>
+    <sys:String x:Key="ScenePacks">Community-Packs</sys:String>
+    <sys:String x:Key="ScenePacksNew">Neu</sys:String>
+    <sys:String x:Key="ScenePacksNewTag">NEU</sys:String>
+    <sys:String x:Key="ScenePacksNewest">Neueste</sys:String>
+    <sys:String x:Key="ExpertMainColor">Hauptfarbe</sys:String>
+    <sys:String x:Key="ExpertPills">Pillen</sys:String>
+    <sys:String x:Key="ExpertPillBackground">Pillen · Hintergrund</sys:String>
+    <sys:String x:Key="ExpertPillText">Pillen · Text und Kontur</sys:String>
+    <sys:String x:Key="ExpertUsagePillBackground">Hintergrund der kleinen Zähler in der oberen Leiste (Social, Benachrichtigungen) und der Etiketten auf Community-Packs (Downloads, Likes, NEU, installiert …). Sonst nutzt ihn nichts im Theme.</sys:String>
+    <sys:String x:Key="ExpertUsagePillText">Text und Kontur derselben Pillen: Zähler der oberen Leiste und Etiketten der Community-Packs. Wähle eine Farbe, die auf dem Pillen-Hintergrund gut lesbar ist.</sys:String>
+    <sys:String x:Key="ExpertCardLight">Karten · Lichtreflex</sys:String>
+    <sys:String x:Key="ExpertUsageCardLight">Licht, das über die ausgewählte Karte oder das Cover zieht. Aktiv, wenn „Lichtreflex der Auswahl“ eingeschaltet ist. Die Deckkraft bestimmt die Stärke: niedrig halten, damit das Bild erkennbar bleibt. Die Liste zeigt die volle Farbe, die Vorschau das Licht auf halbem Weg.</sys:String>
+    <sys:String x:Key="ColorPreviewImpact_ActiveButtonText">Text des fokussierten Buttons. Automatisch: Schwarz oder Weiß, je nachdem, was besser lesbar ist.</sys:String>
+    <sys:String x:Key="ColorStudioFixedHint">Die anderen Farben dieses Projekts sind fest: Sie behalten ihre gespeicherten Werte.</sys:String>
+    <sys:String x:Key="ColorStudioFixedFollow">Automatisch folgen lassen</sys:String>
+</ResourceDictionary>

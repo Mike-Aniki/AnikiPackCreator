@@ -1,4 +1,4 @@
-﻿using AnikiVisualPackCreator.Models;
+using AnikiVisualPackCreator.Models;
 using Loc = AnikiVisualPackCreator.Localization.LocalizationService;
 using System.IO.Compression;
 using System.Text.Json;
@@ -72,6 +72,7 @@ public static class PackArchiveInspectorService
             PackArchiveKind.Login => "loginpack.json",
             PackArchiveKind.Sound => "soundpack.json",
             PackArchiveKind.Color => "colorpack.json",
+            PackArchiveKind.Complete => "completepack.json",
             _ => throw new ArgumentOutOfRangeException(nameof(kind))
         };
     }
@@ -96,6 +97,7 @@ public static class PackArchiveInspectorService
             PackArchiveKind.Login => "loginPack",
             PackArchiveKind.Sound => "soundPack",
             PackArchiveKind.Color => "colorPack",
+            PackArchiveKind.Complete => "completePack",
             _ => string.Empty
         };
     }
@@ -108,6 +110,7 @@ public static class PackArchiveInspectorService
             PackArchiveKind.Login => Loc.Get("CompleteLoginPack"),
             PackArchiveKind.Sound => Loc.Get("CompleteSoundPack"),
             PackArchiveKind.Color => Loc.Get("CompleteColorPack"),
+            PackArchiveKind.Complete => Loc.Get("TabCompletePack"),
             _ => kind.ToString()
         };
     }
@@ -132,5 +135,50 @@ public static class PackArchiveInspectorService
         }
 
         return property.GetString()?.Trim() ?? string.Empty;
+    }
+
+    public static PackArchiveInfo ValidateForComplete(string zipPath, PackArchiveKind expectedKind)
+    {
+        var info = Inspect(zipPath, expectedKind);
+        if (string.IsNullOrWhiteSpace(info.Author))
+        {
+            throw new InvalidDataException(Loc.Get("ValidationAuthorRequired"));
+        }
+
+        CommunityPreviewService.ValidateEmbeddedPreview(zipPath, required: true);
+
+        using var archive = ZipFile.OpenRead(zipPath);
+        switch (expectedKind)
+        {
+            case PackArchiveKind.Visual:
+                foreach (var definition in VisualPackAssetDefinition.All.Where(definition => !definition.Optional))
+                {
+                    RequireEntry(archive, definition.FileName);
+                }
+                break;
+            case PackArchiveKind.Login:
+                RequireEntry(archive, "Login.mp4");
+                break;
+            case PackArchiveKind.Sound:
+                var hasAudio = archive.Entries.Any(entry =>
+                    entry.FullName.StartsWith("audio/", StringComparison.OrdinalIgnoreCase) &&
+                    !string.IsNullOrWhiteSpace(entry.Name));
+                if (!hasAudio)
+                {
+                    throw new InvalidDataException(Loc.Get("CompleteValidationEmptyChildPack"));
+                }
+                break;
+            case PackArchiveKind.Color:
+                RequireEntry(archive, "colors.xaml");
+                break;
+        }
+
+        return info;
+    }
+
+    private static void RequireEntry(ZipArchive archive, string entryName)
+    {
+        if (archive.Entries.All(entry => !string.Equals(entry.FullName, entryName, StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidDataException(Loc.Format("ServiceGeneratedZipMissingFile", entryName));
     }
 }

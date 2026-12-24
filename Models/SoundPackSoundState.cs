@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
 using Loc = AnikiVisualPackCreator.Localization.LocalizationService;
@@ -8,6 +8,34 @@ namespace AnikiVisualPackCreator.Models;
 public sealed class SoundPackSoundState : INotifyPropertyChanged
 {
     private string? sourcePath;
+    private string sourceDurationText = string.Empty;
+    private bool isPlaying;
+    private bool isOriginalPlaying;
+    private bool isCustomPlaying;
+
+    public bool IsOriginalPlaying
+    {
+        get => isOriginalPlaying;
+        set => SetField(ref isOriginalPlaying, value);
+    }
+
+    public bool IsCustomPlaying
+    {
+        get => isCustomPlaying;
+        set => SetField(ref isCustomPlaying, value);
+    }
+
+    public bool IsPlaying
+    {
+        get => isPlaying;
+        set => SetField(ref isPlaying, value);
+    }
+
+    public string SourceDurationText
+    {
+        get => sourceDurationText;
+        set => SetField(ref sourceDurationText, value);
+    }
 
     public SoundPackSoundState(SoundPackSoundDefinition definition)
     {
@@ -18,6 +46,9 @@ public sealed class SoundPackSoundState : INotifyPropertyChanged
     public string Key => Definition.Key;
     public string TargetPath => Definition.TargetPath;
     public string DisplayName => Definition.DisplayName;
+    public string Description => Definition.Description;
+    public bool CanCustomize => Key != "warning";
+    public string AssignmentText => IsReady ? SourceFileName : Loc.Get("AudioDefault");
     public string SectionName => Definition.SectionName;
     public string CategoryName => Definition.CategoryName;
     public string ContextName => string.IsNullOrWhiteSpace(CategoryName) ? SectionName : CategoryName;
@@ -34,10 +65,12 @@ public sealed class SoundPackSoundState : INotifyPropertyChanged
         {
             if (SetField(ref sourcePath, value))
             {
+                SourceDurationText = string.Empty;
                 OnPropertyChanged(nameof(IsReady));
                 OnPropertyChanged(nameof(StatusText));
                 OnPropertyChanged(nameof(SourceFileName));
                 OnPropertyChanged(nameof(SourceInfoText));
+                OnPropertyChanged(nameof(AssignmentText));
             }
         }
     }
@@ -92,14 +125,14 @@ public sealed class SoundPackSoundState : INotifyPropertyChanged
     {
         if (bytes < 1024)
         {
-            return $"{bytes} B";
+            return $"{bytes} {(AnikiVisualPackCreator.Localization.LocalizationService.ActiveLanguage == "fr" ? "o" : "B")}";
         }
 
         if (bytes < 1024L * 1024L)
         {
-            return $"{bytes / 1024d:0.0} KB";
+            return $"{bytes / 1024d:0.0} {(AnikiVisualPackCreator.Localization.LocalizationService.ActiveLanguage == "fr" ? "Ko" : "KB")}";
         }
 
-        return $"{bytes / (1024d * 1024d):0.0} MB";
+        return $"{bytes / (1024d * 1024d):0.0} {(AnikiVisualPackCreator.Localization.LocalizationService.ActiveLanguage == "fr" ? "Mo" : "MB")}";
     }
 }

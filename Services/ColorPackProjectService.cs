@@ -16,7 +16,15 @@ public static class ColorPackProjectService
             Directory.CreateDirectory(directory);
         }
 
-        File.WriteAllText(path, JsonSerializer.Serialize(document, JsonOptions));
+        document.ExpertOverrides = RetiredColorResources.Filter(document.ExpertOverrides);
+        var originalPreviewPath = document.CommunityPreviewPath;
+        try
+        {
+            document.CommunityPreviewPath = MakePortablePath(Path.GetDirectoryName(Path.GetFullPath(path))!,
+                VisualPackClipboardImages.CopyToProject(path, originalPreviewPath));
+            File.WriteAllText(path, JsonSerializer.Serialize(document, JsonOptions));
+        }
+        finally { document.CommunityPreviewPath = originalPreviewPath; }
     }
 
     public static ColorPackProjectDocument Load(string path)
@@ -29,7 +37,9 @@ public static class ColorPackProjectService
             throw new InvalidDataException(Loc.Format("ServiceUnsupportedFormatVersion", document.FormatVersion));
         }
 
-        document.ExpertOverrides ??= new();
+        document.ExpertOverrides = RetiredColorResources.Filter(document.ExpertOverrides);
+        if (!string.IsNullOrWhiteSpace(document.CommunityPreviewPath) && !Path.IsPathRooted(document.CommunityPreviewPath))
+            document.CommunityPreviewPath = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, document.CommunityPreviewPath));
         document.PackId ??= string.Empty;
         document.PackName ??= string.Empty;
         document.Author ??= string.Empty;
@@ -48,6 +58,9 @@ public static class ColorPackProjectService
         var legacyAccent = ColorPackGeneratorService.GetLegacyAccentColor(document.PrimaryAccent);
         document.Badges = NormalizeOrFallback(document.Badges, legacyAccent);
         document.ActiveButtons = NormalizeOrFallback(document.ActiveButtons, legacyAccent);
+        document.ActiveButtonText = string.IsNullOrWhiteSpace(document.ActiveButtonText)
+            ? string.Empty
+            : ColorPackGeneratorService.NormalizeMasterColor(document.ActiveButtonText);
         document.OutgoingMessages = NormalizeOrFallback(document.OutgoingMessages, legacyAccent);
 
         document.SecondaryAccent = NormalizeOrDefault(document.SecondaryAccent, ColorPackPalette.DefaultSecondaryAccent);
@@ -70,6 +83,9 @@ public static class ColorPackProjectService
 
         document.HighlightText = NormalizeOrFallback(document.HighlightText, document.PrimaryText);
 
+        document.ExtraColors = ExtraPaletteColors.Clean(document.ExtraColors);
+        document.AutomaticColors = (document.AutomaticColors ?? new()).Where(AutomaticPalette.Supports).Distinct().ToList();
+
         return document;
     }
 
@@ -83,5 +99,11 @@ public static class ColorPackProjectService
     {
         return ColorPackGeneratorService.NormalizeMasterColor(
             string.IsNullOrWhiteSpace(value) ? fallback : value);
+    }
+
+    private static string? MakePortablePath(string projectDirectory, string? sourcePath)
+    {
+        if (string.IsNullOrWhiteSpace(sourcePath)) return null;
+        return Path.IsPathRooted(sourcePath) ? Path.GetRelativePath(projectDirectory, sourcePath) : sourcePath;
     }
 }

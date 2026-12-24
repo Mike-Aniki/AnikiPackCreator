@@ -45,16 +45,16 @@ Choose an editor on Home, customize your content and save your project. When you
 
 - Add images by dropping files into the editor or copying an image and pasting it with `Ctrl+V`.
 - Reposition, zoom or flip each image. View it on its own or inside a reference scene from Aniki ReMake.
-- Apply the same image to selected views or use it to fill empty slots. The verification gallery shows what is ready across **11 required and 5 optional views**.
+- Apply the same image to selected views or use it to fill empty slots. The verification gallery shows what is ready across **16 views**.
 - The editor shows the source and output dimensions and warns when an image will be enlarged.
 
 | Special image | Export size |
 | --- | --- |
 | Settings background | 1920 × 1080 px |
-| Login profile banner | 550 × 200 px |
-| Home profile card (optional) | 1100 × 300 px |
+| Login profile banner | 1180 × 370 px |
+| Home profile card | 1100 × 300 px |
 
-Compatible versions of Aniki Helper still accept older 857 × 238 login banners. The theme can use the StatView fallback for packs without a dedicated Home profile card.
+Compatible versions of Aniki Helper still accept older 550 × 200 and 857 × 238 login banners. New 1180 × 370 banners need the Aniki Helper version released with Aniki ReMake 4 or later. The theme can use the StatView fallback for packs without a dedicated Home profile card.
 
 ### Sound Packs
 
@@ -113,12 +113,3 @@ The **Support** tab includes guides for creating, installing, sharing and updati
 
 Developed by Mike Aniki. Thanks to Ammz for the preview UI assets. Aniki Pack Creator is an independent application for Aniki ReMake.
 
-## Build a Windows release
-
-Build on Windows with the .NET 8 SDK and the [FFmpeg build inputs](Tools/README.txt). From the repository root, run:
-
-```powershell
-.\Build-WindowsRelease.ps1 -Version 3.0.2
-```
-
-The installer, portable ZIP and Velopack update files are generated in `publish/releases/3.0.2`. For GitHub releases with automatic updates, include the full `.nupkg` package and its matching `releases.win.json` alongside the installer and portable ZIP. The Windows build workflow also produces a release artifact.

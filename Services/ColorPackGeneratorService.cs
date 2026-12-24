@@ -38,7 +38,7 @@ public static class ColorPackGeneratorService
 
     private static readonly HashSet<string> SecondaryAccentKeys = new(StringComparer.OrdinalIgnoreCase)
     {
-        "HltbAlt", "AccentCardStat", "AccentCardNews"
+        "HltbAlt", "AccentCardStat"
     };
 
     private static readonly HashSet<string> FocusKeys = new(StringComparer.OrdinalIgnoreCase)
@@ -46,9 +46,7 @@ public static class ColorPackGeneratorService
         "GlowFocusColor", "SelectionLightColor",
         "GameFocus_Left", "GameFocus_Right", "GameFocus_AnimatedContrast",
         "ButtonBackgroundFocus_Stop0", "ButtonBackgroundFocus_Stop1", "ButtonBackgroundFocus_Stop2", "ButtonBackgroundFocus_Stop3",
-        "FocusFriendsCardBackground", "FocusFriendsCardBorder_Left", "FocusFriendsCardBorder_Right",
-        "FocusBorderListNews_Left", "FocusBorderListNews_Right",
-        "FocusCardNewsBorder_Left", "FocusCardNewsBorder_Right", "FocusCardNewsBackground",
+        "FocusFriendsCardBorder_Left", "FocusFriendsCardBorder_Right",
         "FocusSuccessCardBorder_Left", "FocusSuccessCardBorder_Right", "FocusSuccessCardBackground"
     };
 
@@ -90,7 +88,8 @@ public static class ColorPackGeneratorService
     private static readonly HashSet<string> HighlightTextKeys = new(StringComparer.OrdinalIgnoreCase)
     {
         "TextHighlight", "TextHighlightStatView", "TextHighlightNewsView",
-        "TextHubPercentAchievement", "TextHubBannerCardTitle", "TextHubSuggestedGameBanner"
+        "TextHubPercentAchievement", "TextHubBannerCardTitle", "TextHubSuggestedGameBanner",
+        "TextOnMediaHighlight"
     };
 
     private static readonly HashSet<string> PrimaryTextKeys = new(StringComparer.OrdinalIgnoreCase)
@@ -99,13 +98,15 @@ public static class ColorPackGeneratorService
         "ButtonIconColorLight", "ButtonIconColorDark",
         "TextHub", "TextHubNameAchievement", "TextHubBannerCardBottom",
         "TextTitleStatView",
-        "SuccessMainTextColorCard", "SuccessMainTextColorBadge"
+        "SuccessMainTextColorCard", "SuccessMainTextColorBadge",
+        "TextOnMedia", "TextOnMediaIcon"
     };
 
     private static readonly HashSet<string> SecondaryTextKeys = new(StringComparer.OrdinalIgnoreCase)
     {
         "TextSecondaryColor", "TextDetail", "TextAltDetail",
-        "TextHubGameAchievement", "TextHubDateAchievement", "TextColorNewsDesc"
+        "TextHubGameAchievement", "TextHubDateAchievement", "TextColorNewsDesc",
+        "TextOnMediaSecondary", "TextOnMediaDetail", "TextOnMediaAltDetail"
     };
 
     private static readonly HashSet<string> GeneralBorderKeys = new(StringComparer.OrdinalIgnoreCase)
@@ -116,8 +117,7 @@ public static class ColorPackGeneratorService
         "SeparatorTopBar_Left", "SeparatorTopBar_Mid", "SeparatorTopBar_Right",
         "ListBorder_Left", "ListBorder_Right", "ListDetailsBorder_Left", "ListDetailsBorder_Right",
         "HubCardBottomBorder", "HubCardBorder", "HubBannerBorder", "HubAchievementsBorder", "HubAchievementsIconBorder",
-        "FriendsBannerBorder_Left", "FriendsBannerBorder_Right", "FriendsCardBorder", "FriendsCardBorderOffline",
-        "BorderListNews", "CardNewsBorder",
+        "FriendsBannerBorder_Left", "FriendsBannerBorder_Right", "FriendsCardBorder",
         "SuccessBannerBorder_Left", "SuccessBannerBorder_Right", "SeparatorSuccess",
         "GlassInnerLine_Left", "GlassInnerLine_Right", "BadgeStatusFriends"
     };
@@ -125,13 +125,13 @@ public static class ColorPackGeneratorService
     private static readonly HashSet<string> CardSurfaceKeys = new(StringComparer.OrdinalIgnoreCase)
     {
         "OverlayMenu_Top", "OverlayMenu_Mid", "OverlayMenu_Bottom",
-        "BackgroundAH", "BackgroundAHDark", "CardStat", "BackgroundItemEndPoint",
+        "CardStat", "BackgroundItemEndPoint",
         "ListBackground", "ListDetailsBackground",
         "HubCardBottomBackground", "HubButtonBackgroundNoFocus", "HubBannerBackground",
         "HubSuggestedGameBannerBackground", "HubAchievementsBackground", "HubCardMaskImage", "HubAchievementsIconBackground",
         "CardStatBackground", "BannerStatsBackground",
         "FriendsBannerBackground", "FriendsCardBackground", "FriendsCardBackgroundOffline",
-        "BackgroundListNews", "CardNewsBackground", "TabNewsBackgroundSelected", "TabNewsBackgroundFocus",
+        "TabNewsBackgroundSelected", "TabNewsBackgroundFocus",
         "SuccessBannerBackground", "SuccessCardTopOverlay", "SuccessCardBottomOverlay",
         "SuccessDetailsCardTop", "SuccessDetailsCardBottom", "SuccessFriendsBackground"
     };
@@ -152,13 +152,17 @@ public static class ColorPackGeneratorService
 
             return match.Groups["prefix"].Value + ToArgbHex(transformed) + match.Groups["suffix"].Value;
         });
+        var activeButtonText = NormalizeMasterColor(
+            string.IsNullOrWhiteSpace(palette.ActiveButtonText) ? palette.PrimaryText : palette.ActiveButtonText);
         var semanticResources =
             $"    <SolidColorBrush x:Key=\"BadgeBackgroundBrush\" Color=\"{palette.Badges}\" />\n" +
             $"    <SolidColorBrush x:Key=\"ActiveButtonBackgroundBrush\" Color=\"{palette.ActiveButtons}\" />\n" +
+            $"    <SolidColorBrush x:Key=\"ActiveButtonForegroundBrush\" Color=\"{activeButtonText}\" />\n" +
             $"    <SolidColorBrush x:Key=\"OutgoingMessageBackgroundBrush\" Color=\"{palette.OutgoingMessages}\" />\n" +
             $"    <SolidColorBrush x:Key=\"SocialVoiceVolumeBrush\" Color=\"{{DynamicResource ProgressLight}}\" />\n" +
             $"    <SolidColorBrush x:Key=\"SocialVoiceBorderBrush\" Color=\"{palette.Border}\" />\n";
-        return ExpertColorService.Apply(generated.Replace("</ResourceDictionary>", semanticResources + "</ResourceDictionary>"), palette.ExpertOverrides);
+        var complete = generated.Replace("</ResourceDictionary>", semanticResources + "</ResourceDictionary>");
+        return ExpertColorService.Apply(ExtraPaletteColors.Apply(complete, palette.ExtraColors), palette.ExpertOverrides);
     }
 
     public static int CountTemplateColors()

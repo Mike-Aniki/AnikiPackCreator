@@ -10,3 +10,4 @@ publish/
 *.acpc
 *.alpc
 *.acmp
+*_wpftmp.csproj

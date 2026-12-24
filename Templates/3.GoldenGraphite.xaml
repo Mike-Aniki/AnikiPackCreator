@@ -6,12 +6,10 @@
 
     <!-- Old Resource -->
     <Color x:Key="BorderBrushAH">#33E2C15A</Color>
-    <Color x:Key="BackgroundAH">#331A1D22</Color>
     <Color x:Key="CardStat">#FF21242A</Color>
     <Color x:Key="CardBorder">#FF13161A</Color>
-    <Color x:Key="BackgroundAHDark">#FF13161A</Color>
     <Color x:Key="ColorBottomBarOtherView">#FF161A20</Color>
-    <Color x:Key="Accent">#FF21242A</Color>
+    <Color x:Key="Accent">#FFE2C15A</Color>
     <Color x:Key="GlyphColor">#FFE2C15A</Color>
     <Color x:Key="GlowFocusColor">#FFFFCC66</Color>
     <Color x:Key="SelectionLightColor">#FFFFF0C8</Color>
@@ -172,10 +170,8 @@
     <Color x:Key="FriendsCardBackground">#161A1D22</Color>
     <Color x:Key="FriendsCardBorder">#1AFFFFFF</Color>
 
-    <Color x:Key="FriendsCardBorderOffline">#12000000</Color>
     <Color x:Key="FriendsCardBackgroundOffline">#0A000000</Color>
 
-    <Color x:Key="FocusFriendsCardBackground">#66FFF0C8</Color>
     <Color x:Key="FocusFriendsCardBorder_Left">#FFFFF0C8</Color>
     <Color x:Key="FocusFriendsCardBorder_Right">#66E2C15A</Color>
 
@@ -185,18 +181,8 @@
     <Color x:Key="TextHighlightNewsView">#FFFFCC66</Color>
     <Color x:Key="TextColorNewsDesc">#FFD6DAE0</Color>
 
-    <Color x:Key="BackgroundListNews">#66000000</Color>
-    <Color x:Key="BorderListNews">#1AFFFFFF</Color>
-    <Color x:Key="FocusBorderListNews_Left">#FFFFF0C8</Color>
-    <Color x:Key="FocusBorderListNews_Right">#66E2C15A</Color>
 
-    <Color x:Key="AccentCardNews">#FFFFF0C8</Color>
-    <Color x:Key="CardNewsBackground">#161A1D22</Color>
-    <Color x:Key="CardNewsBorder">#1AFFFFFF</Color>
 
-    <Color x:Key="FocusCardNewsBorder_Left">#FFFFF0C8</Color>
-    <Color x:Key="FocusCardNewsBorder_Right">#66E2C15A</Color>
-    <Color x:Key="FocusCardNewsBackground">#66FFF0C8</Color>
 
     <Color x:Key="TabNewsBackgroundSelected">#221A1D22</Color>
     <Color x:Key="TabNewsBackgroundFocus">#FF21242A</Color>
@@ -231,10 +217,6 @@
     <Color x:Key="ShadeBackground_Stop4">#80000000</Color>
     <Color x:Key="ShadeBackground_Stop5">#33000000</Color>
 
-    <Color x:Key="ShadeDetails_Stop0">#F0000000</Color>
-    <Color x:Key="ShadeDetails_Stop1">#50000000</Color>
-    <Color x:Key="ShadeDetails_Stop2">#441A1D22</Color>
-    <Color x:Key="ShadeDetails_Stop3">#00000000</Color>
 
     <Color x:Key="ShadeDetailsRemix_Stop0">#FF000000</Color>
     <Color x:Key="ShadeDetailsRemix_Stop1">#FF000000</Color>
@@ -328,11 +310,9 @@
 
     <!-- == HUB / HOME VIEW == -->
     <SolidColorBrush x:Key="HubCardBorderBrush" Color="{DynamicResource HubCardBorder}" />
-    <SolidColorBrush x:Key="HubCardBottomBackgroundBrush" Color="{DynamicResource HubCardBottomBackground}" />
     <SolidColorBrush x:Key="HubCardBottomBorderBrush" Color="{DynamicResource HubCardBottomBorder}" />
     
 
-    <SolidColorBrush x:Key="HubBannerBackgroundBrush" Color="{DynamicResource HubBannerBackground}" />
     <SolidColorBrush x:Key="HubBannerBorderBrush" Color="{DynamicResource HubBannerBorder}" />
     <SolidColorBrush x:Key="HubSuggestedGameBannerBackgroundBrush" Color="{DynamicResource HubSuggestedGameBannerBackground}" />
     <SolidColorBrush x:Key="HubAchievementsBackgroundBrush" Color="{DynamicResource HubAchievementsBackground}" />
@@ -356,8 +336,6 @@
     
     
     
-    <SolidColorBrush x:Key="FriendsCardBorderOfflineBrush" Color="{DynamicResource FriendsCardBorderOffline}" />
-    <SolidColorBrush x:Key="FocusFriendsCardBackgroundBrush" Color="{DynamicResource FocusFriendsCardBackground}" />
     <SolidColorBrush x:Key="BadgeStatusFriendsBrush" Color="{DynamicResource BadgeStatusFriends}" />
 
     <!-- == STATS VIEW == -->
@@ -370,13 +348,7 @@
 
     <!-- == NEWS VIEW == -->
     <SolidColorBrush x:Key="TextHighlightNewsViewBrush" Color="{DynamicResource TextHighlightNewsView}" />
-    <SolidColorBrush x:Key="BackgroundListNewsBrush" Color="{DynamicResource BackgroundListNews}" />
-    <SolidColorBrush x:Key="BorderListNewsBrush" Color="{DynamicResource BorderListNews}" />
 
-    <SolidColorBrush x:Key="CardNewsBackgroundBrush" Color="{DynamicResource CardNewsBackground}" />
-    <SolidColorBrush x:Key="CardNewsBorderBrush" Color="{DynamicResource CardNewsBorder}" />
-    <SolidColorBrush x:Key="FocusCardNewsBackgroundBrush" Color="{DynamicResource FocusCardNewsBackground}" />
-    <SolidColorBrush x:Key="AccentCardNewsBrush" Color="{DynamicResource AccentCardNews}" />
 
     
     
@@ -391,10 +363,8 @@
 
     <!-- == OLD BRUSH == -->
     
-    <SolidColorBrush x:Key="BackgroundAHBrush" Color="{DynamicResource BackgroundAH}" />
     
     
-    <SolidColorBrush x:Key="BackgroundAHDarkBrush" Color="{DynamicResource BackgroundAHDark}" />
     <SolidColorBrush x:Key="ColorBottomBarOtherViewBrush" Color="{DynamicResource ColorBottomBarOtherView}" />
     <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource Accent}" />
 
@@ -427,6 +397,13 @@
         <GradientStop Color="{DynamicResource OverlayMenu_Mid}" Offset="0.6"/>
         <GradientStop Color="{DynamicResource OverlayMenu_Bottom}" Offset="1"/>
     </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AnikiPillBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{DynamicResource OverlayMenu_Top}" Offset="0"/>
+        <GradientStop Color="{DynamicResource OverlayMenu_Mid}" Offset="0.6"/>
+        <GradientStop Color="{DynamicResource OverlayMenu_Bottom}" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="AnikiPillTextBrush" Color="{DynamicResource TextHighlight}" />
 
     <LinearGradientBrush x:Key="MenuBorderBrush" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Color="{DynamicResource MenuBorderPrimaryColor}" Offset="0"/>
@@ -532,15 +509,7 @@
     </LinearGradientBrush>
 
     <!-- == NEWS VIEW == -->
-    <LinearGradientBrush x:Key="FocusBorderListNews" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="{DynamicResource FocusBorderListNews_Left}" Offset="0"/>
-        <GradientStop Color="{DynamicResource FocusBorderListNews_Right}" Offset="1"/>
-    </LinearGradientBrush>
 
-    <LinearGradientBrush x:Key="FocusCardNewsBorder" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="{DynamicResource FocusCardNewsBorder_Left}" Offset="0"/>
-        <GradientStop Color="{DynamicResource FocusCardNewsBorder_Right}" Offset="1"/>
-    </LinearGradientBrush>
 
     <!-- == ACHIEVEMENTS / SUCCESS VIEW == -->
     <LinearGradientBrush x:Key="FocusSuccessCardBorder" StartPoint="0,1" EndPoint="1,0">
@@ -700,7 +669,17 @@
     
 
     <!-- TEXTE MINI (notes/descr) -->
-    
+
+    <!-- Text over artwork and video: light on every palette -->
+    <Color x:Key="TextOnMedia">#FFF5F7FA</Color>
+    <Color x:Key="TextOnMediaDetail">#FFA2A9B3</Color>
+    <Color x:Key="TextOnMediaHighlight">#FFFFF0C8</Color>
+    <Color x:Key="TextOnMediaSecondary">#FFD6DAE0</Color>
+    <Color x:Key="TextOnMediaAltDetail">#FFFFFFFF</Color>
+    <Color x:Key="TextOnMediaIcon">#FFF5F7FA</Color>
+    <SolidColorBrush x:Key="TextOnMediaBrush" Color="{DynamicResource TextOnMedia}" />
+    <SolidColorBrush x:Key="TextOnMediaDetailBrush" Color="{DynamicResource TextOnMediaDetail}" />
+    <SolidColorBrush x:Key="TextOnMediaHighlightBrush" Color="{DynamicResource TextOnMediaHighlight}" />
 
 </ResourceDictionary>
 

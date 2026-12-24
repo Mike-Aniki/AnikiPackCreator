@@ -1,0 +1,5 @@
+Discord and GitHub icons: Font Awesome Free 6.7.2, copyright 2024 Fonticons, Inc.
+https://fontawesome.com/ — CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Converted to PNG and recolored for dark UI.
+Ko-fi symbol: extracted from the supplied Aniki ReMake theme artwork (BuyKoFi_Logo.png).
+All brand marks remain the property of their respective owners.

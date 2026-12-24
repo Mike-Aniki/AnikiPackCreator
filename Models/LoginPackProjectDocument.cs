@@ -8,5 +8,6 @@ public sealed class LoginPackProjectDocument
     public string Author { get; set; } = string.Empty;
     public string Version { get; set; } = "1.0.0";
     public string Description { get; set; } = string.Empty;
+    public string? CommunityPreviewPath { get; set; }
     public string? VideoSourcePath { get; set; }
 }

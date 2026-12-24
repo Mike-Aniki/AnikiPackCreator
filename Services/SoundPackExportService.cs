@@ -8,6 +8,21 @@ namespace AnikiVisualPackCreator.Services;
 
 public static class SoundPackExportService
 {
+    internal static void WriteAudio(SoundPackSoundState sound, Stream destination)
+    {
+        ValidateAudioFile(sound);
+        var normalizedPath = AudioProcessingService.CreateNormalizedCopy(sound.SourcePath!, sound.TargetPath);
+        try
+        {
+            using var input = File.OpenRead(normalizedPath);
+            input.CopyTo(destination);
+        }
+        finally
+        {
+            AudioProcessingService.DeleteTemporaryFile(normalizedPath);
+        }
+    }
+
     public static void Export(
         string destinationZipPath,
         string packId,
@@ -15,9 +30,12 @@ public static class SoundPackExportService
         string author,
         string version,
         string description,
+        string? communityPreviewPath,
         IReadOnlyCollection<SoundPackSoundState> sounds,
         Action<int, string>? progress = null)
     {
+        PackValidationService.EnsureExportCommon(
+            PackArchiveKind.Sound, packId, packName, author, version, description, communityPreviewPath);
         var selected = sounds.Where(sound => sound.IsReady).ToList();
         if (selected.Count == 0)
         {
@@ -58,15 +76,15 @@ public static class SoundPackExportService
                     index++;
                     progress?.Invoke(index, sound.DisplayName);
 
-                    ValidateAudioFile(sound);
                     var entryPath = sound.TargetPath.Replace('\\', '/');
                     var entry = archive.CreateEntry(entryPath, CompressionLevel.Optimal);
-                    using var input = new FileStream(sound.SourcePath!, FileMode.Open, FileAccess.Read, FileShare.Read);
                     using var output = entry.Open();
-                    input.CopyTo(output);
+                    WriteAudio(sound, output);
                 }
 
                 var creatorVersion = typeof(SoundPackExportService).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+                CommunityPreviewService.AddPreviewToArchive(archive, communityPreviewPath);
+
                 var manifestEntry = archive.CreateEntry("soundpack.json", CompressionLevel.Optimal);
                 using var manifestStream = manifestEntry.Open();
                 JsonSerializer.Serialize(manifestStream, new
@@ -90,7 +108,9 @@ public static class SoundPackExportService
                 }, new JsonSerializerOptions { WriteIndented = true });
             }
 
+            ProcessingWindow.ReportFinalizing();
             ValidateGeneratedZip(temporaryZipPath, selected);
+            ProcessingWindow.CheckCancellation();
             File.Move(temporaryZipPath, destinationZipPath, true);
         }
         finally
@@ -115,13 +135,7 @@ public static class SoundPackExportService
             throw new ArgumentNullException(nameof(sound));
         }
 
-        if (sound.Format == SoundPackAudioFormat.Mp3)
-        {
-            ValidateMp3File(sound.SourcePath!);
-            return;
-        }
-
-        ValidateWaveFile(sound.SourcePath!);
+        AudioProcessingService.ValidateSource(sound.SourcePath!);
     }
 
     private static void ValidateGeneratedZip(string zipPath, IReadOnlyCollection<SoundPackSoundState> selected)

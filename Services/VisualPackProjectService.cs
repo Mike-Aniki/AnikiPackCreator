@@ -1,4 +1,4 @@
-﻿using AnikiVisualPackCreator.Models;
+using AnikiVisualPackCreator.Models;
 using Loc = AnikiVisualPackCreator.Localization.LocalizationService;
 using System.IO;
 using System.Text.Json;
@@ -19,6 +19,7 @@ public static class VisualPackProjectService
         string author,
         string version,
         string description,
+        string? communityPreviewPath,
         IEnumerable<VisualPackAssetState> assets)
     {
         var projectDirectory = Path.GetDirectoryName(projectPath) ?? Environment.CurrentDirectory;
@@ -31,10 +32,14 @@ public static class VisualPackProjectService
             Author = author?.Trim() ?? string.Empty,
             Version = string.IsNullOrWhiteSpace(version) ? "1.0.0" : version.Trim(),
             Description = description?.Trim() ?? string.Empty,
+            CommunityPreviewPath = MakePortablePath(projectDirectory,
+                VisualPackClipboardImages.CopyToProject(projectPath, communityPreviewPath)),
             Assets = assets.Select(asset => new VisualPackAssetProjectState
             {
                 FileName = asset.FileName,
-                SourcePath = MakePortablePath(projectDirectory, asset.SourcePath),
+                SourcePath = MakePortablePath(projectDirectory, VisualPackClipboardImages.CopyToProject(projectPath, asset.SourcePath)),
+                IsFinalAsset = asset.IsFinalAsset,
+                FlipHorizontal = asset.FlipHorizontal,
                 Zoom = asset.Zoom,
                 PanX = asset.PanX,
                 PanY = asset.PanY
@@ -63,6 +68,8 @@ public static class VisualPackProjectService
         document.Assets ??= [];
 
         var projectDirectory = Path.GetDirectoryName(projectPath) ?? Environment.CurrentDirectory;
+        if (!string.IsNullOrWhiteSpace(document.CommunityPreviewPath) && !Path.IsPathRooted(document.CommunityPreviewPath))
+            document.CommunityPreviewPath = Path.GetFullPath(Path.Combine(projectDirectory, document.CommunityPreviewPath));
         foreach (var asset in document.Assets)
         {
             if (!string.IsNullOrWhiteSpace(asset.SourcePath) && !Path.IsPathRooted(asset.SourcePath))

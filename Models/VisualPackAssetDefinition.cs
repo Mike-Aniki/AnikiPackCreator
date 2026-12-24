@@ -22,6 +22,7 @@ public sealed class VisualPackAssetDefinition
         PreviewOverlayResource = previewOverlayResource;
     }
 
+    // Internal only: the theme has a fallback, so a pack without this image stays valid. Not shown to the user.
     public bool Optional { get; }
     public string FileName { get; }
     public string DisplayName { get; }
@@ -29,73 +30,83 @@ public sealed class VisualPackAssetDefinition
     public int Height { get; }
     public string Description { get; }
     public string? PreviewOverlayResource { get; }
+
+    // Exact older sizes Aniki Helper still installs: a restored pack keeps its original image untouched.
+    public bool AcceptsSize(int width, int height) =>
+        (width == Width && height == Height) ||
+        (FileName.Equals("Login.jpg", StringComparison.OrdinalIgnoreCase) &&
+         ((width == 550 && height == 200) || (width == 857 && height == 238)));
+
     public string DimensionText => $"{Width} × {Height}";
 
+    // Order shown to the user: the pages as met in the theme, then menus and login
     public static IReadOnlyList<VisualPackAssetDefinition> All { get; } =
     [
-        new("MainBackground.jpg", Loc.Get("AssetMainName"), 1920, 1080, Loc.Get("AssetMainDescription")),
         new(
             "Welcome.jpg",
             Loc.Get("AssetHubName"),
             1920,
             1080,
             Loc.Get("AssetHubDescription"),
-            "Assets/PreviewOverlays/HubView.png"),
-        new(
-            "StatView.jpg",
-            Loc.Get("AssetProfileName"),
-            1920,
-            1080,
-            Loc.Get("AssetProfileDescription"),
-            "Assets/PreviewOverlays/ProfileView.png"),
-        new(
-            "FriendsView.jpg",
-            Loc.Get("AssetFriendsName"),
-            1920,
-            1080,
-            Loc.Get("AssetFriendsDescription"),
-            "Assets/PreviewOverlays/FriendsView.png"),
-        new(
-            "AchievementsView.jpg",
-            Loc.Get("AssetAchievementsName"),
-            1920,
-            1080,
-            Loc.Get("AssetAchievementsDescription"),
-            "Assets/PreviewOverlays/AchievementsView.png"),
-        new(
-            "MediaView.jpg",
-            Loc.Get("AssetCapturesName"),
-            1920,
-            1080,
-            Loc.Get("AssetCapturesDescription"),
-            "Assets/PreviewOverlays/CapturesView.png"),
+            null),
+        new("HomeProfileCard.jpg", Loc.Get("AssetHomeProfileCardName"), 1100, 300,
+            Loc.Get("AssetHomeProfileCardDescription"), null, optional: true),
+        new("MainBackground.jpg", Loc.Get("AssetMainName"), 1920, 1080, Loc.Get("AssetMainDescription")),
+        new("GameOptionsView.jpg", Loc.Get("AssetGameOptionsName"), 1920, 1080,
+            Loc.Get("AssetGameOptionsDescription"), null, optional: true),
         new(
             "StoreView.jpg",
             Loc.Get("AssetStoreName"),
             1920,
             1080,
             Loc.Get("AssetStoreDescription"),
-            "Assets/PreviewOverlays/StoreView.png"),
+            null),
+        new(
+            "FriendsView.jpg",
+            Loc.Get("AssetFriendsName"),
+            1920,
+            1080,
+            Loc.Get("AssetFriendsDescription"),
+            null),
+        new(
+            "StatView.jpg",
+            Loc.Get("AssetProfileName"),
+            1920,
+            1080,
+            Loc.Get("AssetProfileDescription"),
+            null),
+        new(
+            "AchievementsView.jpg",
+            Loc.Get("AssetAchievementsName"),
+            1920,
+            1080,
+            Loc.Get("AssetAchievementsDescription"),
+            null),
+        new(
+            "MediaView.jpg",
+            Loc.Get("AssetCapturesName"),
+            1920,
+            1080,
+            Loc.Get("AssetCapturesDescription"),
+            null),
+        new("WebBrowserView.jpg", Loc.Get("AssetWebBrowserName"), 1920, 1080,
+            Loc.Get("AssetWebBrowserDescription"), null, optional: true),
+        new("NotificationView.jpg", Loc.Get("AssetNotificationsName"), 1920, 1080,
+            Loc.Get("AssetNotificationsDescription"), null, optional: true),
+        new("DownloadView.jpg", Loc.Get("AssetDownloadName"), 1920, 1080,
+            Loc.Get("AssetDownloadDescription"), null, optional: true),
+        new("FrameSettingsBackground.jpg", Loc.Get("AssetSettingsWindowName"), 1920, 1080, Loc.Get("AssetSettingsWindowDescription"),
+            null),
         new("MainMenu.jpg", Loc.Get("AssetMainMenuName"), 531, 986, Loc.Get("AssetMainMenuDescription"),
-            "Assets/PreviewOverlays/MainMenu.png"),
-        new("SettingsBackground.jpg", Loc.Get("AssetSettingsMenuName"), 487, 1080, Loc.Get("AssetSettingsMenuDescription"),
-            "Assets/PreviewOverlays/SettingsBackground.png"),
-        new("FrameSettingsBackground.jpg", Loc.Get("AssetSettingsWindowName"), 1247, 900, Loc.Get("AssetSettingsWindowDescription"),
-            "Assets/PreviewOverlays/FrameSettingsBackground.png"),
+            null),
         new("MessageBox.jpg", Loc.Get("AssetMessageBoxName"), 830, 429, Loc.Get("AssetMessageBoxDescription"),
-            "Assets/PreviewOverlays/MessageBox.png"),
-        new("GameMenu.jpg", Loc.Get("AssetGameMenuName"), 470, 655, Loc.Get("AssetGameMenuDescription"),
-            "Assets/PreviewOverlays/GameMenu.png"),
-        new("ItemMenu.jpg", Loc.Get("AssetItemMenuName"), 503, 818, Loc.Get("AssetItemMenuDescription"),
-            "Assets/PreviewOverlays/ItemMenu.png"),
+            null),
         new(
             "Login.jpg",
             Loc.Get("AssetLoginName"),
-            550,
-            200,
+            1180,
+            370,
             Loc.Get("AssetLoginDescription"),
-            null),
-        new("HomeProfileCard.jpg", Loc.Get("AssetHomeProfileCardName"), 1100, 300,
-            Loc.Get("AssetHomeProfileCardDescription"), null, optional: true)
+            null)
     ];
 }
